@@ -19,11 +19,18 @@ async function isFullAccessValid(token) {
   if (!token) return false;
   try {
     const res = await fetch(
-      `${SB_URL}/rest/v1/academy_access?token=eq.${encodeURIComponent(token)}&select=id,active`,
-      { headers: anonHeaders }
+      `${SB_URL}/rest/v1/academy_access?token=eq.${encodeURIComponent(token)}&select=id,active,expires_at`,
+      // service_role: a anon key não lê mais academy_access (migration
+      // 20261212_academy_access_sem_leitura_anonima do backoffice). Sem a RLS,
+      // a validade (active + expires_at) é conferida aqui.
+      { headers: { apikey: SB_SERVICE_KEY, Authorization: `Bearer ${SB_SERVICE_KEY}` } }
     );
+    if (!res.ok) return false;
     const rows = await res.json();
-    return Array.isArray(rows) && rows.length > 0 && rows[0].active === true;
+    if (!Array.isArray(rows) || rows.length === 0) return false;
+    const row = rows[0];
+    if (row.active !== true) return false;
+    return !row.expires_at || new Date(row.expires_at).getTime() > Date.now();
   } catch {
     return false;
   }
