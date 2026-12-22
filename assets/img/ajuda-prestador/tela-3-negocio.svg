@@ -65,9 +65,6 @@
   <circle cx="288" cy="445" r="16" fill="url(#btnGrad)"/>
   <text x="288" y="451" text-anchor="middle" font-size="16" fill="#FFFFFF">+</text>
 
-  <rect x="24" y="486" width="292" height="46" rx="12" fill="#fff4ed" stroke="#ffc99e" stroke-width="1.3"/>
-  <text x="40" y="514" font-size="11" font-weight="600" fill="#9a3f12">⭐ Profissionais com 5+ anos recebem 40% mais solicitações</text>
-
   <rect x="24" y="618" width="292" height="48" rx="14" fill="url(#btnGrad)" filter="url(#cardShadow)"/>
   <text x="170" y="647" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">Próximo →</text>
   <rect x="130" y="678" width="80" height="5" rx="2.5" fill="#18181b" opacity="0.2"/>
