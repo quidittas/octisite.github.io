@@ -5,13 +5,13 @@
   <url>
     <loc>https://octi.site/</loc>
     <image:image>
-      <image:loc>https://octi.site/assets/img/logo/Octi_Logotipo_19.png</image:loc>
-      <image:title>Octi — Logotipo</image:title>
-      <image:caption>Logotipo oficial do Octi, plataforma de prestadores de serviços</image:caption>
+      <image:loc>https://octi.site/assets/img/icons/icon-512.png</image:loc>
+      <image:title>Octi: logotipo</image:title>
+      <image:caption>Logotipo do Octi</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://octi.site/assets/img/logo/Octi_Logotipo_07.png</image:loc>
-      <image:title>Octi — Ícone</image:title>
+      <image:loc>https://octi.site/assets/img/og/og-octi.jpg</image:loc>
+      <image:title>Octi: imagem de apresentação</image:title>
     </image:image>
   </url>
 

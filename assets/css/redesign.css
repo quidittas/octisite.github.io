@@ -1536,7 +1536,7 @@
 /* ========================= Legal Pages ========================= */
 .legal-hero {
   background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-  padding: 64px 0 56px;
+  padding: 112px 0 56px;
   text-align: center;
 }
 
@@ -1615,7 +1615,7 @@
 }
 
 @media (max-width: 767px) {
-  .legal-hero { padding: 44px 0 36px; }
+  .legal-hero { padding: 92px 0 36px; }
   .legal-hero h1 { font-size: 26px; }
   .legal-body { padding: 32px 0 56px; }
   .legal-card { padding: 28px 20px; border-radius: 14px; }
@@ -1703,3 +1703,159 @@ h1, h2, h3, h4, h5, .section-title-v2,
 .footer-social a:hover { background: var(--primary); }
 .pain-bridge span { color: var(--primary); }
 .pain-bridge i { color: var(--primary); }
+
+/* ================================================
+   MARCA — mesmos tokens do app (verde, laranja, creme, Outfit)
+   ================================================ */
+body, p, a, li, input, select, textarea, button { font-family: 'Outfit', sans-serif; }
+
+.octi-wordmark { height: 32px; width: auto; max-width: none; display: block; }
+.navbar-brand { padding: 0; }
+
+.footer-v2 { background: #0f3d29; }
+.footer-brand { display: block; }
+.footer-brand img.octi-wordmark {
+  width: auto !important;
+  max-width: none !important;
+  height: 40px !important;
+  image-rendering: auto;
+  margin-bottom: 16px !important;
+}
+.footer-tagline, .footer-links a, .footer-bottom p { color: rgba(246,241,231,0.78) !important; }
+.footer-links a:hover { color: #fff !important; }
+
+/* Botão principal: laranja escuro da marca, com contraste para texto branco */
+.btn-accent, .btn-accent:focus { background: #c2530d; box-shadow: 0 4px 18px rgba(194,83,13,0.3); }
+.btn-accent:hover { background: #9a3f12; box-shadow: 0 6px 24px rgba(154,63,18,0.36); }
+.btn-primary-v2, .btn-secondary-v2, .btn-white { border-radius: 999px; }
+a:focus-visible, button:focus-visible { outline: 3px solid #f97316; outline-offset: 3px; }
+
+.nav-cta a {
+  background: #c2530d;
+  color: #fff !important;
+  border-radius: 999px;
+  padding: 10px 20px !important;
+  font-weight: 600;
+}
+.nav-cta a::before, .nav-cta a::after { display: none !important; }
+.nav-cta a:hover { background: #9a3f12; }
+
+/* Primeira tela */
+.hero-v2 h1 { letter-spacing: -0.8px; max-width: 620px; }
+.hero-v2 .hero-actions { margin-bottom: 16px; }
+.hero-note { font-size: 15px; color: var(--text-medium); margin-bottom: 22px; }
+.hero-stores { font-size: 15px; color: var(--text-medium); margin: 0; }
+.hero-stores a {
+  color: var(--primary);
+  font-weight: 600;
+  margin-left: 12px;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Celular ilustrativo, feito em HTML com as cores do app */
+.fone {
+  width: 300px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 40px;
+  background: #18181b;
+  box-shadow: 0 24px 60px rgba(15,61,41,0.28);
+}
+.fone-tela {
+  background: #fafafa;
+  border-radius: 31px;
+  overflow: hidden;
+  padding-bottom: 18px;
+  color: #18181b;
+  text-align: left;
+  line-height: 1.3;
+}
+.fone-topo { background: #1a5c40; color: #fff; padding: 34px 18px 20px; border-radius: 0 0 22px 22px; }
+.fone-topo strong { display: block; font-size: 20px; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 14px; }
+.fone-topo small { font-size: 13px; color: #c6e8d4; }
+.fone-topo-pro strong { margin-bottom: 2px; }
+.fone-busca { display: block; background: #fff; color: #71717a; font-size: 13px; border-radius: 12px; padding: 11px 12px; }
+.fone-chips { display: flex; gap: 7px; padding: 14px 14px 4px; overflow: hidden; }
+.fone-chips span { font-size: 12px; font-weight: 600; white-space: nowrap; padding: 7px 10px; border-radius: 999px; background: #f4f4f4; color: #52525b; }
+.fone-chips .on { background: #e8f5ee; color: #1a5c40; }
+.fone-tit { display: block; font-size: 14px; font-weight: 700; padding: 12px 16px 8px; }
+.fone-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 14px; }
+.fone-grade span { background: #e8f5ee; border-radius: 14px; padding: 12px 8px; font-size: 11.5px; font-weight: 500; text-align: center; min-height: 82px; }
+.fone-grade i { display: block; color: #24714a; font-size: 20px; margin-bottom: 7px; }
+.fone-cartao { margin: 12px 14px 0; padding: 14px; background: #fff4ed; border-radius: 14px; }
+.fone-cartao b { display: block; font-size: 13px; }
+.fone-cartao small { font-size: 12px; color: #52525b; }
+.fone em {
+  display: inline-block;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  background: #c2530d;
+  color: #fff;
+  border-radius: 999px;
+  padding: 7px 14px;
+  margin-top: 10px;
+}
+.fone-pedido { margin: 14px 14px 0; padding: 14px; background: #fff; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.07); }
+.fone-pedido small { color: #c2530d; font-weight: 600; font-size: 12px; }
+.fone-pedido b { display: block; font-size: 15px; margin: 3px 0 5px; }
+.fone-pedido span { display: block; font-size: 12.5px; color: #52525b; }
+.fone-linha { display: flex; align-items: center; gap: 10px; margin: 0 14px 7px; padding: 11px 12px; background: #e8f5ee; border-radius: 12px; font-size: 12.5px; }
+.fone-linha b { width: 48px; }
+.fone-linha span { flex: 1; }
+.fone-linha i { color: #24714a; }
+.fone-linha.livre { background: #f4f4f4; color: #71717a; }
+.providers-v2 .fone { box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+
+/* Categorias com os ícones e a paleta do app */
+a.category-card { cursor: pointer; display: block; text-decoration: none; }
+.cat-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 10px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+.cat-name { font-size: 14px; font-weight: 600; }
+.cat-c1 { background: #c6e7d4; color: #24714a; }
+.cat-c2 { background: #fed7aa; color: #c2410c; }
+.cat-c3 { background: #bfdbfe; color: #1d4ed8; }
+.cat-c4 { background: #fde68a; color: #92400e; }
+.cat-c5 { background: #ddd6fe; color: #6d28d9; }
+.cat-c6 { background: #fecdd3; color: #be123c; }
+.cat-c7 { background: #a7f3d0; color: #047857; }
+.cat-c8 { background: #bae6fd; color: #0369a1; }
+
+.section-label-warm { color: #9a3f12 !important; }
+.download-web { margin: 8px 0 26px; }
+.step-item p { max-width: 270px; }
+
+@media (max-width: 991px) {
+  .nav-cta { margin: 10px 0 6px; }
+  .nav-cta a { display: inline-block !important; }
+  .fone { margin-top: 44px; }
+}
+@media (max-width: 767px) {
+  .hero-stores a { display: inline-block; margin: 6px 14px 0 0; }
+  .btn-primary-v2 { white-space: normal; text-align: center; }
+}
+@media (max-width: 380px) { .fone { width: 270px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.legal-card ol li { list-style: decimal; }
+
+/* menu em telas entre 992 e 1199 px: uma linha só */
+@media (min-width: 992px) {
+  .navbar-nav .nav-item a { white-space: nowrap; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .navbar-nav .nav-item { margin-left: 18px !important; }
+  .navbar-nav .nav-item a { font-size: 15px !important; }
+}

@@ -65,23 +65,23 @@
   <meta property="og:url" content="https://octi.site/cadastro-prestador.html" />
   <meta property="og:title" content="Seja um Prestador Octi — Cadastro Gratuito" />
   <meta property="og:description" content="Cadastre-se gratuitamente como prestador de serviços no Octi e comece a receber solicitações de clientes da sua cidade." />
-  <meta property="og:image" content="https://octi.site/assets/img/og/og-default.jpg" />
+  <meta property="og:image" content="https://octi.site/assets/img/og/og-octi.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Octi — Conectamos você ao profissional certo" />
+  <meta property="og:image:alt" content="Octi: veja profissionais, peça orçamento e converse direto" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Seja um Prestador Octi — Cadastro Gratuito" />
   <meta name="twitter:description" content="Cadastre-se gratuitamente como prestador de serviços no Octi." />
-  <meta name="twitter:image" content="https://octi.site/assets/img/og/og-default.jpg" />
-  <meta name="twitter:image:alt" content="Octi — Prestadores de Serviços de Confiança" />
+  <meta name="twitter:image" content="https://octi.site/assets/img/og/og-octi.jpg" />
+  <meta name="twitter:image:alt" content="Octi: serviços para sua casa" />
 
-  <meta name="theme-color" content="#0984a1" />
+  <meta name="theme-color" content="#1a5c40" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Octi" />
-  <meta name="msapplication-TileColor" content="#0984a1" />
+  <meta name="msapplication-TileColor" content="#1a5c40" />
 
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icons/favicon-32x32.png" />
@@ -93,6 +93,7 @@
   <link rel="preconnect" href="https://octisite-github-io.vercel.app" />
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
 
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/bootstrap-5.0.0-alpha-2.min.css">
   <link rel="stylesheet" href="assets/css/LineIcons.2.0.css">
   <link rel="stylesheet" href="assets/css/main.css">
@@ -119,14 +120,14 @@
 
   <style>
     :root {
-      --octi: #0984a1;
-      --octi-dark: #066a80;
-      --octi-light: #e8f7fb;
+      --octi: #1a5c40;
+      --octi-dark: #0f3a28;
+      --octi-light: #e8f5ee;
       --warm: #f97316;
       --radius: 16px;
     }
 
-    body { background: #f4fbfd; }
+    body { background: #f6f1e7; }
 
     /* ── Navbar ── */
     .cp-nav {
@@ -153,7 +154,7 @@
     .cp-card {
       background: #fff;
       border-radius: var(--radius);
-      box-shadow: 0 4px 32px rgba(9,132,161,.1);
+      box-shadow: 0 4px 32px rgba(26,92,64,.1);
       width: 100%;
       max-width: 620px;
       overflow: hidden;
@@ -176,14 +177,14 @@
       border-radius: 20px;
       margin-bottom: 10px;
     }
-    .cp-header h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
+    .cp-header h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: #fff; }
     .cp-header p { font-size: .9rem; opacity: .85; margin: 0; }
 
     /* ── Progress bar ── */
     .cp-progress {
       padding: 0 32px;
       background: var(--octi-light);
-      border-bottom: 1px solid #d0eef5;
+      border-bottom: 1px solid #c6e8d4;
     }
     .cp-steps {
       display: flex;
@@ -211,12 +212,12 @@
       transform: translateY(-50%);
       width: 1px;
       height: 20px;
-      background: #c8e6ee;
+      background: #c6e8d4;
     }
     .cp-step .step-num {
       width: 26px; height: 26px;
       border-radius: 50%;
-      border: 2px solid #c8e6ee;
+      border: 2px solid #c6e8d4;
       display: flex; align-items: center; justify-content: center;
       font-size: .75rem; font-weight: 700;
       transition: all .3s;
@@ -271,7 +272,7 @@
     }
     .cp-input:focus, .cp-select:focus, .cp-textarea:focus {
       border-color: var(--octi);
-      box-shadow: 0 0 0 3px rgba(9,132,161,.12);
+      box-shadow: 0 0 0 3px rgba(26,92,64,.12);
     }
     .cp-input.has-error, .cp-select.has-error, .cp-textarea.has-error {
       border-color: #ef4444;
@@ -295,26 +296,6 @@
     .field-group.invalid .cp-select,
     .field-group.invalid .cp-textarea { border-color: #ef4444; }
 
-    /* ── File upload ── */
-    .file-drop {
-      border: 2px dashed #d0eef5;
-      border-radius: 10px;
-      padding: 24px 16px;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color .2s, background .2s;
-      position: relative;
-    }
-    .file-drop:hover, .file-drop.dragover { border-color: var(--octi); background: var(--octi-light); }
-    .file-drop input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-    .file-drop .icon { font-size: 1.8rem; margin-bottom: 6px; }
-    .file-drop .label { font-size: .875rem; color: #64748b; }
-    .file-drop .label strong { color: var(--octi); }
-
-    .preview-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .preview-img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; border: 1.5px solid #e2e8f0; }
-    .preview-logo { width: 100px; height: 100px; object-fit: contain; border-radius: 10px; border: 1.5px solid #e2e8f0; padding: 6px; background: #f8fafc; }
-
     /* ── Buttons ── */
     .cp-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -328,7 +309,7 @@
       background: var(--octi);
       color: #fff;
     }
-    .cp-btn-primary:hover { background: var(--octi-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(9,132,161,.3); }
+    .cp-btn-primary:hover { background: var(--octi-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26,92,64,.3); }
     .cp-btn-primary:active { transform: translateY(0); }
     .cp-btn-primary:disabled { opacity: .6; cursor: not-allowed; transform: none; box-shadow: none; }
     .cp-btn-outline {
@@ -435,7 +416,7 @@
       background: #fff;
       border: 1px solid #e2e8f0;
       border-radius: 14px;
-      box-shadow: 0 4px 14px rgba(9,132,161,.08);
+      box-shadow: 0 4px 14px rgba(26,92,64,.08);
       padding: 14px 16px;
       width: 230px;
       text-align: left;
@@ -443,7 +424,7 @@
     }
     .objection-card:hover {
       transform: rotate(0deg) translateY(-3px) scale(1.03) !important;
-      box-shadow: 0 10px 26px rgba(9,132,161,.16);
+      box-shadow: 0 10px 26px rgba(26,92,64,.16);
       z-index: 3 !important;
     }
     .objection-card .q {
@@ -474,7 +455,7 @@
     .objection-card.tilt-7 { transform: rotate(-1.5deg); }
     .objection-card.tilt-8 { transform: rotate(1.5deg); }
 
-    /* ── Stage: form in the center, objection cards peeking from the sides ── */
+    /* ── Stage: form in the center, objection cards on the sides ── */
     .cp-stage {
       display: grid;
       grid-template-columns: minmax(0,1fr) minmax(320px,640px) minmax(0,1fr);
@@ -499,8 +480,8 @@
     .cp-side-left  { grid-column: 1; align-items: flex-end; }
     .cp-side-right { grid-column: 3; align-items: flex-start; }
     .cp-side .objection-card { width: 210px; }
-    .cp-side-left  .objection-card { margin-right: -46px; }
-    .cp-side-right .objection-card { margin-left: -46px; }
+    .cp-side-left  .objection-card { margin-right: 14px; }
+    .cp-side-right .objection-card { margin-left: 14px; }
 
     .cp-perks {
       max-width: 760px;
@@ -522,13 +503,10 @@
     .cp-perk i { font-size: .95rem; }
 
     @media (max-width: 1199px) {
-      .cp-side .objection-card { width: 180px; }
-      .cp-side-left  .objection-card { margin-right: -28px; }
-      .cp-side-right .objection-card { margin-left: -28px; }
-      .cp-side { gap: 50px; }
-    }
-
-    @media (max-width: 991px) {
+      /* em telas menores o formulário vem primeiro */
+      #conteudo-principal { display: flex; flex-direction: column; }
+      #conteudo-principal > * { order: 2; width: 100%; }
+      #conteudo-principal > .cp-stage { order: 1; }
       .cp-stage { grid-template-columns: 1fr; }
       .cp-stage .cp-wrapper { grid-column: 1; order: 2; }
       .cp-side {
@@ -539,8 +517,9 @@
         margin: 0 auto 18px;
         max-width: 620px;
       }
-      .cp-side-left  { order: 1; justify-content: center; }
-      .cp-side-right { order: 3; justify-content: center; margin: 18px auto 0; }
+      .cp-side { grid-row: auto; }
+      .cp-side-left  { order: 3; justify-content: center; margin: 18px auto 12px; }
+      .cp-side-right { order: 4; justify-content: center; margin: 0 auto; }
       .cp-side .objection-card,
       .cp-side-left .objection-card,
       .cp-side-right .objection-card { width: 100%; max-width: 280px; margin: 0; }
@@ -584,7 +563,7 @@
   <nav class="cp-nav" aria-label="Navegação principal">
     <div class="container d-flex align-items-center justify-content-between">
       <a href="index.html" class="brand">
-        <img src="assets/img/brand/octi-icon.png" alt="Octi" width="32" height="32" class="octi-nav-icon"><span class="octi-nav-name">octi</span>
+        <img src="assets/img/brand/octi-wordmark.svg" alt="Octi" width="70" height="32" class="octi-wordmark">
       </a>
       <a href="index.html" class="back-link">
         <i class="lni lni-arrow-left"></i> Voltar ao site
@@ -600,7 +579,7 @@
     <div class="objection-row objection-row-top">
       <div class="objection-card tilt-1">
         <p class="q">Mas eu já tenho muito grupo de WhatsApp...</p>
-        <p class="a"><i class="lni lni-checkmark-circle"></i> Mas são todos de qualidade? No Octi você vê o projeto e o local antes de aceitar.</p>
+        <p class="a"><i class="lni lni-checkmark-circle"></i> Mas são todos de qualidade? No Octi você vê o pedido e o bairro antes de aceitar.</p>
       </div>
       <div class="objection-card tilt-2">
         <p class="q">Preciso pagar alguma mensalidade?</p>
@@ -668,8 +647,8 @@
 
           <div class="field-group" id="fg-whatsapp">
             <label for="whatsapp">WhatsApp <span class="required">*</span></label>
-            <input type="tel" class="cp-input" id="whatsapp" placeholder="(11) 99999-9999" autocomplete="tel" maxlength="15">
-            <p class="hint">Usaremos para te contatar sobre novos pedidos.</p>
+            <input type="tel" class="cp-input" id="whatsapp" placeholder="(51) 99999-9999" autocomplete="tel" maxlength="15">
+            <p class="hint">Usaremos para falar com você sobre o cadastro.</p>
             <p class="field-error">Informe um número de WhatsApp válido.</p>
           </div>
 
@@ -705,7 +684,7 @@
 
           <div class="field-group" id="fg-endereco">
             <label for="endereco">Cidade de atuação <span class="required">*</span></label>
-            <input type="text" class="cp-input" id="endereco" placeholder="Ex: São Paulo" autocomplete="address-level2">
+            <input type="text" class="cp-input" id="endereco" placeholder="Ex: Porto Alegre" autocomplete="address-level2">
             <p class="field-error">Informe sua cidade de atuação.</p>
           </div>
 
@@ -740,37 +719,11 @@
           </div>
         </div>
 
-        <!-- ── STEP 3: Imagens e envio ── -->
+        <!-- ── STEP 3: Conferência e envio ── -->
         <div class="step-panel" id="panel-3">
           <p class="mb-4" style="color:#64748b;font-size:.9rem;">
-            As imagens são <strong>opcionais</strong> mas aumentam muito suas chances de ser contratado.
+            Confira seus dados antes de enviar. Logo e fotos dos seus trabalhos você coloca depois, no seu perfil.
           </p>
-
-          <div class="field-group" id="fg-logo">
-            <label for="logoEmpresa">Logo da empresa</label>
-            <div class="file-drop" id="logo-drop">
-              <input type="file" id="logoEmpresa" accept="image/*">
-              <div class="icon">🏷️</div>
-              <div class="label">
-                <strong>Clique para enviar</strong> ou arraste aqui<br>
-                <small style="color:#94a3b8;">JPG, PNG — máx. 5MB</small>
-              </div>
-            </div>
-            <img id="previewLogo" class="preview-logo mt-2" style="display:none;" alt="Preview do logo">
-          </div>
-
-          <div class="field-group" id="fg-imgs">
-            <label for="imagensServicos">Fotos dos seus serviços</label>
-            <div class="file-drop" id="imgs-drop">
-              <input type="file" id="imagensServicos" accept="image/*" multiple>
-              <div class="icon">📸</div>
-              <div class="label">
-                <strong>Clique para enviar</strong> ou arraste aqui<br>
-                <small style="color:#94a3b8;">Até 5 imagens — JPG, PNG — máx. 5MB cada</small>
-              </div>
-            </div>
-            <div class="preview-grid" id="previewServicos"></div>
-          </div>
 
           <!-- Resumo -->
           <div id="resumo-box" style="background:#f8fafc;border-radius:12px;padding:18px;margin:20px 0;border:1px solid #e2e8f0;font-size:.875rem;">
@@ -779,6 +732,10 @@
           </div>
 
           <div id="submit-error" style="display:none;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:12px 16px;color:#dc2626;font-size:.875rem;margin-bottom:16px;"></div>
+
+          <p class="hint" style="font-size:.8rem;color:#64748b;">
+            Veja como usamos seus dados na <a href="privacity.html" target="_blank" rel="noopener">Política de Privacidade</a>.
+          </p>
 
           <div class="cp-actions">
             <button type="button" class="cp-btn cp-btn-outline" id="btn-back-3">
@@ -810,9 +767,10 @@
             da sua região a alcançar mais negócios.
           </p>
         </div>
-        <a href="index.html" class="cp-btn cp-btn-primary">
-          <i class="lni lni-home"></i> Voltar ao início
+        <a href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=cadastro" class="cp-btn cp-btn-primary" data-ga-event="cadastro_app_web">
+          Conhecer o app no navegador
         </a>
+        <p style="margin:16px 0 0;"><a href="index.html">Voltar ao início</a></p>
       </div>
 
     </div><!-- /cp-card -->
@@ -835,7 +793,7 @@
     <div class="objection-row objection-row-bottom">
       <div class="objection-card tilt-7">
         <p class="q">Dá pra saber onde é o serviço antes de aceitar?</p>
-        <p class="a"><i class="lni lni-checkmark-circle"></i> Sim — a localização aparece antes de você decidir se topa ou não.</p>
+        <p class="a"><i class="lni lni-checkmark-circle"></i> Sim. O bairro aparece antes de você decidir.</p>
       </div>
       <div class="objection-card tilt-8">
         <p class="q">E o financeiro, dá pra ter controle?</p>
@@ -844,7 +802,7 @@
     </div>
 
     <div class="cp-perks">
-      <span class="cp-perk"><i class="lni lni-map-marker"></i> Localização do serviço</span>
+      <span class="cp-perk"><i class="lni lni-map-marker"></i> Bairro do serviço</span>
       <span class="cp-perk"><i class="lni lni-calendar"></i> Agenda com férias e folgas</span>
       <span class="cp-perk"><i class="lni lni-briefcase"></i> Projetos públicos ou direcionados</span>
       <span class="cp-perk"><i class="lni lni-stats-up"></i> Controle financeiro e operacional</span>
@@ -1132,33 +1090,6 @@
     });
     document.getElementById('estado').addEventListener('change', function() {
       setValid('fg-estado');
-    });
-
-    // ── Image previews ────────────────────────────────────────────────────
-    document.getElementById('logoEmpresa').addEventListener('change', function(e) {
-      var file = e.target.files[0];
-      if (!file) return;
-      var img = document.getElementById('previewLogo');
-      img.src = URL.createObjectURL(file);
-      img.style.display = 'block';
-      // Update drop zone label
-      document.querySelector('#logo-drop .label').innerHTML =
-        '<strong>' + escHtml(file.name) + '</strong><br><small style="color:#94a3b8;">Clique para trocar</small>';
-    });
-
-    document.getElementById('imagensServicos').addEventListener('change', function(e) {
-      var files = Array.from(e.target.files).slice(0, 5);
-      var preview = document.getElementById('previewServicos');
-      preview.innerHTML = '';
-      files.forEach(function(file) {
-        var img = document.createElement('img');
-        img.src = URL.createObjectURL(file);
-        img.className = 'preview-img';
-        preview.appendChild(img);
-      });
-      document.querySelector('#imgs-drop .label').innerHTML =
-        '<strong>' + files.length + ' foto' + (files.length > 1 ? 's' : '') + ' selecionada' + (files.length > 1 ? 's' : '') + '</strong><br>' +
-        '<small style="color:#94a3b8;">Clique para trocar</small>';
     });
 
     // ── Resumo (step 3) ───────────────────────────────────────────────────
