@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Página sem rastreio: nenhuma ferramenta de análise ou anúncio, e a política abaixo impede que uma entre por engano. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://octisite-github-io.vercel.app; manifest-src 'self'; form-action 'none'; base-uri 'none'" />
+  <!-- Fora das buscas até a página abrir ao público. -->
+  <meta name="robots" content="noindex, follow" />
+  <title>Preciso de um serviço em Porto Alegre | Octi</title>
+  <meta name="description" content="Conte o que você precisa e o bairro. A Octi leva o pedido a profissionais, você recebe os orçamentos e escolhe com quem fechar. Sem criar conta." />
+  <link rel="canonical" href="https://octi.site/pedir.html" />
+  <meta name="theme-color" content="#1a5c40" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261223" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/assets/css/pedido.css" />
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o formulário</a>
+  <header class="topo">
+    <a href="/" aria-label="Octi, página inicial"><img src="/assets/img/brand/octi-wordmark.svg" alt="Octi" height="28" /></a>
+  </header>
+
+  <main id="conteudo" class="folha">
+    <section id="tela-form">
+      <h1>Preciso de um serviço em Porto Alegre</h1>
+      <p class="abre">Conte o que é e em que bairro. A gente leva seu pedido a profissionais, você recebe os orçamentos e escolhe com quem fechar. É grátis e não precisa de conta.</p>
+
+      <noscript><p class="recado">Este formulário precisa de JavaScript. Ligue o JavaScript do navegador ou fale com a gente pela <a href="/">página inicial</a>.</p></noscript>
+
+      <form id="pedido" novalidate>
+        <div class="campo" data-campo="service">
+          <label for="servico">Qual serviço?</label>
+          <select id="servico" name="servico" required aria-describedby="erro-service">
+            <option value="">Escolha</option>
+            <option>Eletricista</option>
+            <option>Encanador</option>
+            <option>Pintor</option>
+            <option>Diarista</option>
+            <option>Pedreiro</option>
+            <option>Marceneiro</option>
+            <option>Jardineiro</option>
+            <option>Ar-condicionado</option>
+            <option value="outro">Outro</option>
+          </select>
+          <div id="caixa-outro" hidden>
+            <label for="outro">Qual?</label>
+            <input id="outro" name="outro" type="text" maxlength="60" aria-describedby="erro-service" />
+          </div>
+          <p class="erro" id="erro-service"></p>
+        </div>
+
+        <div class="campo" data-campo="description">
+          <label for="descricao">O que precisa ser feito? <span class="opcional">opcional</span></label>
+          <textarea id="descricao" name="descricao" rows="3" maxlength="1000" placeholder="Ex.: trocar o chuveiro e ver por que o disjuntor cai" aria-describedby="erro-description"></textarea>
+          <p class="erro" id="erro-description"></p>
+        </div>
+
+        <div class="campo" data-campo="photo">
+          <span class="rotulo" id="rotulo-foto">Foto <span class="opcional">opcional</span></span>
+          <div class="foto">
+            <label class="botao-foto" for="foto">Escolher foto</label>
+            <input id="foto" name="foto" type="file" accept="image/*" aria-labelledby="rotulo-foto" aria-describedby="erro-photo" />
+            <img id="previa" alt="Prévia da foto escolhida" hidden />
+            <button type="button" id="tirar-foto" class="texto" hidden>Tirar a foto do pedido</button>
+          </div>
+          <p class="erro" id="erro-photo"></p>
+        </div>
+
+        <div class="campo" data-campo="neighborhood">
+          <label for="bairro">Em que bairro?</label>
+          <input id="bairro" name="bairro" type="text" maxlength="60" required autocomplete="address-level3" aria-describedby="dica-bairro erro-neighborhood" />
+          <p class="dica" id="dica-bairro">Só o bairro. Rua e número você combina depois, direto com o profissional.</p>
+          <p class="erro" id="erro-neighborhood"></p>
+        </div>
+
+        <fieldset class="campo" data-campo="urgency" aria-describedby="erro-urgency">
+          <legend>Para quando?</legend>
+          <div class="opcoes">
+            <label><input type="radio" name="quando" value="hoje" /><span>Hoje ou amanhã</span></label>
+            <label><input type="radio" name="quando" value="semana" /><span>Esta semana</span></label>
+            <label><input type="radio" name="quando" value="mes" /><span>Este mês</span></label>
+            <label><input type="radio" name="quando" value="sem_pressa" /><span>Sem pressa</span></label>
+          </div>
+          <p class="erro" id="erro-urgency"></p>
+        </fieldset>
+
+        <div class="campo" data-campo="name">
+          <label for="nome">Seu nome</label>
+          <input id="nome" name="nome" type="text" maxlength="80" required autocomplete="name" aria-describedby="erro-name" />
+          <p class="erro" id="erro-name"></p>
+        </div>
+
+        <div class="campo" data-campo="whatsapp">
+          <label for="whatsapp">Seu WhatsApp, com DDD</label>
+          <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" maxlength="20" required autocomplete="tel-national" placeholder="(51) 90000-0000" aria-describedby="erro-whatsapp" />
+          <p class="erro" id="erro-whatsapp"></p>
+        </div>
+
+        <!-- Campo que só robô preenche. -->
+        <div class="fora" aria-hidden="true"><label for="site">Não preencha</label><input id="site" name="site" type="text" tabindex="-1" autocomplete="off" /></div>
+
+        <div class="aviso" id="aviso-dados">
+          <h2>Seus dados</h2>
+          <p>Usamos nome, WhatsApp, bairro, texto e foto para atender este pedido e falar com você sobre ele. Os profissionais veem o serviço, o bairro, o texto e a foto. <strong>Seu nome e seu WhatsApp só vão a um profissional depois que você autorizar.</strong></p>
+          <p>Para ver, corrigir ou apagar seus dados, escreva para <a href="mailto:suporte@octi.site">suporte@octi.site</a>. Leia a <a href="/privacity.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+        </div>
+
+        <p class="recado" id="falha" role="alert" hidden></p>
+        <button type="submit" id="enviar" aria-describedby="aviso-dados">Enviar pedido</button>
+      </form>
+    </section>
+
+    <section id="tela-certo" hidden>
+      <h1 tabindex="-1">Pedido recebido</h1>
+      <p class="abre">O que acontece agora:</p>
+      <ol class="passos">
+        <li>Uma pessoa da Octi lê seu pedido e chama você no WhatsApp.</li>
+        <li>Levamos o pedido a profissionais que atendem a região. Se não acharmos ninguém, a gente avisa.</li>
+        <li>Você compara os orçamentos, escolhe e combina preço, data e pagamento direto com o profissional.</li>
+      </ol>
+      <p><a href="/">Voltar para a página inicial</a></p>
+    </section>
+
+    <section id="tela-fechada" hidden>
+      <h1 tabindex="-1">Ainda não estamos recebendo pedidos por aqui</h1>
+      <p class="abre">Enquanto isso, você pode procurar profissionais e pedir orçamento pela versão web da Octi.</p>
+      <p><a class="botao" href="https://app.octi.site/">Procurar profissionais</a></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Os profissionais são independentes. A Octi não executa o serviço, não recebe o pagamento e não escolhe por você.</p>
+    <p><a href="/terms.html">Termos de Uso</a> <a href="/privacity.html">Privacidade</a></p>
+  </footer>
+  <script src="/assets/js/pedido.js" defer></script>
+</body>
+</html>
