@@ -93,6 +93,7 @@
   <link rel="preconnect" href="https://octisite-github-io.vercel.app" />
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
 
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/bootstrap-5.0.0-alpha-2.min.css">
   <link rel="stylesheet" href="assets/css/LineIcons.2.0.css">
   <link rel="stylesheet" href="assets/css/main.css">
@@ -509,6 +510,10 @@
     }
 
     @media (max-width: 991px) {
+      /* no celular o formulário vem primeiro */
+      #conteudo-principal { display: flex; flex-direction: column; }
+      #conteudo-principal > * { order: 2; width: 100%; }
+      #conteudo-principal > .cp-stage { order: 1; }
       .cp-stage { grid-template-columns: 1fr; }
       .cp-stage .cp-wrapper { grid-column: 1; order: 2; }
       .cp-side {
