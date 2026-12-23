@@ -1850,3 +1850,12 @@ a.category-card { cursor: pointer; display: block; text-decoration: none; }
 }
 
 .legal-card ol li { list-style: decimal; }
+
+/* menu em telas entre 992 e 1199 px: uma linha só */
+@media (min-width: 992px) {
+  .navbar-nav .nav-item a { white-space: nowrap; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .navbar-nav .nav-item { margin-left: 18px !important; }
+  .navbar-nav .nav-item a { font-size: 15px !important; }
+}

@@ -455,7 +455,7 @@
     .objection-card.tilt-7 { transform: rotate(-1.5deg); }
     .objection-card.tilt-8 { transform: rotate(1.5deg); }
 
-    /* ── Stage: form in the center, objection cards peeking from the sides ── */
+    /* ── Stage: form in the center, objection cards on the sides ── */
     .cp-stage {
       display: grid;
       grid-template-columns: minmax(0,1fr) minmax(320px,640px) minmax(0,1fr);
@@ -480,8 +480,8 @@
     .cp-side-left  { grid-column: 1; align-items: flex-end; }
     .cp-side-right { grid-column: 3; align-items: flex-start; }
     .cp-side .objection-card { width: 210px; }
-    .cp-side-left  .objection-card { margin-right: -46px; }
-    .cp-side-right .objection-card { margin-left: -46px; }
+    .cp-side-left  .objection-card { margin-right: 14px; }
+    .cp-side-right .objection-card { margin-left: 14px; }
 
     .cp-perks {
       max-width: 760px;
@@ -503,14 +503,7 @@
     .cp-perk i { font-size: .95rem; }
 
     @media (max-width: 1199px) {
-      .cp-side .objection-card { width: 180px; }
-      .cp-side-left  .objection-card { margin-right: -28px; }
-      .cp-side-right .objection-card { margin-left: -28px; }
-      .cp-side { gap: 50px; }
-    }
-
-    @media (max-width: 991px) {
-      /* no celular o formulário vem primeiro */
+      /* em telas menores o formulário vem primeiro */
       #conteudo-principal { display: flex; flex-direction: column; }
       #conteudo-principal > * { order: 2; width: 100%; }
       #conteudo-principal > .cp-stage { order: 1; }
