@@ -91,16 +91,6 @@
         new WOW().init();
     }
     
-    //====== counter up 
-    var cu = new counterUp({
-        start: 0,
-        duration: 2000,
-        intvalues: true,
-        interval: 100,
-        append: " ",
-    });
-    cu.start();
-
     //======== tiny slider
     // Removido o slider testimonial-active pois não existe esse container no HTML
 

@@ -49,16 +49,16 @@ Author: GrayGrids
 /*===========================
     01.COMMON css 
 ===========================*/
-@import url("https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Sen:wght@400;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap");
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: "Sen", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-weight: normal;
   font-style: normal;
-  color: #05a0bb;
+  color: #2d8a5a;
   overflow-x: hidden;
 }
 
@@ -82,7 +82,7 @@ button:focus,
 }
 
 a:hover {
-  color: #0984a1;
+  color: #1a5c40;
 }
 
 a {
@@ -118,7 +118,7 @@ h5,
 h6 {
   font-weight: 700;
   margin: 0px;
-  color: #0984a1;
+  color: #1a5c40;
 }
 
 h1 a,
@@ -212,7 +212,7 @@ p {
   z-index: 5;
   transition: all .4s ease-in-out;
   border: none;
-  background: #0984a1;
+  background: #1a5c40;
   overflow: hidden;
 }
 
@@ -221,9 +221,9 @@ p {
 }
 
 .main-btn.border-btn {
-  border: 2px solid #0984a1;
+  border: 2px solid #1a5c40;
   background: transparent;
-  color: #1D2A5D;
+  color: #0f2a1e;
 }
 
 .btn-hover {
@@ -253,7 +253,7 @@ p {
 .scroll-top {
   width: 45px;
   height: 45px;
-  background: #0984a1;
+  background: #1a5c40;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -359,7 +359,7 @@ p {
   height: 100%;
   border-style: solid;
   /* Spinner Color */
-  border-color: #0984a1 #0984a1 #ddd;
+  border-color: #1a5c40 #1a5c40 #ddd;
   border-radius: 50%;
   border-width: 6px;
 }
@@ -1196,11 +1196,11 @@ p {
 }
 
 .sticky .navbar .navbar-nav .nav-item a {
-  color: #1D2A5D;
+  color: #0f2a1e;
 }
 
 .sticky .navbar .navbar-toggler .toggler-icon {
-  background: #1D2A5D;
+  background: #0f2a1e;
 }
 
 .navbar {
@@ -1243,7 +1243,7 @@ p {
 .navbar-toggler .toggler-icon {
   width: 30px;
   height: 2px;
-  background-color: #1D2A5D;
+  background-color: #0f2a1e;
   display: block;
   margin: 5px 0;
   position: relative;
@@ -1298,7 +1298,7 @@ p {
 .navbar-nav .nav-item a {
   font-size: 18px;
   font-weight: 400;
-  color: #5E678C;
+  color: #3d5248;
   transition: all 0.3s ease-out 0s;
   padding: 10px 0;
   position: relative;
@@ -1308,7 +1308,7 @@ p {
   .navbar-nav .nav-item a {
     display: inline-block;
     padding: 6px 0px;
-    color: #5E678C;
+    color: #3d5248;
   }
 }
 
@@ -1316,7 +1316,7 @@ p {
   .navbar-nav .nav-item a {
     display: inline-block;
     padding: 6px 0px;
-    color: #5E678C;
+    color: #3d5248;
   }
 }
 
@@ -1325,7 +1325,7 @@ p {
   position: absolute;
   bottom: 0;
   height: 2px;
-  background: #0984a1;
+  background: #1a5c40;
   z-index: -1;
   opacity: 0;
   border-radius: 10px;
@@ -1343,7 +1343,7 @@ p {
 }
 
 .navbar-nav .nav-item a:hover, .navbar-nav .nav-item a.active {
-  color: #0984a1;
+  color: #1a5c40;
 }
 
 .navbar-nav .nav-item a:hover::after, .navbar-nav .nav-item a:hover::before, .navbar-nav .nav-item a.active::after, .navbar-nav .nav-item a.active::before {
@@ -1426,7 +1426,7 @@ p {
 
 .navbar-nav .nav-item .sub-menu li a.active, .navbar-nav .nav-item .sub-menu li a:hover {
   padding-left: 25px;
-  color: #0984a1;
+  color: #1a5c40;
 }
 
 .navbar-nav .sub-nav-toggler {
@@ -1628,7 +1628,7 @@ p {
   border-radius: 10px;
   font-weight: 500;
   font-size: 20px;
-  font-family: "Hind Siliguri", sans-serif;
+  font-family: "Outfit", sans-serif;
   margin-right: 30px;
   margin-bottom: 30px;
   border: 2px solid transparent;
@@ -1640,8 +1640,8 @@ p {
 
 .hero-section .hero-content .hero-btns .main-btn.border-btn {
   margin-right: 0;
-  color: #0984a1;
-  border-color: #0984a1;
+  color: #1a5c40;
+  border-color: #1a5c40;
 }
 
 @media only screen and (min-width: 1200px) and (max-width: 1399px) {
@@ -1766,7 +1766,7 @@ p {
 }
 
 .feature-section .single-feature .icon.color-1 {
-  background: linear-gradient(#028090 0%, #05a0bb 100%);
+  background: linear-gradient(#1d5e3e 0%, #2d8a5a 100%);
   box-shadow: 0px 7px 10px rgba(110, 90, 245, 0.27);
 }
 
@@ -1833,7 +1833,7 @@ p {
 }
 
 .icon-style.color-3 {
-  background: linear-gradient(#028090 0%, #05a0bb 100%);
+  background: linear-gradient(#1d5e3e 0%, #2d8a5a 100%);
   box-shadow: 0px 7px 10px rgba(255, 142, 81, 0.27);
 }
 
@@ -2084,7 +2084,7 @@ p {
 }
 
 .download-section .download li:first-child a {
-  background: #0984a1;
+  background: #1a5c40;
   color: #fff;
 }
 
@@ -2112,17 +2112,17 @@ p {
 
 .download-section .download li a .icon {
   font-size: 30px;
-  color: #1D2A5D;
+  color: #0f2a1e;
   margin-right: 10px;
 }
 
 .download-section .download li a .text {
   font-size: 10px;
-  color: #5E678C;
+  color: #3d5248;
 }
 
 .download-section .download li a .text b {
-  color: #1D2A5D;
+  color: #0f2a1e;
   font-size: 16px;
   font-weight: 700;
   display: block;
@@ -2244,21 +2244,21 @@ p {
 @media only screen and (min-width: 992px) and (max-width: 1199px) {
   .footer .widget-wrapper .footer-widget .socials li a {
     background: rgba(78, 110, 241, 0.1);
-    color: #5E678C;
+    color: #3d5248;
   }
 }
 
 @media only screen and (min-width: 768px) and (max-width: 991px) {
   .footer .widget-wrapper .footer-widget .socials li a {
     background: rgba(78, 110, 241, 0.1);
-    color: #5E678C;
+    color: #3d5248;
   }
 }
 
 @media (max-width: 767px) {
   .footer .widget-wrapper .footer-widget .socials li a {
     background: rgba(78, 110, 241, 0.1);
-    color: #5E678C;
+    color: #3d5248;
   }
 }
 
@@ -2268,12 +2268,12 @@ p {
 }
 
 .footer .widget-wrapper .footer-widget .links li a {
-  color: #5E678C;
+  color: #3d5248;
   line-height: 33px;
 }
 
 .footer .widget-wrapper .footer-widget .links li a:hover {
-  color: #0984a1;
+  color: #1a5c40;
 }
 
 .footer .copy-right-wrapper {
@@ -2287,11 +2287,11 @@ p {
 }
 
 .footer .copy-right-wrapper p a {
-  color: #5E678C;
+  color: #3d5248;
 }
 
 .footer .copy-right-wrapper p a:hover {
-  color: #0984a1;
+  color: #1a5c40;
 }
 
 .testimonial-section {
@@ -2322,7 +2322,7 @@ p {
 .single-testimonial .content p {
   font-size: 16px;
   line-height: 26px;
-  color: #5E678C;
+  color: #3d5248;
 }
 
 .single-testimonial .info {
@@ -2351,7 +2351,7 @@ p {
 
 .single-testimonial .info .text p {
   font-size: 14px;
-  color: #5E678C;
+  color: #3d5248;
 }
 
 /* Adicionar novo estilo para formatar os ícones da seção de prestadores */
@@ -2374,7 +2374,7 @@ p {
 }
 
 .tracking-section .single-feature .icon.color-2 {
-  background: linear-gradient(#028090 0%, #05a0bb 100%);
+  background: linear-gradient(#1d5e3e 0%, #2d8a5a 100%);
   box-shadow: 0px 7px 10px rgba(255, 110, 163, 0.27);
 }
 

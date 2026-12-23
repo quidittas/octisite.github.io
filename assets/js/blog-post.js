@@ -112,7 +112,7 @@ function atualizarMetaTags(post, slug) {
   const pageUrl = `https://octi.site/blog-post.html?slug=${encodeURIComponent(slug)}`;
   const description = plainTextExcerpt(post.content, 160) ||
     "Leia as últimas dicas e novidades do blog Octi sobre contratação de prestadores de serviços.";
-  const image = post.cover_url || "https://octi.site/assets/img/og/og-default.jpg";
+  const image = post.cover_url || "https://octi.site/assets/img/og/og-octi.jpg";
   const fullTitle = `${post.title} | Blog Octi`;
 
   document.title = fullTitle;
@@ -136,7 +136,7 @@ function atualizarMetaTags(post, slug) {
 function injetarSchemaBlogPosting(post, slug) {
   const pageUrl = `https://octi.site/blog-post.html?slug=${encodeURIComponent(slug)}`;
   const description = plainTextExcerpt(post.content, 160);
-  const image = post.cover_url || "https://octi.site/assets/img/og/og-default.jpg";
+  const image = post.cover_url || "https://octi.site/assets/img/og/og-octi.jpg";
 
   const schema = {
     "@context": "https://schema.org",
