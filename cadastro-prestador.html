@@ -958,52 +958,36 @@
       e.target.value = v.length > 5 ? v.slice(0, 5) + '-' + v.slice(5) : v;
     });
 
-    // ── Categorias (fallback local) ────────────────────────────────────────
-    var CATEGORIAS_FALLBACK = [
-      { id: 'eletrica',      name: '⚡ Elétrica'        },
-      { id: 'hidraulica',    name: '🔧 Hidráulica'      },
-      { id: 'pintura',       name: '🎨 Pintura'         },
-      { id: 'reformas',      name: '🏗️ Reformas'        },
-      { id: 'limpeza',       name: '🧹 Limpeza'         },
-      { id: 'ar-condicionado', name: '❄️ Ar-Condicionado' },
-      { id: 'jardinagem',    name: '🌿 Jardinagem'      },
-      { id: 'seguranca',     name: '🔐 Segurança'       },
-      { id: 'marcenaria',    name: '🪵 Marcenaria'      },
-      { id: 'energia-solar', name: '☀️ Energia Solar'   },
-      { id: 'telhado',       name: '🏠 Telhado'         },
-      { id: 'mudancas',      name: '📦 Mudanças'        },
-      { id: 'dedetizacao',   name: '🐜 Dedetização'     },
-      { id: 'instalacoes',   name: '🔩 Instalações'     },
-      { id: 'academia',      name: '💪 Personal Trainer' },
-      { id: 'beleza',        name: '💇 Beleza'          },
-      { id: 'informatica',   name: '💻 Informática'     },
-      { id: 'fotografo',     name: '📷 Fotografia'      },
-      { id: 'design',        name: '🖌️ Design'          },
-      { id: 'traducao',      name: '🌐 Tradução'        },
-      { id: 'motorista',     name: '🚗 Motorista'       },
-      { id: 'culinaria',     name: '👨‍🍳 Culinária'       },
-      { id: 'aulas',         name: '📚 Aulas Particulares' },
-      { id: 'pet',           name: '🐾 Pet Care'        },
+    // ── Categorias ────────────────────────────────────────────────────────
+    // A lista é a do app (/api/categorias). Esta cópia de 24/12/2026 só aparece se ela não
+    // responder, e tem de ser refeita quando a lista do app mudar (cat_001 no octi-app).
+    var CATEGORIAS_RESERVA = [
+      'Elétrica', 'Hidráulica', 'Pintura', 'Reformas e Construção',
+      'Marcenaria', 'Limpeza', 'Ar-Condicionado', 'Jardinagem e Paisagismo',
+      'Serralheria e Vidraçaria', 'Segurança e Automação', 'Impermeabilização', 'Telhado e Cobertura',
+      'Gesso e Drywall', 'Pisos e Revestimentos', 'Mudanças e Carreto', 'Assistência Técnica',
+      'Dedetização', 'Chaveiro', 'Energia Solar', 'Arquitetura e Design',
+      'Engenharia', 'Estofaria', 'Tecnologia e Redes', 'Outros',
     ];
 
-    function preencherCategorias(lista) {
+    // Vai o nome, como o CRM mostra. A lista reserva antiga mandava um código, tipo "eletrica".
+    function preencherCategorias(nomes) {
       var sel = document.getElementById('categoria');
-      lista.forEach(function(cat) {
+      nomes.forEach(function(nome) {
         var opt = document.createElement('option');
-        opt.value = cat.id || cat.name;
-        opt.textContent = cat.name;
+        opt.value = nome;
+        opt.textContent = nome;
         sel.appendChild(opt);
       });
     }
 
-    // Tenta API, cai no fallback
-    fetch('https://octisite-github-io.vercel.app/api/categorias')
-      .then(function(r) { return r.json(); })
+    fetch(API_BASE + '/api/categorias')
+      .then(function(r) { return r.ok ? r.json() : []; })
+      .catch(function() { return []; })
       .then(function(data) {
-        if (Array.isArray(data) && data.length) preencherCategorias(data);
-        else preencherCategorias(CATEGORIAS_FALLBACK);
-      })
-      .catch(function() { preencherCategorias(CATEGORIAS_FALLBACK); });
+        var nomes = Array.isArray(data) ? data.map(function(c) { return c.name; }).filter(Boolean) : [];
+        preencherCategorias(nomes.length ? nomes : CATEGORIAS_RESERVA);
+      });
 
     // ── WhatsApp mask ─────────────────────────────────────────────────────
     // Decapa o "55" (DDI Brasil) quando alguém digita o número completo com
