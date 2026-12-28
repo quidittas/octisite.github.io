@@ -728,6 +728,11 @@ document.getElementById('gateInput').addEventListener('keydown', e => {
 const COVER_CLASS = { ebook: 'cover-ebook', checklist: 'cover-check', video: 'cover-video', audio: 'cover-check' };
 const BADGE_CLASS = { ebook: 'badge-ebook', checklist: 'badge-check', video: 'badge-video', audio: 'badge-check' };
 
+// Todo texto que vem do banco passa por aqui antes de virar HTML.
+function escHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
 function renderCard(item, mode) {
   const coverCls = COVER_CLASS[item.content_type] || 'cover-ebook';
   const badgeCls = BADGE_CLASS[item.content_type] || 'badge-ebook';
@@ -742,16 +747,16 @@ function renderCard(item, mode) {
   const dimmed = comingSoon || !entitled;
   const coverStyle = dimmed ? ' style="opacity:.75"' : '';
   const badgeLabel = comingSoon ? 'Em breve' : (!entitled ? '🔒 Bloqueado' : (item.cover_label || ''));
+  const pages = Number(item.page_count) ? Number(item.page_count) + ' páginas' : '';
 
-  const esc = s => (s || '').replace(/'/g, '&#39;').replace(/"/g, '&quot;');
   let foot;
   if (comingSoon) {
-    foot = `<span class="card-meta">${item.page_count ? item.page_count + ' páginas' : ''}</span><span class="soon-label">Em breve</span>`;
+    foot = `<span class="card-meta">${pages}</span><span class="soon-label">Em breve</span>`;
   } else if (!entitled) {
-    foot = `<span class="card-meta">${item.page_count ? item.page_count + ' páginas' : ''}</span><span class="soon-label">🔒 Bloqueado</span>`;
+    foot = `<span class="card-meta">${pages}</span><span class="soon-label">🔒 Bloqueado</span>`;
   } else {
-    foot = `<span class="card-meta">${item.page_count ? item.page_count + ' páginas' : ''}</span>
-       <button class="btn-read" onclick="openPDF(${item.id},'${esc(item.title)}','${esc(item.cover_label || item.content_type)}')">
+    foot = `<span class="card-meta">${pages}</span>
+       <button class="btn-read" data-title="${escHtml(item.title)}" data-tag="${escHtml(item.cover_label || item.content_type)}" onclick="openPDF(${Number(item.id)}, this.dataset.title, this.dataset.tag)">
          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
          Ler agora →
        </button>`;
@@ -760,13 +765,13 @@ function renderCard(item, mode) {
   return `<div class="card${dimmed ? ' coming-soon' : ''} reveal">
     <div class="cover ${coverCls}"${coverStyle}>
       <img src="/assets/img/brand/octi-icon.png?v=20261223" class="cover-icon" alt="">
-      <span class="badge-tag ${dimmed ? 'badge-soon' : badgeCls}">${badgeLabel}</span>
-      <div class="cover-vol">${item.subtitle || ''}</div>
-      <div class="cover-title">${item.title.replace(/ /g, '<br>')}</div>
+      <span class="badge-tag ${dimmed ? 'badge-soon' : badgeCls}">${escHtml(badgeLabel)}</span>
+      <div class="cover-vol">${escHtml(item.subtitle)}</div>
+      <div class="cover-title">${escHtml(item.title).replace(/ /g, '<br>')}</div>
     </div>
     <div class="card-body">
-      <h3>${item.title}</h3>
-      <p class="desc">${item.description || ''}</p>
+      <h3>${escHtml(item.title)}</h3>
+      <p class="desc">${escHtml(item.description)}</p>
       <div class="card-foot">${foot}</div>
     </div>
   </div>`;
@@ -812,7 +817,7 @@ function renderProgress(entitlement, tiers) {
   const el = document.getElementById('referralProgress');
   if (!entitlement || !entitlement.found) { el.innerHTML = ''; return; }
 
-  const current = { indicacoes: entitlement.indicacoes || 0, efetivados: entitlement.efetivados || 0 };
+  const current = { indicacoes: Number(entitlement.indicacoes) || 0, efetivados: Number(entitlement.efetivados) || 0 };
   const next = tiers
     .filter(t => current[t.metric] < t.threshold)
     .sort((a, b) => (a.threshold - current[a.metric]) - (b.threshold - current[b.metric]))[0];
@@ -822,13 +827,13 @@ function renderProgress(entitlement, tiers) {
   if (entitlement.full_access) {
     nextMsg = 'Você já tem acesso à Academy inteira. 🎉';
   } else if (next) {
-    const falta = next.threshold - current[next.metric];
-    nextMsg = `Faltam <strong>${falta}</strong> ${metricLabel[next.metric]} para desbloquear: <strong>${next.label}</strong>.`;
+    const falta = Number(next.threshold) - current[next.metric];
+    nextMsg = `Faltam <strong>${falta}</strong> ${metricLabel[next.metric]} para desbloquear: <strong>${escHtml(next.label)}</strong>.`;
   }
 
   el.innerHTML = `
     <div class="referral-progress-banner">
-      <p><strong>${entitlement.business_name || 'Você'}</strong> · ${current.indicacoes} indicações · ${current.efetivados} efetivados</p>
+      <p><strong>${escHtml(entitlement.business_name || 'Você')}</strong> · ${current.indicacoes} indicações · ${current.efetivados} efetivados</p>
       ${nextMsg ? `<p>${nextMsg}</p>` : ''}
     </div>`;
 }
