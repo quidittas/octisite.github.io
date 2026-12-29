@@ -53,7 +53,7 @@
     corpo.textContent = '';
     corpo.classList.remove('troca');
     if (fim) {
-      var foto = um('template', todos('li', historia).filter(function (x) { return um('template', x).content.querySelector('.t-fotos'); })[0]).content.querySelector('.t-fotos');
+      var foto = um('template', todos('li', historia).filter(function (x) { return um('template', x).content.querySelector('.t-fotos'); }).pop()).content.querySelector('.t-fotos');
       corpo.appendChild(foto.cloneNode(true));
       var papel = document.createElement('div');
       papel.className = 't-papel';
