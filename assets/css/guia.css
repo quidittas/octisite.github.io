@@ -81,7 +81,7 @@
 .acao:active { transform: scale(.97); }
 .acao .pingo { width: 20px; height: 20px; background: radial-gradient(circle, var(--pingo) 0 5.5px, #fff 6px); }
 .palco .acao:focus-visible { outline: 3px solid #18181b; box-shadow: none; }
-.andar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.andar { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
 .andar button { min-height: 44px; padding: 8px 16px; border: 1.5px solid rgba(255,255,255,.6); border-radius: 8px; background: transparent; color: #fff; font-weight: 600; }
 .andar button:hover:not(:disabled) { background: rgba(255,255,255,.14); }
 .andar button:disabled { opacity: .45; cursor: default; }
