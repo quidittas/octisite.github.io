@@ -128,7 +128,8 @@
 .busca input::placeholder { color: #71717a; opacity: 1; }
 .busca-conta { min-height: 1.6em; margin-top: 4px !important; font-size: 15px !important; color: var(--cinza); }
 .func-grade { margin-top: 12px; }
-.indice ul { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 10px; }
+.indice ul { display: flex; gap: 6px; overflow-x: auto; padding: 4px 4px 12px; scrollbar-width: thin; }
+.indice li { flex: none; }
 .indice a { display: block; padding: 10px 14px; border-radius: 8px; background: #f4f4f4; color: var(--tinta); font-size: 16px; font-weight: 500; white-space: nowrap; }
 .indice a:hover { background: var(--verde-claro); }
 .capitulo { padding-top: 34px; }
@@ -242,7 +243,7 @@ html:not(.js-guia) .respostas, html:not(.js-guia) .historias, html:not(.js-guia)
   .palco-texto, .palco-fone { display: contents; }
   .palco-texto > * { order: 1; }
   .aparelho { order: 2; width: 100%; max-width: 384px; margin: 24px auto 0; }
-  .palco-texto > .licao { order: 3; min-height: 176px; margin-top: 18px; }
+  .palco-texto > .licao { order: 3; min-height: 152px; margin-top: 18px; }
   .andar { order: 4; }
   .aviso-exemplo { order: 5; }
 }
