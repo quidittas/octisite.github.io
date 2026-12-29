@@ -6,7 +6,8 @@
   fetch('https://octisite-github-io.vercel.app/api/categorias')
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (lista) {
-      if (!Array.isArray(lista) || !lista.length) return;
+      // A lista antiga da API vem sem slug: nesse caso fica o que veio no HTML.
+      if (!Array.isArray(lista) || !lista.length || !lista[0].slug) return;
       var nomes = {};
       lista.forEach(function (c) { nomes[c.slug] = c.name; });
       cartoes.forEach(function (cartao) {

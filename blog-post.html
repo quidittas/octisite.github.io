@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <!-- Google Tag Manager -->
@@ -71,9 +71,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/bootstrap-5.0.0-alpha-2.min.css?v=20261223">
   <link rel="stylesheet" href="assets/css/LineIcons.2.0.css?v=20261223">
-  <link rel="stylesheet" href="assets/css/animate.css?v=20261223">
   <link rel="stylesheet" href="assets/css/main.css?v=20261223">
   <link rel="stylesheet" href="assets/css/redesign.css?v=20261223">
+  <link rel="stylesheet" href="assets/css/pingo.css?v=20261229">
 
   <!-- Schema.org BlogPosting é injetado dinamicamente por assets/js/blog-post.js após o carregamento do post -->
 </head>
@@ -95,7 +95,7 @@
               <a class="navbar-brand" href="index.html">
                 <img src="assets/img/brand/octi-wordmark.svg?v=20261223" alt="Octi" width="70" height="32" class="octi-wordmark">
               </a>
-              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Abrir menu">
                 <span class="toggler-icon"></span>
                 <span class="toggler-icon"></span>
                 <span class="toggler-icon"></span>
@@ -124,28 +124,67 @@
   </header>
   <!-- ========================= header end ========================= -->
 
-  <main id="conteudo-principal">
-  <section class="blog-post-section py-5">
-    <div class="container" style="padding-top:48px;">
-      <div id="blog-post-content" class="row justify-content-center">
-        <!-- Conteúdo do post será carregado aqui via JS -->
-      </div>
+  <main id="conteudo-principal" class="pg">
+    <div class="container">
+      <!-- O texto vem de /api/blog, por assets/js/blog-post.js -->
+      <article id="blog-post-content" class="artigo" aria-live="polite"></article>
     </div>
-  </section>
   </main>
 
-  <footer class="footer bg-dark text-white py-4">
-    <div class="container text-center">
+    <footer class="footer-v2">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 mb-40">
+            <div class="footer-brand">
+              <img src="assets/img/brand/octi-wordmark-creme.svg?v=20261223" alt="Octi" width="88" height="40" class="octi-wordmark" loading="lazy" decoding="async" />
+              <p class="footer-tagline">Veja profissionais, peça orçamento e combine direto com quem faz o serviço.</p>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-3 col-6 mb-40">
+            <h5>Navegar</h5>
+            <ul class="footer-links">
+              <li><a href="index.html#home">Início</a></li>
+              <li><a href="index.html#categorias">Categorias</a></li>
+              <li><a href="index.html#como-funciona">Como Funciona</a></li>
+              <li><a href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=rodape" data-ga-event="footer_app_web">Abrir no navegador</a></li>
+              <li><a href="index.html#download">Baixar App</a></li>
+              <li><a href="blog.html">Blog</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-3 col-6 mb-40">
+            <h5>Profissionais</h5>
+            <ul class="footer-links">
+              <li><a href="cadastro-prestador.html#cadastro">Cadastrar-se</a></li>
+              <li><a href="index.html#categorias">Ver Categorias</a></li>
+              <li><a href="guia.html">Guia</a></li>
+              <li><a href="ajuda-prestador.html">Ajuda</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-40">
+            <h5>Suporte</h5>
+            <ul class="footer-links">
+              <li><a href="about.html">Sobre Nós</a></li>
+              <li><a href="privacity.html">Política de Privacidade</a></li>
+              <li><a href="terms.html">Termos de Serviço</a></li>
+              <li><a href="accessibility.html">Acessibilidade</a></li>
+              <li><a href="https://wa.me/5551995391428" target="_blank" rel="noopener">WhatsApp</a></li>
+              <li><a href="mailto:suporte@octi.site">suporte@octi.site</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container">
       <p>&copy; 2026 Octi. Todos os direitos reservados. Quidittas Int. Emp.</p>
-    </div>
-  </footer>
+        </div>
+      </div>
+    </footer>
 
   <script src="assets/js/bootstrap.5.0.0.alpha-2-min.js?v=20261223"></script>
   <script src="assets/js/main.js?v=20261223"></script>
-  <script src="assets/js/wow.min.js?v=20261223"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.4.16/purify.min.js"
           integrity="sha512-flQmhkXNRQ3iUfvtdCobtpMjCb6kE+zLnTiAulAQJ3WykVfy84JvCMOo6vhwWXHTXjR25h9Zj+LyGFRWKjRoag=="
           crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="assets/js/blog-post.js?v=20261223"></script>
+  <script src="assets/js/blog-post.js?v=20261229"></script>
 </body>
 </html>
