@@ -1,0 +1,58 @@
+/* Página de pedido sem conta (pedir.html). Só o que ela usa, para abrir rápido no celular. */
+:root { --verde: #1a5c40; --verde-escuro: #0f3a28; --creme: #f6f1e7; --tinta: #0f2a1e; --tinta-2: #3d5248; --linha: #8a9c91; --erro: #b42318; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--creme); color: var(--tinta); font: 400 1.0625rem/1.5 Outfit, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--verde); }
+.pular { position: absolute; left: 8px; top: -60px; background: var(--verde); color: #fff; padding: 12px 16px; border-radius: 8px; z-index: 2; }
+.pular:focus { top: 8px; }
+.topo { max-width: 560px; margin: 0 auto; padding: 20px 20px 0; }
+.topo a { display: inline-block; padding: 8px 0; }
+.topo img { display: block; height: 28px; width: auto; }
+.folha { max-width: 560px; margin: 0 auto; padding: 12px 20px 40px; }
+h1 { font-size: 1.75rem; line-height: 1.2; font-weight: 700; margin: 16px 0 12px; outline: none; }
+h2 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; }
+.abre { margin: 0 0 28px; color: var(--tinta-2); }
+
+.campo { margin: 0 0 24px; padding: 0; border: 0; min-width: 0; }
+.campo label, .campo legend, .campo .rotulo { display: block; font-weight: 600; margin: 0 0 6px; padding: 0; }
+.opcional { font-weight: 400; color: var(--tinta-2); }
+#caixa-outro { margin-top: 12px; }
+input[type=text], input[type=tel], select, textarea {
+  width: 100%; min-height: 48px; padding: 11px 14px; font: inherit; color: inherit; background: #fff;
+  border: 1px solid var(--linha); border-radius: 8px;
+}
+textarea { display: block; resize: vertical; }
+::placeholder { color: #66776d; opacity: 1; }
+:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+.dica { margin: 6px 0 0; font-size: .9375rem; color: var(--tinta-2); }
+.erro { margin: 6px 0 0; font-size: .9375rem; font-weight: 500; color: var(--erro); }
+.erro:empty { display: none; }
+.errado input[type=text], .errado input[type=tel], .errado select, .errado textarea { border-color: var(--erro); box-shadow: inset 0 0 0 1px var(--erro); }
+
+.opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.opcoes label { position: relative; margin: 0; font-weight: 500; }
+.opcoes input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opcoes span { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px; text-align: center; background: #fff; border: 1px solid var(--linha); border-radius: 8px; }
+.opcoes input:checked + span { background: var(--verde); border-color: var(--verde); color: #fff; }
+.opcoes input:focus-visible + span { outline: 3px solid var(--verde); outline-offset: 2px; }
+
+.foto { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.foto input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.campo .botao-foto { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; margin: 0; background: #fff; border: 1px solid var(--verde); border-radius: 8px; color: var(--verde); cursor: pointer; }
+.foto:focus-within .botao-foto { outline: 3px solid var(--verde); outline-offset: 2px; }
+#previa { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; }
+button.texto { min-height: 44px; background: none; border: 0; padding: 0 4px; font: inherit; color: var(--verde); text-decoration: underline; cursor: pointer; }
+
+.fora { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.aviso { margin: 0 0 24px; padding-top: 20px; border-top: 1px solid #cfd8cf; font-size: .9375rem; color: var(--tinta-2); }
+.aviso h2, .aviso strong { color: var(--tinta); }
+.aviso p { margin: 0 0 8px; }
+.recado { padding: 12px 14px; border: 1px solid var(--erro); border-radius: 8px; background: #fff; color: var(--erro); }
+#enviar, .botao { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--verde); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+#enviar:hover, .botao:hover { background: var(--verde-escuro); }
+#enviar[aria-disabled=true] { opacity: .7; cursor: progress; }
+.passos { margin: 0 0 24px; padding-left: 1.4em; }
+.passos li { margin-bottom: 12px; padding-left: 4px; }
+.rodape { max-width: 560px; margin: 0 auto; padding: 20px; border-top: 1px solid #cfd8cf; font-size: .875rem; color: var(--tinta-2); }
+.rodape a { display: inline-block; padding: 8px 12px 8px 0; }
