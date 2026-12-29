@@ -14,14 +14,11 @@ async function carregarConteudoPost() {
 
   const slug = getSlug();
   if (!slug) {
-    container.innerHTML = '<div class="col-12 text-center py-5 text-muted">Post não encontrado.</div>';
+    container.innerHTML = '<p>Não achamos esse texto.</p><p><a class="seguir" href="blog.html">Ver todos os textos</a></p>';
     return;
   }
 
-  container.innerHTML = `
-    <div class="col-12 text-center py-5">
-      <div class="spinner-border text-primary" role="status"></div>
-    </div>`;
+  container.innerHTML = "<p>Abrindo o texto…</p>";
 
   try {
     const res = await fetch(`${API_BASE}/api/blog?slug=${encodeURIComponent(slug)}`);
@@ -33,7 +30,7 @@ async function carregarConteudoPost() {
     container.innerHTML = "";
 
     if (!post) {
-      container.innerHTML = '<div class="col-12 text-center py-5 text-muted">Post não encontrado.</div>';
+      container.innerHTML = '<p>Não achamos esse texto.</p><p><a class="seguir" href="blog.html">Ver todos os textos</a></p>';
       return;
     }
 
@@ -43,38 +40,19 @@ async function carregarConteudoPost() {
         })
       : "";
 
+    // A capa repete o título dentro da imagem, então fica só para o compartilhamento (og:image).
+    const dados = [date, post.author ? `por ${escHtml(post.author)}` : ""].filter(Boolean).join(", ");
     container.innerHTML = `
-      <div class="col-lg-8 mx-auto">
-        <div class="card shadow-lg wow fadeInUp" data-wow-delay=".1s">
-          ${post.cover_url
-            ? `<img
-                src="${post.cover_url}"
-                class="card-img-top"
-                alt="${escHtml(post.title)}"
-                width="800"
-                height="400"
-                style="max-height:400px;object-fit:cover;"
-                fetchpriority="high"
-                decoding="async"
-                onerror="this.style.display='none'"
-              >`
-            : ""}
-          <div class="card-body p-4 p-lg-5">
-            <h1 class="card-title h2 mb-3">${escHtml(post.title)}</h1>
-            <div class="d-flex align-items-center gap-3 mb-4 text-muted small">
-              ${date ? `<span>📅 ${date}</span>` : ""}
-              ${post.author ? `<span>✍️ ${escHtml(post.author)}</span>` : ""}
-            </div>
-            <div class="blog-post-body">
-              ${sanitizeHtml(post.content) || "<p>Conteúdo não disponível.</p>"}
-            </div>
-          </div>
-          <div class="card-footer py-3 px-4">
-            <a href="blog.html" class="btn btn-outline-primary btn-sm">
-              ← Voltar ao Blog
-            </a>
-          </div>
-        </div>
+      <p><a class="seguir" href="blog.html">Todos os textos</a></p>
+      <h1>${escHtml(semEmoji(post.title))}</h1>
+      ${dados ? `<p class="artigo-dados">${dados}</p>` : ""}
+      <div class="artigo-corpo">${sanitizeHtml(post.content) || "<p>Conteúdo não disponível.</p>"}</div>
+      <div class="artigo-fim">
+        <h2>O que precisa ser resolvido aí?</h2>
+        <p class="botoes">
+          <a class="botao" href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=blog" data-ga-event="blog_app_web">Pedir orçamento</a>
+          <a class="seguir" href="guia.html" data-ga-event="blog_guia">Ver o guia da Octi</a>
+        </p>
       </div>`;
 
     atualizarMetaTags(post, slug);
@@ -82,8 +60,13 @@ async function carregarConteudoPost() {
 
   } catch (err) {
     console.error("Erro ao carregar post:", err);
-    container.innerHTML = '<div class="col-12 text-center py-5 text-muted">Não foi possível carregar o post.</div>';
+    container.innerHTML = '<p>Não foi possível abrir o texto agora. Tente de novo daqui a pouco.</p>';
   }
+}
+
+// Alguns títulos antigos começam com emoji; na página fica só o texto.
+function semEmoji(titulo) {
+  return (titulo || "").replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, "");
 }
 
 function escHtml(str) {
@@ -113,7 +96,7 @@ function atualizarMetaTags(post, slug) {
   const description = plainTextExcerpt(post.content, 160) ||
     "Leia as últimas dicas e novidades do blog Octi sobre contratação de prestadores de serviços.";
   const image = post.cover_url || "https://octi.site/assets/img/og/og-octi.jpg";
-  const fullTitle = `${post.title} | Blog Octi`;
+  const fullTitle = `${semEmoji(post.title)} | Blog Octi`;
 
   document.title = fullTitle;
   document.getElementById("page-title").textContent = fullTitle;

@@ -3,21 +3,28 @@
 
   <url>
     <loc>https://octi.site/</loc>
-    <lastmod>2026-06-29</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://octi.site/blog.html</loc>
-    <lastmod>2026-06-29</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://octi.site/cadastro-prestador.html</loc>
-    <lastmod>2026-06-29</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://octi.site/guia.html</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -31,7 +38,7 @@
 
   <url>
     <loc>https://octi.site/about.html</loc>
-    <lastmod>2026-06-29</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

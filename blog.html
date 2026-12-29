@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <!-- Google Tag Manager -->
@@ -19,7 +19,7 @@
 
   <!-- === SEO primário === -->
   <title>Blog Octi — Dicas sobre Serviços e Profissionais | Octi</title>
-  <meta name="description" content="Dicas, guias e novidades sobre contratação de prestadores de serviços, manutenção residencial e empreendedorismo para autônomos no blog do Octi." />
+  <meta name="description" content="Dicas, guias e novidades sobre contratação de prestadores de serviços, manutenção residencial e empreendedorismo para autônomos no blog da Octi." />
   <link rel="canonical" href="https://octi.site/blog.html" />
 
   <!-- === Geo === -->
@@ -73,9 +73,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/bootstrap-5.0.0-alpha-2.min.css?v=20261223">
   <link rel="stylesheet" href="assets/css/LineIcons.2.0.css?v=20261223">
-  <link rel="stylesheet" href="assets/css/animate.css?v=20261223">
   <link rel="stylesheet" href="assets/css/main.css?v=20261223">
   <link rel="stylesheet" href="assets/css/redesign.css?v=20261223">
+  <link rel="stylesheet" href="assets/css/pingo.css?v=20261229">
 
   <!-- === Schema.org: CollectionPage === -->
   <script type="application/ld+json">
@@ -116,7 +116,7 @@
               <a class="navbar-brand" href="index.html">
                 <img src="assets/img/brand/octi-wordmark.svg?v=20261223" alt="Octi" width="70" height="32" class="octi-wordmark">
               </a>
-              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Abrir menu">
                 <span class="toggler-icon"></span>
                 <span class="toggler-icon"></span>
                 <span class="toggler-icon"></span>
@@ -127,6 +127,7 @@
                   <li class="nav-item"><a href="index.html#categorias">Categorias</a></li>
                   <li class="nav-item"><a href="index.html#como-funciona">Como Funciona</a></li>
                   <li class="nav-item"><a href="cadastro-prestador.html">Para profissionais</a></li>
+                  <li class="nav-item"><a href="guia.html">Guia</a></li>
                   <li class="nav-item"><a href="blog.html">Blog</a></li>
                   <li class="nav-item nav-cta"><a href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=menu" data-ga-event="menu_app_web">Buscar profissional</a></li>
                 </ul>
@@ -144,29 +145,71 @@
   </header>
   <!-- ========================= header end ========================= -->
 
-  <main id="conteudo-principal">
-  <!-- Blog Section -->
-  <section class="blog-section py-5">
-    <div class="container" style="padding-top:48px;">
-      <h1 class="mb-2 text-center">Blog Octi</h1>
-      <p class="text-center text-muted mb-4">Dicas, guias e novidades sobre contratação de prestadores de serviços, manutenção residencial e empreendedorismo para autônomos.</p>
-      <div id="blog-posts" class="row g-4">
-        <!-- Os posts do blog serão carregados aqui via JS -->
+  <main id="conteudo-principal" class="pg">
+    <section class="capa">
+      <div class="container">
+        <h1>Antes de contratar, antes de cobrar</h1>
+        <p class="apoio">Textos curtos para contratar melhor e para trabalhar por conta própria.</p>
       </div>
-    </div>
-  </section>
+    </section>
+    <section class="posts" aria-label="Textos do blog">
+      <!-- A lista vem de /api/blog, por assets/js/blog.js -->
+      <div id="blog-posts" class="container" aria-live="polite"></div>
+    </section>
   </main>
 
   <!-- Footer -->
-  <footer class="footer bg-dark text-white py-4">
-    <div class="container text-center">
+    <footer class="footer-v2">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 mb-40">
+            <div class="footer-brand">
+              <img src="assets/img/brand/octi-wordmark-creme.svg?v=20261223" alt="Octi" width="88" height="40" class="octi-wordmark" loading="lazy" decoding="async" />
+              <p class="footer-tagline">Veja profissionais, peça orçamento e combine direto com quem faz o serviço.</p>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-3 col-6 mb-40">
+            <h5>Navegar</h5>
+            <ul class="footer-links">
+              <li><a href="index.html#home">Início</a></li>
+              <li><a href="index.html#categorias">Categorias</a></li>
+              <li><a href="index.html#como-funciona">Como Funciona</a></li>
+              <li><a href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=rodape" data-ga-event="footer_app_web">Abrir no navegador</a></li>
+              <li><a href="index.html#download">Baixar App</a></li>
+              <li><a href="blog.html">Blog</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-3 col-6 mb-40">
+            <h5>Profissionais</h5>
+            <ul class="footer-links">
+              <li><a href="cadastro-prestador.html#cadastro">Cadastrar-se</a></li>
+              <li><a href="index.html#categorias">Ver Categorias</a></li>
+              <li><a href="guia.html">Guia</a></li>
+              <li><a href="ajuda-prestador.html">Ajuda</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-40">
+            <h5>Suporte</h5>
+            <ul class="footer-links">
+              <li><a href="about.html">Sobre Nós</a></li>
+              <li><a href="privacity.html">Política de Privacidade</a></li>
+              <li><a href="terms.html">Termos de Serviço</a></li>
+              <li><a href="accessibility.html">Acessibilidade</a></li>
+              <li><a href="https://wa.me/5551995391428" target="_blank" rel="noopener">WhatsApp</a></li>
+              <li><a href="mailto:suporte@octi.site">suporte@octi.site</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container">
       <p>&copy; 2026 Octi. Todos os direitos reservados.</p>
-    </div>
-  </footer>
+        </div>
+      </div>
+    </footer>
 
   <script src="assets/js/bootstrap.5.0.0.alpha-2-min.js?v=20261223"></script>
   <script src="assets/js/main.js?v=20261223"></script>
-  <script src="assets/js/wow.min.js?v=20261223"></script>
-  <script src="assets/js/blog.js?v=20261223"></script>
+  <script src="assets/js/blog.js?v=20261229"></script>
 </body>
 </html>
