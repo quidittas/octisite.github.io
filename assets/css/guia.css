@@ -79,7 +79,7 @@
 [data-lado="cliente"] .acao { background: var(--acao); }
 .acao:hover { filter: brightness(.9); }
 .acao:active { transform: scale(.97); }
-.acao .pingo { width: 19px; height: 19px; border: 3px solid #fff; }
+.acao .pingo { width: 20px; height: 20px; background: radial-gradient(circle, var(--pingo) 0 5.5px, #fff 6px); }
 .palco .acao:focus-visible { outline: 3px solid #18181b; box-shadow: none; }
 .andar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
 .andar button { min-height: 44px; padding: 8px 16px; border: 1.5px solid rgba(255,255,255,.6); border-radius: 8px; background: transparent; color: #fff; font-weight: 600; }
@@ -252,7 +252,7 @@ html:not(.js-guia) .respostas, html:not(.js-guia) .historias, html:not(.js-guia)
   .historias { margin-top: 18px; }
   .historias button { flex: 1 1 40%; padding: 9px 12px; font-size: 16px; line-height: 1.25; }
   .aparelho { padding: 6px; border-radius: 28px; }
-  .tela { border-radius: 22px; min-height: 510px; }
+  .tela { border-radius: 22px; min-height: 526px; }
   .tela-topo { min-height: 76px; padding-top: 16px; }
   .palco-sub { font-size: 17px !important; }
   .semana-lista li { flex-wrap: wrap; gap: 0 14px; }
