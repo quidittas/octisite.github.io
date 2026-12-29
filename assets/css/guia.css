@@ -30,7 +30,7 @@
 .js-guia .guia[data-lado="cliente"] [data-para="prestador"] { display: none; }
 
 /* ── Palco: um serviço para tocar ── */
-.palco { position: relative; overflow: hidden; padding: 128px 0 64px; color: #fff; background: var(--tijolo); transition: background-color .5s ease; }
+.palco { position: relative; overflow: hidden; overflow: clip; padding: 128px 0 64px; color: #fff; background: var(--tijolo); transition: background-color .5s ease; }
 .palco[data-lado="cliente"] { background: var(--verde); }
 .palco-o { position: absolute; right: -9vw; top: 40px; width: min(74vw, 980px); max-width: none; fill: #000; opacity: .1; }
 .palco-grade { position: relative; display: grid; gap: 28px; }
@@ -52,7 +52,7 @@
 
 .palco-fone { width: 100%; max-width: 384px; margin: 0 auto; }
 .aparelho { padding: 9px; border-radius: 34px; background: #18181b; box-shadow: 0 30px 60px rgba(0,0,0,.34), inset 0 0 0 1.5px #52525b; }
-.tela { display: flex; flex-direction: column; min-height: 560px; border-radius: 26px; overflow: hidden; background: #fff; color: var(--tinta); font-size: 15px; line-height: 1.35; }
+.tela { display: flex; flex-direction: column; min-height: 560px; border-radius: 26px; overflow: hidden; overflow: clip; background: #fff; color: var(--tinta); font-size: 15px; line-height: 1.35; }
 .tela-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 84px; padding: 22px 16px 14px; background: var(--tijolo); color: #fff; transition: background-color .5s ease; }
 [data-lado="cliente"] .tela-topo { background: var(--verde); }
 .tela-titulo { display: block; font-size: 19px; line-height: 1.18; }
