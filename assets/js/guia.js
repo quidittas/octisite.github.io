@@ -227,7 +227,7 @@
         });
         respondidas++;
         if (acertou) certas++;
-        um('.placar').textContent = (acertou ? 'Isso. ' : 'Quase. ') + certas + ' de ' + respondidas + (respondidas === perguntas.length ? (certas === perguntas.length ? '. Você já sabe as regras.' : '. Fim das perguntas.') : '');
+        um('.placar').textContent = (acertou ? 'Isso. ' : 'Quase. ') + 'Você acertou ' + certas + ' de ' + respondidas + (respondidas === perguntas.length ? (certas === perguntas.length ? '. Você já sabe as regras.' : '. Fim das perguntas.') : '');
       });
     });
   });
