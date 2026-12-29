@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html class="no-js" lang="pt-BR">
   <head>
     <!-- Google Tag Manager -->
@@ -107,8 +107,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-    <link rel="preconnect" href="https://tdttqltbnizljmsajqlc.supabase.co" />
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
     <link rel="dns-prefetch" href="https://www.google-analytics.com" />
     <link rel="dns-prefetch" href="https://play.google.com" />
@@ -118,9 +116,10 @@
 
     <link rel="stylesheet" href="assets/css/bootstrap-5.0.0-alpha-2.min.css?v=20261223" />
     <link rel="stylesheet" href="assets/css/LineIcons.2.0.css?v=20261223" />
-    <link rel="stylesheet" href="assets/css/animate.css?v=20261223" />
     <link rel="stylesheet" href="assets/css/main.css?v=20261223" />
     <link rel="stylesheet" href="assets/css/redesign.css?v=20261223" />
+    <link rel="stylesheet" href="assets/css/pingo.css?v=20261229" />
+    <link rel="stylesheet" href="assets/css/inicio.css?v=20261231" />
 
     <!-- === Schema.org: Organization === -->
     <script type="application/ld+json">
@@ -137,7 +136,7 @@
         "width": 512,
         "height": 512
       },
-      "description": "Plataforma brasileira que conecta clientes a prestadores de serviços locais — eletricistas, encanadores, pintores, diaristas e outras, em 24 categorias. 100% gratuita.",
+      "description": "Plataforma brasileira que conecta clientes a prestadores de serviços locais — eletricistas, encanadores, pintores, diaristas e outros profissionais para a casa. Gratuita, sem comissão.",
       "areaServed": { "@type": "Country", "name": "Brasil" },
       "contactPoint": {
         "@type": "ContactPoint",
@@ -194,7 +193,7 @@
       },
       "speakable": {
         "@type": "SpeakableSpecification",
-        "cssSelector": [".hero-desc", "h1", ".faq-answer p"]
+        "cssSelector": [".hero-desc", "h1", ".duvidas details p"]
       }
     }
     </script>
@@ -205,7 +204,7 @@
       "@context": "https://schema.org",
       "@type": "MobileApplication",
       "name": "Octi — Prestadores de Serviços",
-      "description": "App para encontrar e contratar prestadores de serviços locais. Eletricistas, encanadores, pintores, diaristas e outras, em 24 categorias.",
+      "description": "App para encontrar e contratar prestadores de serviços locais. Eletricistas, encanadores, pintores, diaristas e outros profissionais para a casa.",
       "applicationCategory": "LifestyleApplication",
       "applicationSubCategory": "Home Services",
       "operatingSystem": "Android",
@@ -222,7 +221,7 @@
       "@context": "https://schema.org",
       "@type": "MobileApplication",
       "name": "Octi — Prestadores de Serviços",
-      "description": "App para encontrar e contratar prestadores de serviços locais. Eletricistas, encanadores, pintores, diaristas e outras, em 24 categorias.",
+      "description": "App para encontrar e contratar prestadores de serviços locais. Eletricistas, encanadores, pintores, diaristas e outros profissionais para a casa.",
       "applicationCategory": "LifestyleApplication",
       "applicationSubCategory": "Home Services",
       "operatingSystem": "iOS",
@@ -238,8 +237,8 @@
     {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      "name": "Categorias de Serviços no Octi",
-      "description": "24 categorias de prestadores de serviços locais disponíveis no Octi",
+      "name": "Categorias de Serviços na Octi",
+      "description": "Categorias de prestadores de serviços locais disponíveis na Octi",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Eletricista" },
         { "@type": "ListItem", "position": 2, "name": "Encanador" },
@@ -258,25 +257,37 @@
     {
       "@context": "https://schema.org",
       "@type": "HowTo",
-      "name": "Como pedir um serviço pelo Octi",
+      "name": "Como um serviço anda na Octi",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "Busque",
-          "text": "Abra a busca no navegador ou no aplicativo, escolha a categoria e veja os profissionais. Para olhar, não precisa de conta."
+          "name": "Marina conta o que precisa",
+          "text": "Ela diz o bairro e, se quiser, põe uma foto."
         },
         {
           "@type": "HowToStep",
           "position": 2,
-          "name": "Peça orçamento",
-          "text": "Crie sua conta grátis, conte o que precisa e fale com o profissional pelo chat."
+          "name": "João manda o orçamento",
+          "text": "Até aqui ele só vê o bairro, nunca a rua."
         },
         {
           "@type": "HowToStep",
           "position": 3,
-          "name": "Combine direto",
-          "text": "Compare os orçamentos e acerte preço, prazo e pagamento direto com o profissional. Depois do serviço, deixe sua avaliação."
+          "name": "Marina escolhe",
+          "text": "Ela pode comparar e perguntar antes de aceitar. Depois do aceite, o João vê o endereço."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "João faz o serviço",
+          "text": "O pagamento é direto entre os dois, sem comissão."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "O chuveiro esquenta",
+          "text": "Quem dá o serviço por pronto é ela. Depois, ela avalia o João."
         }
       ]
     }
@@ -290,10 +301,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Pedir ou se cadastrar custa alguma coisa?",
+          "name": "Quanto custa usar a Octi?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Não. Buscar, pedir orçamento e se cadastrar como profissional é grátis, e o Octi não cobra comissão. O serviço você paga direto ao profissional."
+            "text": "Nada. Pedir orçamento é grátis, e a Octi não cobra comissão. O serviço você paga direto a quem fez."
           }
         },
         {
@@ -301,31 +312,31 @@
           "name": "Preciso instalar o aplicativo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Não. A busca abre no navegador do celular ou do computador, sem conta. Para pedir orçamento ou conversar, crie uma conta grátis. Se preferir o aplicativo, ele está no Google Play e na App Store."
+            "text": "Não. A Octi abre no navegador do celular ou do computador, e para olhar você nem precisa de conta. Ela só é pedida na hora de pedir orçamento ou conversar."
           }
         },
         {
           "@type": "Question",
-          "name": "Tem profissionais na minha cidade?",
+          "name": "Já tem profissional no meu bairro?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Estamos no Rio Grande do Sul e chegando a Porto Alegre, então a lista ainda é curta em muitos lugares. Abra a busca, escolha a categoria e veja quem aparece. Se não encontrar, fale com a gente pelo WhatsApp."
+            "text": "Estamos começando por Porto Alegre e região, então em muitos bairros a lista ainda é curta. Abra a busca e veja quem atende. Se não aparecer ninguém, chame a gente no WhatsApp."
           }
         },
         {
           "@type": "Question",
-          "name": "Como escolho o profissional?",
+          "name": "A Octi verifica os profissionais?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Abra o perfil, veja os serviços, as fotos e as avaliações, quando houver, e converse antes de fechar. Os profissionais são independentes: preço, prazo e forma de pagamento são combinados direto entre vocês."
+            "text": "Não. A Octi não confere documentos e não executa o serviço: os profissionais são independentes. O perfil mostra os serviços, as fotos e as avaliações de quem já contratou, quando houver. Converse antes de fechar."
           }
         },
         {
           "@type": "Question",
-          "name": "Sou profissional. Como me cadastro?",
+          "name": "Presto serviço. Como entro?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Preencha a página de cadastro com seus dados, sua categoria e sua cidade. Nossa equipe entra em contato pelo WhatsApp para dar sequência."
+            "text": "Preencha o cadastro com seus dados, o que você faz e onde atende. A gente chama você no WhatsApp para os próximos passos."
           }
         }
       ]
@@ -361,6 +372,7 @@
                     <li class="nav-item"><a class="page-scroll" href="#categorias">Categorias</a></li>
                     <li class="nav-item"><a class="page-scroll" href="#como-funciona">Como Funciona</a></li>
                     <li class="nav-item"><a href="cadastro-prestador.html">Para profissionais</a></li>
+                    <li class="nav-item"><a href="guia.html">Guia</a></li>
                     <li class="nav-item"><a href="blog.html">Blog</a></li>
                     <li class="nav-item nav-cta"><a href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=menu" data-ga-event="menu_app_web">Buscar profissional</a></li>
                   </ul>
@@ -372,590 +384,220 @@
       </div>
     </header>
 
-    <main id="conteudo-principal">
+    <main id="conteudo-principal" class="pg inicio">
 
-    <!-- ========================= Hero ========================= -->
-    <section id="home" class="hero-v2">
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-lg-7">
-            <span class="hero-badge">Chegando a Porto Alegre</span>
-            <h1>Precisa de um eletricista, encanador ou pintor?</h1>
-            <p class="hero-desc">
-              Veja profissionais por categoria, peça orçamento e converse direto com quem faz o serviço. Pedir é grátis.
-            </p>
-            <div class="hero-actions">
-              <a href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=hero" class="btn-primary-v2 btn-accent" data-ga-event="hero_app_web">
-                Buscar profissional <i class="lni lni-arrow-right"></i>
-              </a>
-              <a href="cadastro-prestador.html" class="btn-secondary-v2" data-ga-event="hero_cadastro">
-                Sou profissional
-              </a>
-            </div>
-            <p class="hero-note">Abre no navegador. Para olhar, não precisa instalar nem criar conta.</p>
-            <p class="hero-stores">
-              Prefere o aplicativo?
-              <a href="https://play.google.com/store/apps/details?id=com.homerbr.Octi" target="_blank" rel="noopener" data-ga-event="hero_play_store"><i class="lni lni-play-store"></i> Google Play</a>
-              <a href="https://apps.apple.com/br/app/octi/id6794063750" target="_blank" rel="noopener" data-ga-event="hero_app_store"><i class="lni lni-apple"></i> App Store</a>
-            </p>
-          </div>
-          <div class="col-lg-5">
-            <div class="fone" role="img" aria-label="Ilustração da busca do Octi, com categorias e serviços de elétrica">
-              <div class="fone-tela" aria-hidden="true">
-                <div class="fone-topo">
-                  <strong>O que você precisa hoje?</strong>
-                  <span class="fone-busca"><i class="lni lni-search-alt"></i> Encanador, diarista, pintor…</span>
-                </div>
-                <div class="fone-chips">
-                  <span class="on"><i class="lni lni-bolt"></i> Elétrica</span>
-                  <span><i class="lni lni-drop"></i> Hidráulica</span>
-                  <span><i class="lni lni-paint-roller"></i> Pintura</span>
-                </div>
-                <strong class="fone-tit">Serviços de Elétrica</strong>
-                <div class="fone-grade">
-                  <span><i class="lni lni-plug"></i>Tomadas e interruptores</span>
-                  <span><i class="lni lni-bulb"></i>Lustre e luminária</span>
-                  <span><i class="lni lni-control-panel"></i>Quadro de disjuntores</span>
-                  <span><i class="lni lni-drop"></i>Chuveiro elétrico</span>
-                </div>
-                <div class="fone-cartao">
-                  <div><b>Não encontrou o que precisa?</b><small>Conte o serviço e receba orçamentos.</small></div>
-                  <em>Criar projeto</em>
-                </div>
-              </div>
+    <!-- Personagens: cada pessoa é um "i" da marca, corpo reto e cabeça redonda. Laranja vivo é só do pingo. -->
+    <svg width="0" height="0" class="moldes" aria-hidden="true" focusable="false">
+      <symbol id="marina" viewBox="0 0 80 150">
+        <circle cx="40" cy="9" r="9" fill="#2b1a12"/>
+        <rect x="21" y="60" width="38" height="90" rx="3" style="fill:var(--corpo,#1a5c40)"/>
+        <path d="M30 60a10 9 0 0 0 20 0z" fill="#b97a55"/>
+        <circle cx="40" cy="35" r="23" fill="#c98d68"/>
+        <path d="M16 38C14 20 26 10 40 10s26 10 24 28c-4-9-10-14-17-16-8 7-20 9-31 16z" fill="#2b1a12"/>
+        <circle cx="32" cy="38" r="2.7" fill="#18181b"/><circle cx="49" cy="38" r="2.7" fill="#18181b"/>
+        <path d="M34 46q6.5 6 13 0" fill="none" stroke="#18181b" stroke-width="2.6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="joao" viewBox="0 0 80 150">
+        <rect x="21" y="60" width="38" height="90" rx="3" fill="#9a3f12"/>
+        <path d="M30 60a10 9 0 0 0 20 0z" fill="#6d4128"/>
+        <circle cx="40" cy="35" r="23" fill="#7d4c30"/>
+        <path d="M18 42a22 22 0 0 0 44 0c-6 5-10 3-13 1-5-3-13-3-18 0-3 2-7 4-13-1z" fill="#1d120c"/>
+        <path d="M35 49q5 4 10 0" fill="none" stroke="#f6f1e7" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="32" cy="35" r="2.7" fill="#18181b"/><circle cx="49" cy="35" r="2.7" fill="#18181b"/>
+        <path d="M16 29a24 21 0 0 1 48 0z" fill="#6b2a0b"/><path d="M42 23h31a4 4 0 0 1 0 8H42z" fill="#4d1d06"/>
+        <rect x="19" y="112" width="42" height="9" fill="#18181b"/><path d="M46 112h13v17a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3z" fill="#e3dac6"/>
+      </symbol>
+      <symbol id="folha-verde" viewBox="0 0 24 24"><path d="M3 21C3 9 10 3 21 3c0 12-6 18-18 18z" fill="#2f7d58"/></symbol>
+    </svg>
+
+    <!-- ========================= Abertura: quatro linhas do combinado, quatro pingos no título ========================= -->
+    <section id="home" class="abertura">
+      <div class="container abertura-grade">
+        <div class="abertura-texto">
+          <h1 aria-label="Serviço combinado, com os pingos nos is.">
+            <span aria-hidden="true">Serv<span class="i" data-i="0">ı</span>ço comb<span class="i" data-i="1">ı</span>nado, com os p<span class="i" data-i="2">ı</span>ngos nos <span class="i" data-i="3">ı</span>s.</span>
+          </h1>
+          <p class="hero-desc">Conte o que precisa, receba orçamentos e deixe tudo acertado antes de o serviço começar. Em Porto Alegre e região.</p>
+          <p class="botoes">
+            <a class="botao" href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=hero" data-ga-event="hero_app_web">Pedir orçamento</a>
+            <a class="botao vazado" href="cadastro-prestador.html" data-ga-event="hero_cadastro">Sou profissional</a>
+          </p>
+          <p class="miudo">Pedir é grátis e abre aqui mesmo, no navegador.</p>
+        </div>
+
+        <div class="papel" id="papel">
+          <div class="folha">
+            <p class="folha-tit">Combinado <span class="folha-is" aria-hidden="true"><i>ı</i><i>ı</i><i>ı</i><i>ı</i></span><small>exemplo</small></p>
+            <p class="folha-dica" role="status" hidden></p>
+            <dl>
+              <div data-linha="0"><dt>Serviço</dt><dd>Troca da resistência e do disjuntor</dd></div>
+              <div data-linha="1"><dt>Valor</dt><dd>R$ 180,00, pago direto ao João</dd></div>
+              <div data-linha="2"><dt>Quando</dt><dd>Terça, às 14h</dd></div>
+              <div data-linha="3"><dt>Material</dt><dd>Já no valor</dd></div>
+            </dl>
+            <div class="folha-pe">
+              <ul class="assina"><li class="sim">Você confirmou</li><li class="sim">João confirmou</li></ul>
+              <button type="button" class="outro" hidden>Começar outro</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========================= Trust Bar ========================= -->
-    <div class="trust-bar">
-      <div class="container">
-        <div class="trust-bar-items">
-          <div class="trust-bar-item">
-            <i class="lni lni-comments"></i>
-            <span>Conversa direta com o profissional</span>
-          </div>
-          <div class="trust-bar-item">
-            <i class="lni lni-handshake"></i>
-            <span>Sem comissão</span>
-          </div>
-          <div class="trust-bar-item">
-            <i class="lni lni-map-marker"></i>
-            <span>Busca por distância</span>
-          </div>
-          <div class="trust-bar-item">
-            <i class="lni lni-coin"></i>
-            <span>Grátis para usar</span>
+    <!-- ========================= A casa: toque no que está estragado ========================= -->
+    <section id="categorias" class="casa">
+      <div class="container casa-grade">
+        <div class="casa-texto">
+          <h2>Toque no que está estragado</h2>
+          <p class="apoio">A casa da Marina está precisando de ajuda. Cada conserto é um serviço que dá para pedir na Octi.</p>
+          <div class="ficha" id="ficha">
+            <p class="ficha-conta" role="status">9 consertos esperando</p>
+            <h3 class="ficha-nome">Comece por onde quiser</h3>
+            <p class="ficha-fala">Você vê o tipo de serviço e um jeito simples de contar o problema.</p>
+            <a class="botao" href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=casa" data-ga-event="casa_app_web">Pedir orçamento</a>
           </div>
         </div>
+        <div class="predio" role="group" aria-label="A casa da Marina">
+          <button type="button" class="comodo telhado" id="c-telhado" aria-pressed="false" data-nome="Telhado e Cobertura" data-fala="Quando chove, pinga água da telha quebrada perto da chaminé." data-feito="Telha nova, chuva do lado de fora.">
+            <svg viewBox="0 0 960 150" preserveAspectRatio="none" aria-hidden="true"><path d="M310 20H650L960 150H0z" fill="#5f2508"/><rect x="250" y="0" width="54" height="50" fill="#c9bda3"/><rect x="242" y="0" width="70" height="12" fill="#a99c80"/><path d="M310 24h49v22a24.3 9 0 0 1-49 0z" fill="#86350d"/><path d="M359 24h49v22a24.3 9 0 0 1-49 0z" fill="#9a3f12"/><path d="M407 24h49v22a24.3 9 0 0 1-49 0z" fill="#86350d"/><path d="M456 24h49v22a24.3 9 0 0 1-49 0z" fill="#9a3f12"/><path d="M504 24h49v22a24.3 9 0 0 1-49 0z" fill="#86350d"/><path d="M553 24h49v22a24.3 9 0 0 1-49 0z" fill="#9a3f12"/><path d="M601 24h49v22a24.3 9 0 0 1-49 0z" fill="#86350d"/><path d="M218 54h48v22a23.8 9 0 0 1-48 0z" fill="#9a3f12"/><path d="M266 54h48v22a23.8 9 0 0 1-48 0z" fill="#86350d"/><path d="M313 54h48v22a23.8 9 0 0 1-48 0z" fill="#9a3f12"/><path d="M361 54h48v22a23.8 9 0 0 1-48 0z" fill="#86350d"/><path d="M409 54h48v22a23.8 9 0 0 1-48 0z" fill="#9a3f12"/><path d="M456 54h48v22a23.8 9 0 0 1-48 0z" fill="#86350d"/><path d="M504 54h48v22a23.8 9 0 0 1-48 0z" fill="#9a3f12"/><path class="bom telha" d="M551 54h48v22a23.8 9 0 0 1-48 0z" fill="#86350d"/><path class="ruim" d="M551 54h48v24h-48z" fill="#3b1707"/><path d="M599 54h48v22a23.8 9 0 0 1-48 0z" fill="#9a3f12"/><path d="M647 54h48v22a23.8 9 0 0 1-48 0z" fill="#86350d"/><path d="M694 54h48v22a23.8 9 0 0 1-48 0z" fill="#9a3f12"/><path d="M126 84h47v22a23.6 9 0 0 1-47 0z" fill="#86350d"/><path d="M173 84h47v22a23.6 9 0 0 1-47 0z" fill="#9a3f12"/><path d="M220 84h47v22a23.6 9 0 0 1-47 0z" fill="#86350d"/><path d="M268 84h47v22a23.6 9 0 0 1-47 0z" fill="#9a3f12"/><path d="M315 84h47v22a23.6 9 0 0 1-47 0z" fill="#86350d"/><path d="M362 84h47v22a23.6 9 0 0 1-47 0z" fill="#9a3f12"/><path d="M409 84h47v22a23.6 9 0 0 1-47 0z" fill="#86350d"/><path d="M456 84h47v22a23.6 9 0 0 1-47 0z" fill="#9a3f12"/><path d="M504 84h47v22a23.6 9 0 0 1-47 0z" fill="#86350d"/><path class="bom telha" d="M551 84h47v22a23.6 9 0 0 1-47 0z" fill="#9a3f12"/><path class="ruim" d="M551 84h47v24h-47z" fill="#3b1707"/><path d="M598 84h47v22a23.6 9 0 0 1-47 0z" fill="#86350d"/><path d="M645 84h47v22a23.6 9 0 0 1-47 0z" fill="#9a3f12"/><path d="M692 84h47v22a23.6 9 0 0 1-47 0z" fill="#86350d"/><path d="M740 84h47v22a23.6 9 0 0 1-47 0z" fill="#9a3f12"/><path d="M787 84h47v22a23.6 9 0 0 1-47 0z" fill="#86350d"/><path d="M34 114h47v22a23.5 9 0 0 1-47 0z" fill="#9a3f12"/><path d="M81 114h47v22a23.5 9 0 0 1-47 0z" fill="#86350d"/><path d="M128 114h47v22a23.5 9 0 0 1-47 0z" fill="#9a3f12"/><path d="M175 114h47v22a23.5 9 0 0 1-47 0z" fill="#86350d"/><path d="M222 114h47v22a23.5 9 0 0 1-47 0z" fill="#9a3f12"/><path d="M269 114h47v22a23.5 9 0 0 1-47 0z" fill="#86350d"/><path d="M316 114h47v22a23.5 9 0 0 1-47 0z" fill="#9a3f12"/><path d="M363 114h47v22a23.5 9 0 0 1-47 0z" fill="#86350d"/><path d="M410 114h47v22a23.5 9 0 0 1-47 0z" fill="#9a3f12"/><path d="M457 114h47v22a23.5 9 0 0 1-47 0z" fill="#86350d"/><path d="M503 114h47v22a23.5 9 0 0 1-47 0z" fill="#9a3f12"/><path d="M550 114h47v22a23.5 9 0 0 1-47 0z" fill="#86350d"/><path d="M597 114h47v22a23.5 9 0 0 1-47 0z" fill="#9a3f12"/><path d="M644 114h47v22a23.5 9 0 0 1-47 0z" fill="#86350d"/><path d="M691 114h47v22a23.5 9 0 0 1-47 0z" fill="#9a3f12"/><path d="M738 114h47v22a23.5 9 0 0 1-47 0z" fill="#86350d"/><path d="M785 114h47v22a23.5 9 0 0 1-47 0z" fill="#9a3f12"/><path d="M832 114h47v22a23.5 9 0 0 1-47 0z" fill="#86350d"/><path d="M879 114h47v22a23.5 9 0 0 1-47 0z" fill="#9a3f12"/><g class="ruim gotas"><path d="M598 112q-8 13 0 18 8-5 0-18z" fill="#a9d6ee"/><path d="M624 100q-8 13 0 18 8-5 0-18z" fill="#a9d6ee"/></g></svg>
+            <span class="comodo-nome">Telhado</span>
+          </button>
+          <button type="button" class="comodo " id="c-ar" aria-pressed="false" data-nome="Ar-Condicionado" data-fala="O ar-condicionado liga, mas não gela e pinga dentro do quarto." data-feito="Quarto fresquinho.">
+            <svg viewBox="0 0 240 170" aria-hidden="true"><rect width="240" height="170" fill="#dfe6ea"/><rect y="146" width="240" height="24" fill="#c3ccd1"/><rect x="66" y="18" width="108" height="36" rx="5" fill="#fff"/><path d="M76 44h88" stroke="#a1a1aa" stroke-width="4"/><circle class="ruim" cx="162" cy="28" r="3.5" fill="#b91c1c"/><circle class="bom" cx="162" cy="28" r="3.5" fill="#2f7d58"/><g class="ruim gotas"><path d="M92 58q-7 11 0 15 7-4 0-15zM140 62q-7 11 0 15 7-4 0-15z" fill="#3d7ea6"/></g><g class="bom brisa" fill="none" stroke="#5fa3c7" stroke-width="5" stroke-linecap="round"><path d="M88 62q-10 10 0 20t0 18"/><path d="M120 62q-10 10 0 20t0 18"/><path d="M152 62q-10 10 0 20t0 18"/></g><path d="M26 146v-46h8v24h172v22z" fill="#7a6d52"/><path d="M34 112h170v18H34z" fill="#1a5c40"/><rect x="40" y="102" width="40" height="13" rx="6" fill="#fff"/></svg>
+            <span class="comodo-nome">Quarto</span>
+          </button>
+          <button type="button" class="comodo " id="c-chuveiro" aria-pressed="false" data-nome="Elétrica" data-fala="O chuveiro parou de esquentar e o disjuntor cai quando ligo." data-feito="Chuveiro quente de novo.">
+            <svg viewBox="0 0 240 170" aria-hidden="true"><rect width="240" height="170" fill="#d3e6de"/><rect y="146" width="240" height="24" fill="#b9cfc4"/><path d="M0 60h240M0 100h240M40 0v146M80 0v146M120 0v146M160 0v146M200 0v146" stroke="#c0d8cd" stroke-width="2"/><path d="M150 0v26h-30" fill="none" stroke="#71717a" stroke-width="7"/><path d="M100 30a20 16 0 0 1 40 0z" fill="#52525b"/><g class="ruim gotas"><path d="M106 36v22M120 40v26M134 36v22" stroke="#3d7ea6" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 9"/></g><g class="bom vapor"><path d="M106 36v24M120 38v26M134 36v24" stroke="#6fb3a0" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 9"/><path d="M66 96q-12-14 0-28t0-28M178 96q12-14 0-28t0-28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><g class="treme"><svg x="88" y="66" width="64" height="104" viewBox="0 0 80 130" preserveAspectRatio="xMidYMin slice"><use href="#marina" width="80" height="150"/></svg></g><path d="M70 118h100v28a8 8 0 0 1-8 8H78a8 8 0 0 1-8-8z" fill="#fff"/><path d="M64 112h112v10H64z" fill="#f6f1e7"/></svg>
+            <span class="comodo-nome">Banheiro</span>
+          </button>
+          <button type="button" class="comodo " id="c-armario" aria-pressed="false" data-nome="Marcenaria" data-fala="A porta do armário caiu e a gaveta não fecha." data-feito="Porta no lugar, gaveta que desliza.">
+            <svg viewBox="0 0 240 170" aria-hidden="true"><rect width="240" height="170" fill="#f0d9c8"/><rect y="146" width="240" height="24" fill="#d8cdb6"/><rect x="58" y="14" width="124" height="132" fill="#5b4a2f"/><rect x="66" y="22" width="50" height="86" fill="#3a2e1b"/><rect x="124" y="22" width="50" height="86" fill="#8d774f"/><circle cx="131" cy="66" r="3" fill="#f6f1e7"/><path d="M74 30h10v40H74zM88 30h9v34h-9zM101 30h9v46h-9z" fill="#c98d68"/><g class="porta-solta"><rect x="66" y="22" width="50" height="86" fill="#8d774f"/><circle cx="109" cy="66" r="3" fill="#f6f1e7"/></g><g class="gaveta"><rect x="66" y="114" width="108" height="26" fill="#a68d60"/><circle cx="120" cy="127" r="3" fill="#f6f1e7"/></g></svg>
+            <span class="comodo-nome">Quarto de costura</span>
+          </button>
+          <button type="button" class="comodo " id="c-parede" aria-pressed="false" data-nome="Pintura" data-fala="A parede da sala está manchada e com a tinta soltando." data-feito="Parede lisa, cor nova.">
+            <svg viewBox="0 0 240 170" aria-hidden="true"><rect width="240" height="170" fill="#e6dcc6"/><rect y="146" width="240" height="24" fill="#d8cdb6"/><rect class="bom tinta" width="240" height="146" fill="#8fc7a8"/><g class="ruim"><path d="M22 18h58l-8 20 10 16-30 14-24-10 4-18zM150 8h50l12 24-20 20-30-8zM110 60l24-6 12 18-22 14z" fill="#c4b594"/><path d="M34 26h34l-6 12 4 10-18 6-14-8zM162 14h30l6 16-14 10-16-6z" fill="#a89873"/></g><path d="M60 146v-34q0-12 12-12h96q12 0 12 12v34z" fill="#9a3f12"/><path d="M48 146v-24q0-8 9-8t9 8v8h108v-8q0-8 9-8t9 8v24z" fill="#7d310b"/><g class="torto"><rect x="98" y="24" width="48" height="38" fill="#7a6d52"/><rect x="103" y="29" width="38" height="28" fill="#f6f1e7"/><path d="M103 57l12-16 9 9 7-7 10 14z" fill="#1a5c40"/></g></svg>
+            <span class="comodo-nome">Sala</span>
+          </button>
+          <button type="button" class="comodo " id="c-torneira" aria-pressed="false" data-nome="Hidráulica" data-fala="A torneira da cozinha pinga mesmo fechada." data-feito="Torneira seca, conta de água menor.">
+            <svg viewBox="0 0 240 170" aria-hidden="true"><rect width="240" height="170" fill="#f6f1e7"/><rect y="146" width="240" height="24" fill="#d8cdb6"/><rect x="16" y="14" width="84" height="44" fill="#1a5c40"/><path d="M58 14v44" stroke="#0f3d29" stroke-width="3"/><circle cx="51" cy="48" r="2.5" fill="#f6f1e7"/><circle cx="65" cy="48" r="2.5" fill="#f6f1e7"/><rect x="0" y="98" width="240" height="10" fill="#7a6d52"/><rect x="0" y="108" width="240" height="42" fill="#1a5c40"/><path d="M80 108v42M160 108v42" stroke="#0f3d29" stroke-width="3"/><path d="M112 98v14h76v-14z" fill="#d4d4d8"/><path d="M150 98V64q0-16-15-16t-15 14" fill="none" stroke="#52525b" stroke-width="9"/><path d="M150 74h16" stroke="#52525b" stroke-width="7" stroke-linecap="round"/><g class="ruim gotas"><path d="M120 68q-7 11 0 15 7-4 0-15z" fill="#3d7ea6"/></g><path class="ruim" d="M112 98h40l10 8h-56z" fill="#3d7ea6" opacity=".6"/><g class="bom"><path d="M196 98V72h26v26z" fill="#9a3f12"/><path d="M209 72q-16-6-12-26 14 6 12 26zM209 72q16-4 14-22-14 4-14 22z" fill="#2f7d58"/></g></svg>
+            <span class="comodo-nome">Cozinha</span>
+          </button>
+          <button type="button" class="comodo " id="c-porta" aria-pressed="false" data-nome="Chaveiro" data-fala="A chave quebrou dentro da fechadura e não consigo entrar." data-feito="Porta aberta, chave nova.">
+            <svg viewBox="0 0 240 170" aria-hidden="true"><rect width="240" height="170" fill="#cfe3ea"/><rect y="146" width="240" height="24" fill="#a8b8a0"/><rect x="96" y="20" width="76" height="126" fill="#0f3d29"/><rect class="bom" x="102" y="26" width="64" height="120" fill="#ffe9b8"/><g class="folha-porta"><rect x="102" y="26" width="64" height="120" fill="#1a5c40"/><path d="M112 38h44v34h-44zM112 84h44v46h-44z" fill="none" stroke="#0f3d29" stroke-width="3"/><circle cx="157" cy="78" r="4" fill="#e3dac6"/></g><g class="ruim"><path d="M194 26l6 12M210 22v14M226 26l-6 12" stroke="#18181b" stroke-width="4" stroke-linecap="round"/></g><g class="treme"><svg x="182" y="46" width="56" height="105" viewBox="0 0 80 150"><use href="#marina"/></svg></g><rect x="88" y="146" width="92" height="7" fill="#7a6d52"/><path d="M30 146v-24h34v24z" fill="#9a3f12"/><path d="M47 122q-26-10-20-38 20 8 20 38zM47 122q26-8 22-36-20 8-22 36z" fill="#2f7d58"/></svg>
+            <span class="comodo-nome">Entrada</span>
+          </button>
+          <button type="button" class="comodo " id="c-mudanca" aria-pressed="false" data-nome="Mudanças e Carreto" data-fala="Preciso levar um sofá e doze caixas para o apartamento novo." data-feito="Garagem livre, mudança feita.">
+            <svg viewBox="0 0 240 170" aria-hidden="true"><rect width="240" height="170" fill="#e2ded4"/><rect y="146" width="240" height="24" fill="#a1a1aa"/><path d="M0 20h240M0 40h240" stroke="#d0cabb" stroke-width="3"/><g class="caixas"><g fill="#b08a56"><rect x="30" y="98" width="56" height="48"/><rect x="92" y="106" width="50" height="40"/><rect x="42" y="54" width="48" height="44"/><rect x="148" y="90" width="62" height="56"/><rect x="100" y="68" width="42" height="38"/><rect x="158" y="50" width="44" height="40"/></g><path d="M58 98v14M117 106v12M66 54v13M179 90v15M121 68v11M180 50v12" stroke="#f6f1e7" stroke-width="7"/></g><g class="bom"><path d="M40 146q0-26 22-26h16l14-22h52l18 22h20q22 0 22 26z" fill="#1a5c40"/><path d="M98 104h18v16H88zM122 104h18l12 16h-30z" fill="#dfe6ea"/><circle cx="76" cy="146" r="13" fill="#18181b"/><circle cx="168" cy="146" r="13" fill="#18181b"/><circle cx="76" cy="146" r="5" fill="#d4d4d8"/><circle cx="168" cy="146" r="5" fill="#d4d4d8"/></g></svg>
+            <span class="comodo-nome">Garagem</span>
+          </button>
+          <button type="button" class="comodo " id="c-jardim" aria-pressed="false" data-nome="Jardinagem e Paisagismo" data-fala="O mato tomou conta do pátio e a cerca viva precisa de poda." data-feito="Pátio aparado, com lugar para a rede.">
+            <svg viewBox="0 0 240 170" aria-hidden="true"><rect width="240" height="170" fill="#cfe3ea"/><path d="M0 96h240v56H0z" fill="#e3dac6"/><path d="M20 90v62M60 90v62M100 90v62M140 90v62M180 90v62M220 90v62" stroke="#c4b594" stroke-width="9"/><circle cx="196" cy="34" r="16" fill="#ffe9b8"/><rect y="150" width="240" height="20" fill="#5b7d3f"/><g class="mato"><path d="M8 152q6-26 10-44q-2 30 0 44z" fill="#1a5c40"/><path d="M21 152q-6-39 -10-61q12 30 16 61z" fill="#2f7d58"/><path d="M34 152q6-30 10-52q-2 30 0 52z" fill="#2f7d58"/><path d="M47 152q-6-43 -10-69q12 30 16 69z" fill="#1a5c40"/><path d="M60 152q6-34 10-60q-2 30 0 60z" fill="#2f7d58"/><path d="M73 152q-6-47 -10-51q12 30 16 51z" fill="#2f7d58"/><path d="M86 152q6-38 10-68q-2 30 0 68z" fill="#1a5c40"/><path d="M99 152q-6-29 -10-59q12 30 16 59z" fill="#2f7d58"/><path d="M112 152q6-42 10-50q-2 30 0 50z" fill="#2f7d58"/><path d="M125 152q-6-33 -10-67q12 30 16 67z" fill="#1a5c40"/><path d="M138 152q6-46 10-58q-2 30 0 58z" fill="#2f7d58"/><path d="M151 152q-6-37 -10-49q12 30 16 49z" fill="#2f7d58"/><path d="M164 152q6-28 10-66q-2 30 0 66z" fill="#1a5c40"/><path d="M177 152q-6-41 -10-57q12 30 16 57z" fill="#2f7d58"/><path d="M190 152q6-32 10-48q-2 30 0 48z" fill="#2f7d58"/><path d="M203 152q-6-45 -10-65q12 30 16 65z" fill="#1a5c40"/><path d="M216 152q6-36 10-56q-2 30 0 56z" fill="#2f7d58"/><path d="M229 152q-6-27 -10-47q12 30 16 47z" fill="#2f7d58"/></g><g class="bom"><path d="M2 152l4-9 4 9z" fill="#2f7d58"/><path d="M11 152l4-9 4 9z" fill="#2f7d58"/><path d="M20 152l4-9 4 9z" fill="#2f7d58"/><path d="M29 152l4-9 4 9z" fill="#2f7d58"/><path d="M38 152l4-9 4 9z" fill="#2f7d58"/><path d="M47 152l4-9 4 9z" fill="#2f7d58"/><path d="M56 152l4-9 4 9z" fill="#2f7d58"/><path d="M65 152l4-9 4 9z" fill="#2f7d58"/><path d="M74 152l4-9 4 9z" fill="#2f7d58"/><path d="M83 152l4-9 4 9z" fill="#2f7d58"/><path d="M92 152l4-9 4 9z" fill="#2f7d58"/><path d="M101 152l4-9 4 9z" fill="#2f7d58"/><path d="M110 152l4-9 4 9z" fill="#2f7d58"/><path d="M119 152l4-9 4 9z" fill="#2f7d58"/><path d="M128 152l4-9 4 9z" fill="#2f7d58"/><path d="M137 152l4-9 4 9z" fill="#2f7d58"/><path d="M146 152l4-9 4 9z" fill="#2f7d58"/><path d="M155 152l4-9 4 9z" fill="#2f7d58"/><path d="M164 152l4-9 4 9z" fill="#2f7d58"/><path d="M173 152l4-9 4 9z" fill="#2f7d58"/><path d="M182 152l4-9 4 9z" fill="#2f7d58"/><path d="M191 152l4-9 4 9z" fill="#2f7d58"/><path d="M200 152l4-9 4 9z" fill="#2f7d58"/><path d="M209 152l4-9 4 9z" fill="#2f7d58"/><path d="M218 152l4-9 4 9z" fill="#2f7d58"/><path d="M227 152l4-9 4 9z" fill="#2f7d58"/><path d="M236 152l4-9 4 9z" fill="#2f7d58"/><path d="M52 150V74M176 150V74" stroke="#7a6d52" stroke-width="7"/><path d="M52 84q62 74 124 0-62 40-124 0z" fill="#9a3f12"/><g fill="#b4452a"><circle cx="24" cy="134" r="7"/><circle cx="212" cy="132" r="7"/></g><path d="M24 141v11M212 139v13" stroke="#2f7d58" stroke-width="3"/></g></svg>
+            <span class="comodo-nome">Pátio</span>
+          </button>
+          <div class="chao" aria-hidden="true"></div>
+        </div>
       </div>
-    </div>
+      <div class="container tambem">
+        <p>Também dá para pedir:</p>
+        <ul>
+          <li data-categoria="reformas"><span class="cat-name">Reformas e Construção</span></li>
+          <li data-categoria="limpeza"><span class="cat-name">Limpeza</span></li>
+          <li data-categoria="seguranca"><span class="cat-name">Segurança e Automação</span></li>
+          <li data-categoria="energia-solar"><span class="cat-name">Energia Solar</span></li>
+          <li>Gesso e Drywall</li>
+          <li>Pisos e Revestimentos</li>
+          <li>Impermeabilização</li>
+          <li>Dedetização</li>
+        </ul>
+        <a class="seguir" href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=categorias" data-ga-event="categorias_app_web">Ver todas as categorias</a>
+      </div>
+    </section>
 
-    <!-- ========================= O que é o Octi (GEO) ========================= -->
-    <section class="about-octi-section" itemscope itemtype="https://schema.org/SoftwareApplication">
+    <!-- ========================= O pingo passa de mão ========================= -->
+    <section id="como-funciona" class="passa">
       <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-9 text-center">
-            <h2 class="section-title-v2" itemprop="name">O que é o Octi?</h2>
-            <p class="section-subtitle" itemprop="description">
-              O <strong>Octi</strong> aproxima quem precisa de um serviço em casa de quem faz: eletricistas, encanadores, pintores, diaristas, pedreiros e outros profissionais independentes. Você escolhe a categoria, vê os perfis, pede orçamento e combina tudo direto com o profissional. O Octi não executa o serviço, não recebe o pagamento e não cobra comissão.
-            </p>
-            <meta itemprop="applicationCategory" content="LifestyleApplication" />
-            <meta itemprop="operatingSystem" content="Android, iOS" />
-            <meta itemprop="url" content="https://octi.site/" />
+        <div class="passa-topo">
+          <h2>Do chuveiro frio ao banho quente</h2>
+          <p class="apoio">O pingo laranja mostra de quem é a vez. Quem está com ele faz a sua parte e passa adiante.</p>
+        </div>
+        <div class="quadra" id="quadra" hidden>
+          <figure class="jogador" data-quem="marina"><svg viewBox="0 0 80 150" aria-hidden="true"><use href="#marina"/></svg><figcaption>Marina</figcaption></figure>
+          <div class="meio">
+            <div class="balao" aria-live="polite" aria-atomic="true"><p class="balao-quem"></p><p class="balao-fala"></p></div>
+            <span class="alvo" aria-hidden="true">ı</span>
+          </div>
+          <figure class="jogador" data-quem="joao"><svg viewBox="0 0 80 150" aria-hidden="true"><use href="#joao"/></svg><figcaption>João</figcaption></figure>
+          <span class="bola" aria-hidden="true"></span>
+        </div>
+        <div class="passa-pe" hidden>
+          <button type="button" class="botao passar"><i class="pingo" aria-hidden="true"></i><span></span></button>
+          <p class="passa-nota"></p>
+        </div>
+        <ol class="falas">
+          <li data-quem="marina" data-acao="Fazer o pedido"><h3>Marina conta o que precisa</h3><p class="fala">“O chuveiro parou de esquentar e o disjuntor cai quando ligo.”</p><p class="nota">Ela diz o bairro e, se quiser, põe uma foto.</p></li>
+          <li data-quem="joao" data-acao="Mandar o orçamento"><h3>João manda o orçamento</h3><p class="fala">“É a resistência e o disjuntor. Faço por R$ 180, com o material.”</p><p class="nota">Até aqui ele só vê o bairro, nunca a rua.</p></li>
+          <li data-quem="marina" data-acao="Aceitar o orçamento"><h3>Marina escolhe</h3><p class="fala">“Fechado. Terça, às 14h, está ótimo.”</p><p class="nota">Ela pode comparar e perguntar antes de aceitar. Depois do aceite, o João vê o endereço.</p></li>
+          <li data-quem="joao" data-acao="Avisar que terminei"><h3>João faz o serviço</h3><p class="fala">“Pronto, Marina. Mandei a foto e já anotei o Pix.”</p><p class="nota">O pagamento é direto entre os dois, sem comissão.</p></li>
+          <li data-quem="marina" data-acao="Dizer que ficou pronto"><h3>O chuveiro esquenta</h3><p class="fala">“Banho quente de novo!”</p><p class="nota">Quem dá o serviço por pronto é ela. Depois, ela avalia o João.</p></li>
+        </ol>
+        <p class="leva-guia"><a class="seguir" href="guia.html" data-ga-event="inicio_guia">Toque nas telas do aplicativo no guia</a></p>
+      </div>
+    </section>
+
+    <!-- ========================= Quem faz o quê ========================= -->
+    <section class="papelada">
+      <div class="container">
+        <h2>O que é com a gente e o que é com vocês</h2>
+        <div class="lados">
+          <div>
+            <h3>A Octi</h3>
+            <ul><li>Mostra quem atende perto de você</li><li>Leva o seu pedido até os profissionais</li><li>Guarda a conversa, os orçamentos e a data</li><li>Publica a avaliação de quem contratou</li></ul>
+          </div>
+          <div>
+            <h3>Você e o profissional</h3>
+            <ul><li>Acertam preço, prazo e material</li><li>Resolvem o pagamento direto, sem comissão</li><li>Conferem um ao outro antes de fechar: a Octi não verifica documentos</li><li>Decidem se fecham ou não</li></ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========================= Pain Points ========================= -->
-    <section class="pain-section">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-8 text-center mb-60">
-            <span class="section-label section-label-warm">Parece familiar?</span>
-            <h2 class="section-title-v2">Você já passou por isso?</h2>
-            <p class="section-subtitle">Procurar um profissional no improviso toma tempo.</p>
-          </div>
-        </div>
-        <div class="row g-4 align-items-stretch">
-          <div class="col-lg-4 col-md-6">
-            <div class="scenario-card wow fadeInUp" data-wow-delay=".1s">
-              <div class="scenario-head">
-                <span class="scenario-avatar">👥</span>
-                <div>
-                  <strong>Grupo do Bairro</strong>
-                  <small>23 participantes</small>
-                </div>
-              </div>
-              <div class="scenario-body">
-                <div class="bubble bubble-out">
-                  Alguém indica um encanador de confiança? 🙏<span class="bubble-time">14:02</span>
-                </div>
-                <div class="bubble bubble-in">
-                  Acho que tenho o número de alguém, deixa eu ver...<span class="bubble-time">16:47</span>
-                </div>
-                <span class="scenario-note">3h depois, ainda sem indicação certeira</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <div class="scenario-card wow fadeInUp" data-wow-delay=".25s">
-              <div class="scenario-head">
-                <span class="scenario-avatar"><i class="lni lni-phone"></i></span>
-                <div>
-                  <strong>Chamadas recentes</strong>
-                  <small>Hoje</small>
-                </div>
-              </div>
-              <div class="scenario-body">
-                <div class="call-row missed">
-                  <span class="call-icon"><i class="lni lni-phone"></i></span>
-                  <div class="call-info"><span class="call-name">Eletricista #1</span><span class="call-status">Não atendeu</span></div>
-                  <span class="call-time">09:14</span>
-                </div>
-                <div class="call-row missed">
-                  <span class="call-icon"><i class="lni lni-phone"></i></span>
-                  <div class="call-info"><span class="call-name">Eletricista #2</span><span class="call-status">Caixa postal</span></div>
-                  <span class="call-time">09:21</span>
-                </div>
-                <div class="call-row answered">
-                  <span class="call-icon"><i class="lni lni-phone-set"></i></span>
-                  <div class="call-info"><span class="call-name">Eletricista #3</span><span class="call-status">Cobrou o triplo</span></div>
-                  <span class="call-time">09:35</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <div class="scenario-card wow fadeInUp" data-wow-delay=".4s">
-              <div class="scenario-head">
-                <span class="scenario-avatar"><i class="lni lni-user"></i></span>
-                <div>
-                  <strong>Perfil do profissional</strong>
-                  <small>Indicado no grupo</small>
-                </div>
-              </div>
-              <div class="scenario-body">
-                <div class="profile-mock">
-                  <div class="profile-avatar"><i class="lni lni-user"></i></div>
-                  <p class="profile-name">"O cara do WhatsApp"</p>
-                  <div class="profile-stars">★★★★★</div>
-                  <span class="profile-warn"><i class="lni lni-warning"></i> Nenhuma avaliação para conferir</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="pain-bridge wow fadeInUp" data-wow-delay=".3s">
-          <span>Dá para fazer de um jeito mais simples</span>
-          <i class="lni lni-arrow-down"></i>
+    <!-- ========================= Quem faz o serviço tem a própria página ========================= -->
+    <section id="profissionais" class="sou">
+      <div class="container sou-grade">
+        <svg viewBox="0 0 80 150" aria-hidden="true"><use href="#joao"/></svg>
+        <div>
+          <h2>É você quem faz o serviço?</h2>
+          <p class="botoes"><a class="botao" href="cadastro-prestador.html" data-ga-event="providers_cadastrar">Ver a página dos profissionais</a></p>
         </div>
       </div>
     </section>
 
-    <!-- ========================= Categories ========================= -->
-    <section id="categorias" class="categories-v2">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-8 text-center mb-60">
-            <span class="section-label">Serviços disponíveis</span>
-            <h2 class="section-title-v2">O que você precisa?</h2>
-            <p class="section-subtitle">São 24 categorias na busca, e estas são algumas delas.</p>
-          </div>
-        </div>
-        <div class="category-grid">
-          <a class="category-card" href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=categorias" data-ga-event="categoria_app_web">
-            <span class="cat-icon cat-c1"><i class="lni lni-bolt" aria-hidden="true"></i></span><span class="cat-name">Elétrica</span>
-          </a>
-          <a class="category-card" href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=categorias" data-ga-event="categoria_app_web">
-            <span class="cat-icon cat-c2"><i class="lni lni-drop" aria-hidden="true"></i></span><span class="cat-name">Hidráulica</span>
-          </a>
-          <a class="category-card" href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=categorias" data-ga-event="categoria_app_web">
-            <span class="cat-icon cat-c3"><i class="lni lni-paint-roller" aria-hidden="true"></i></span><span class="cat-name">Pintura</span>
-          </a>
-          <a class="category-card" href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=categorias" data-ga-event="categoria_app_web">
-            <span class="cat-icon cat-c4"><i class="lni lni-hammer" aria-hidden="true"></i></span><span class="cat-name">Reformas e Construção</span>
-          </a>
-          <a class="category-card" href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=categorias" data-ga-event="categoria_app_web">
-            <span class="cat-icon cat-c5"><i class="lni lni-ruler-pencil" aria-hidden="true"></i></span><span class="cat-name">Marcenaria</span>
-          </a>
-          <a class="category-card" href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=categorias" data-ga-event="categoria_app_web">
-            <span class="cat-icon cat-c6"><i class="lni lni-spray" aria-hidden="true"></i></span><span class="cat-name">Limpeza</span>
-          </a>
-          <a class="category-card" href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=categorias" data-ga-event="categoria_app_web">
-            <span class="cat-icon cat-c7"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9.5 3.8 12 6.3l2.5-2.5M9.5 20.2l2.5-2.5 2.5 2.5M3 10.3l3.4-.9-.9-3.4M21 13.7l-3.4.9.9 3.4M3 13.7l3.4.9-.9 3.4M21 10.3l-3.4-.9.9-3.4"/></svg></span><span class="cat-name">Ar-Condicionado</span>
-          </a>
-          <a class="category-card" href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=categorias" data-ga-event="categoria_app_web">
-            <span class="cat-icon cat-c8"><i class="lni lni-sprout" aria-hidden="true"></i></span><span class="cat-name">Jardinagem e Paisagismo</span>
-          </a>
-          <a class="category-card" href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=categorias" data-ga-event="categoria_app_web">
-            <span class="cat-icon cat-c1"><i class="lni lni-shield" aria-hidden="true"></i></span><span class="cat-name">Segurança e Automação</span>
-          </a>
-          <a class="category-card" href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=categorias" data-ga-event="categoria_app_web">
-            <span class="cat-icon cat-c2"><i class="lni lni-home" aria-hidden="true"></i></span><span class="cat-name">Telhado e Cobertura</span>
-          </a>
-          <a class="category-card" href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=categorias" data-ga-event="categoria_app_web">
-            <span class="cat-icon cat-c3"><i class="lni lni-sun" aria-hidden="true"></i></span><span class="cat-name">Energia Solar</span>
-          </a>
-          <a class="category-card" href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=categorias" data-ga-event="categoria_app_web">
-            <span class="cat-icon cat-c4"><i class="lni lni-delivery" aria-hidden="true"></i></span><span class="cat-name">Mudanças e Carreto</span>
-          </a>
-        </div>
-        <div class="categories-more">
-          <a href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=categorias" data-ga-event="categorias_app_web">
-            Ver todas as categorias <i class="lni lni-arrow-right"></i>
-          </a>
+    <!-- ========================= Dúvidas ========================= -->
+    <section id="duvidas" class="duvidas">
+      <div class="container duvidas-grade">
+        <h2>Antes de pedir</h2>
+        <div>
+          <details><summary>Quanto custa usar a Octi?</summary><p>Nada. Pedir orçamento é grátis, e a Octi não cobra comissão. O serviço você paga direto a quem fez.</p></details>
+          <details><summary>Preciso instalar o aplicativo?</summary><p>Não. A Octi abre no navegador do celular ou do computador, e para olhar você nem precisa de conta. Ela só é pedida na hora de pedir orçamento ou conversar.</p></details>
+          <details><summary>Já tem profissional no meu bairro?</summary><p>Estamos começando por Porto Alegre e região, então em muitos bairros a lista ainda é curta. Abra a busca e veja quem atende. Se não aparecer ninguém, <a href="https://wa.me/5551995391428" target="_blank" rel="noopener" data-ga-event="faq_whatsapp">chame a gente no WhatsApp</a>.</p></details>
+          <details><summary>A Octi verifica os profissionais?</summary><p>Não. A Octi não confere documentos e não executa o serviço: os profissionais são independentes. O perfil mostra os serviços, as fotos e as avaliações de quem já contratou, quando houver. Converse antes de fechar.</p></details>
         </div>
       </div>
     </section>
 
-    <!-- ========================= Comparison ========================= -->
-    <section class="comparison-section">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-8 text-center mb-60">
-            <span class="section-label">A diferença é clara</span>
-            <h2 class="section-title-v2">Com o Octi fica mais simples</h2>
-          </div>
+    <!-- ========================= Fim ========================= -->
+    <section id="download" class="fim">
+      <div class="container fim-grade">
+        <div>
+          <h2>O que precisa ser resolvido aí?</h2>
+          <p class="botoes"><a class="botao" href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=download" data-ga-event="download_app_web">Pedir orçamento</a></p>
+          <p class="miudo">Prefere o aplicativo? Ele está no
+            <a href="https://play.google.com/store/apps/details?id=com.homerbr.Octi" target="_blank" rel="noopener" data-ga-event="download_play_store">Google Play</a> e na
+            <a href="https://apps.apple.com/br/app/octi/id6794063750" target="_blank" rel="noopener" data-ga-event="download_app_store">App Store</a>.</p>
         </div>
-        <div class="comparison-wrapper wow fadeInUp" data-wow-delay=".15s">
-          <div class="comparison-col col-bad">
-            <div class="comparison-header">
-              <span class="comp-icon">😤</span>
-              <strong>Sem o Octi</strong>
-            </div>
-            <ul class="comparison-list">
-              <li><i class="lni lni-close"></i> Pede indicação no grupo do WhatsApp</li>
-              <li><i class="lni lni-close"></i> Espera horas por uma resposta</li>
-              <li><i class="lni lni-close"></i> Liga para vários números</li>
-              <li><i class="lni lni-close"></i> Dois não atendem, um cobra caro</li>
-              <li><i class="lni lni-close"></i> Contrata sem nenhuma avaliação</li>
-              <li><i class="lni lni-close"></i> Não sabe o que outros clientes acharam</li>
-            </ul>
-          </div>
-          <div class="comparison-vs">VS</div>
-          <div class="comparison-col col-good">
-            <div class="comparison-header">
-              <span class="comp-icon">✅</span>
-              <strong>Com o Octi</strong>
-            </div>
-            <ul class="comparison-list">
-              <li><i class="lni lni-checkmark"></i> Busca por categoria, no navegador ou no app</li>
-              <li><i class="lni lni-checkmark"></i> Vê a distância até cada profissional</li>
-              <li><i class="lni lni-checkmark"></i> Lê as avaliações, quando o profissional já tem</li>
-              <li><i class="lni lni-checkmark"></i> Conversa com o profissional pelo chat</li>
-              <li><i class="lni lni-checkmark"></i> Combina a data da visita pelo app</li>
-              <li><i class="lni lni-checkmark"></i> Avalia depois e ajuda outros clientes</li>
-            </ul>
-            <a href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=comparacao" class="btn-white btn-sm-v2 mt-20" data-ga-event="comparison_app_web">
-              Buscar profissional
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================= How it Works ========================= -->
-    <section id="como-funciona" class="howto-v2">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-8 text-center mb-60">
-            <span class="section-label">Simples assim</span>
-            <h2 class="section-title-v2">3 passos para pedir um serviço</h2>
-            <p class="section-subtitle">Do primeiro clique ao combinado com o profissional</p>
-          </div>
-        </div>
-        <div class="steps-grid">
-          <div class="step-item wow fadeInUp" data-wow-delay=".1s">
-            <div class="step-number">1</div>
-            <h4>Busque</h4>
-            <p>Escolha a categoria e veja os profissionais. Para olhar, não precisa de conta.</p>
-          </div>
-          <div class="step-item wow fadeInUp" data-wow-delay=".25s">
-            <div class="step-number">2</div>
-            <h4>Peça orçamento</h4>
-            <p>Crie sua conta grátis, conte o que precisa e fale com o profissional pelo chat.</p>
-          </div>
-          <div class="step-item wow fadeInUp" data-wow-delay=".4s">
-            <div class="step-number">3</div>
-            <h4>Combine direto</h4>
-            <p>Acerte preço, prazo e pagamento com o profissional. Depois, deixe sua avaliação.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================= Features ========================= -->
-    <section id="feature" class="features-v2">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-8 text-center mb-60">
-            <span class="section-label">Recursos</span>
-            <h2 class="section-title-v2">O que você faz pelo Octi</h2>
-            <p class="section-subtitle">Da busca à avaliação, tudo no mesmo lugar</p>
-          </div>
-        </div>
-        <div class="row g-4 align-items-stretch">
-          <div class="col-lg-4 col-md-6">
-            <div class="feature-tile wow fadeInUp" data-wow-delay=".1s">
-              <div class="feature-tile-visual bg-light">
-                <div class="schedule-row active">
-                  <span class="schedule-time">Ordem</span>
-                  <span class="schedule-label">Mais próximo</span>
-                  <i class="lni lni-checkmark-circle"></i>
-                </div>
-                <div class="schedule-row">
-                  <span class="schedule-time">Raio</span>
-                  <span class="schedule-label">Até 15 km</span>
-                </div>
-                <div class="schedule-row">
-                  <span class="schedule-time">Nota</span>
-                  <span class="schedule-label">4★ ou mais</span>
-                </div>
-              </div>
-              <div class="feature-tile-body">
-                <div class="feature-tile-icon teal"><i class="lni lni-map-marker"></i></div>
-                <h4>Busca por proximidade</h4>
-                <p>Escolha a categoria e ordene os profissionais pela distância até você, com filtros de raio e avaliação</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <div class="feature-tile wow fadeInUp" data-wow-delay=".25s">
-              <div class="feature-tile-visual bg-light">
-                <div class="schedule-row">
-                  <span class="schedule-time">Manhã</span>
-                  <span class="schedule-label">Pintura — Centro</span>
-                  <i class="lni lni-checkmark-circle"></i>
-                </div>
-                <div class="schedule-row active">
-                  <span class="schedule-time">Tarde</span>
-                  <span class="schedule-label">Reparo elétrico — confirmado</span>
-                  <i class="lni lni-checkmark-circle"></i>
-                </div>
-                <div class="schedule-row">
-                  <span class="schedule-time">Noite</span>
-                  <span class="schedule-label">Horário livre</span>
-                </div>
-              </div>
-              <div class="feature-tile-body">
-                <div class="feature-tile-icon yellow"><i class="lni lni-calendar"></i></div>
-                <h4>Visita combinada</h4>
-                <p>Um lado propõe a data e o período, o outro confirma, e a visita fica registrada no app</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <div class="feature-tile wow fadeInUp" data-wow-delay=".4s">
-              <div class="feature-tile-visual bg-light">
-                <div class="review-mock">
-                  <span class="review-score"><i class="lni lni-star-filled"></i></span>
-                  <div class="review-bars">
-                    <div class="review-bar"><span style="width:92%"></span></div>
-                    <div class="review-bar"><span style="width:80%"></span></div>
-                    <div class="review-bar"><span style="width:58%"></span></div>
-                  </div>
-                </div>
-                <span class="scenario-note">Nota e comentário de clientes</span>
-              </div>
-              <div class="feature-tile-body">
-                <div class="feature-tile-icon red"><i class="lni lni-star-filled"></i></div>
-                <h4>Avaliação de clientes</h4>
-                <p>O cliente avalia o profissional que contratou pelo app, depois que o projeto é concluído</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================= For Providers ========================= -->
-    <section class="providers-v2">
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-lg-7 wow fadeInLeft" data-wow-delay=".1s">
-            <div class="providers-live-badge">
-              Para profissionais
-            </div>
-            <h2>Receba pedidos e organize seus serviços em um só lugar.</h2>
-            <p>O Octi é gratuito para prestadores. Cadastre-se para que clientes da sua região encontrem o seu trabalho.</p>
-            <ul class="providers-bullets">
-              <li>Aceite projetos públicos ou receba pedidos direcionados só para você</li>
-              <li>Controle sua agenda: marque férias, dias de folga e veja os serviços do dia</li>
-              <li>Veja o bairro do serviço antes de decidir se aceita</li>
-              <li>Acompanhe o operacional e o financeiro dos seus atendimentos</li>
-            </ul>
-            <div class="provider-perks">
-              <span class="provider-perk"><i class="lni lni-map-marker"></i> Bairro do serviço</span>
-              <span class="provider-perk"><i class="lni lni-calendar"></i> Agenda com férias e folgas</span>
-              <span class="provider-perk"><i class="lni lni-briefcase"></i> Projetos públicos ou direcionados</span>
-              <span class="provider-perk"><i class="lni lni-stats-up"></i> Controle financeiro e operacional</span>
-            </div>
-            <a href="cadastro-prestador.html" class="btn-white" data-ga-event="providers_cadastro">
-              Quero me cadastrar <i class="lni lni-arrow-right"></i>
-            </a>
-            <div class="btn-sub-note">
-              <i class="lni lni-lock"></i> Sem taxa &nbsp;·&nbsp;
-              <i class="lni lni-coin"></i> Grátis para usar &nbsp;·&nbsp;
-              <i class="lni lni-checkmark-circle"></i> Cancele quando quiser
-            </div>
-          </div>
-          <div class="col-lg-5 wow fadeInRight" data-wow-delay=".25s">
-            <div class="fone fone-pro" role="img" aria-label="Ilustração do Octi para profissionais, com um pedido novo e a agenda">
-              <div class="fone-tela" aria-hidden="true">
-                <div class="fone-topo fone-topo-pro">
-                  <strong>Seus pedidos</strong>
-                  <small>Elétrica do João</small>
-                </div>
-                <div class="fone-pedido">
-                  <small>Novo pedido</small>
-                  <b>Trocar 3 tomadas da cozinha</b>
-                  <span><i class="lni lni-map-marker"></i> Bairro Sarandi</span>
-                  <em>Enviar orçamento</em>
-                </div>
-                <strong class="fone-tit">Agenda</strong>
-                <div class="fone-linha"><b>Manhã</b><span>Instalar chuveiro</span><i class="lni lni-checkmark-circle"></i></div>
-                <div class="fone-linha"><b>Tarde</b><span>Visita para orçamento</span><i class="lni lni-checkmark-circle"></i></div>
-                <div class="fone-linha livre"><b>Noite</b><span>Horário livre</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================= FAQ ========================= -->
-    <section class="faq-v2">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-8 text-center mb-60">
-            <span class="section-label">Dúvidas</span>
-            <h2 class="section-title-v2">Perguntas frequentes</h2>
-            <p class="section-subtitle">Respondemos as principais dúvidas sobre o Octi</p>
-          </div>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-lg-8">
-            <div class="faq-list">
-              <div class="faq-item">
-                <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-1" onclick="toggleFaq(this)">
-                  Pedir ou se cadastrar custa alguma coisa?
-                  <i class="lni lni-plus faq-icon" aria-hidden="true"></i>
-                </button>
-                <div class="faq-answer" id="faq-1">
-                  <p>Não. Buscar, pedir orçamento e se cadastrar como profissional é grátis, e o Octi não cobra comissão. O serviço você paga direto ao profissional.</p>
-                </div>
-              </div>
-              <div class="faq-item">
-                <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-2" onclick="toggleFaq(this)">
-                  Preciso instalar o aplicativo?
-                  <i class="lni lni-plus faq-icon" aria-hidden="true"></i>
-                </button>
-                <div class="faq-answer" id="faq-2">
-                  <p>Não. A busca abre no navegador do celular ou do computador, sem conta. Para pedir orçamento ou conversar, crie uma conta grátis. Se preferir o aplicativo, ele está no Google Play e na App Store.</p>
-                </div>
-              </div>
-              <div class="faq-item">
-                <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-3" onclick="toggleFaq(this)">
-                  Tem profissionais na minha cidade?
-                  <i class="lni lni-plus faq-icon" aria-hidden="true"></i>
-                </button>
-                <div class="faq-answer" id="faq-3">
-                  <p>Estamos no Rio Grande do Sul e chegando a Porto Alegre, então a lista ainda é curta em muitos lugares. Abra a busca, escolha a categoria e veja quem aparece. Se não encontrar, fale com a gente pelo <a href="https://wa.me/5551995391428" target="_blank" rel="noopener">WhatsApp</a>.</p>
-                </div>
-              </div>
-              <div class="faq-item">
-                <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-4" onclick="toggleFaq(this)">
-                  Como escolho o profissional?
-                  <i class="lni lni-plus faq-icon" aria-hidden="true"></i>
-                </button>
-                <div class="faq-answer" id="faq-4">
-                  <p>Abra o perfil, veja os serviços, as fotos e as avaliações, quando houver, e converse antes de fechar. Os profissionais são independentes: preço, prazo e forma de pagamento são combinados direto entre vocês.</p>
-                </div>
-              </div>
-              <div class="faq-item">
-                <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-5" onclick="toggleFaq(this)">
-                  Sou profissional. Como me cadastro?
-                  <i class="lni lni-plus faq-icon" aria-hidden="true"></i>
-                </button>
-                <div class="faq-answer" id="faq-5">
-                  <p>Preencha a <a href="cadastro-prestador.html">página de cadastro</a> com seus dados, sua categoria e sua cidade. Nossa equipe entra em contato pelo WhatsApp para dar sequência.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================= Blog ========================= -->
-    <section id="blog-slider" class="blog-slider-section pt-30 pb-80">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-8 text-center mb-30">
-            <span class="section-label">Blog</span>
-            <h2 class="section-title-v2">Dicas & Tutoriais</h2>
-            <p class="section-subtitle">Conteúdo gratuito sobre manutenção, reforma e como contratar bem</p>
-          </div>
-        </div>
-        <div class="blog-slider-wrapper lateral-style">
-          <div class="row align-items-stretch">
-            <div class="col-lg-1 d-flex align-items-center justify-content-center">
-              <button class="blog-slider-btn blog-slider-btn-left" aria-label="Anterior">
-                <i class="lni lni-chevron-left"></i>
-              </button>
-            </div>
-            <div class="col-lg-10">
-              <div class="blog-slider-list d-flex flex-row flex-nowrap overflow-auto">
-                <!-- Posts inseridos via blog-slider.js -->
-              </div>
-            </div>
-            <div class="col-lg-1 d-flex align-items-center justify-content-center">
-              <button class="blog-slider-btn blog-slider-btn-right" aria-label="Próximo">
-                <i class="lni lni-chevron-right"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================= Download ========================= -->
-    <section id="download" class="download-v2">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-7 text-center wow fadeInUp" data-wow-delay=".1s">
-            <span class="section-label">Disponível agora</span>
-            <h2>Use no navegador ou no celular.</h2>
-            <p>A busca abre nos dois. Escolha o que for mais prático para você.</p>
-            <a href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=download" class="btn-primary-v2 btn-accent download-web" data-ga-event="download_app_web">
-              Buscar profissional no navegador <i class="lni lni-arrow-right"></i>
-            </a>
-            <div class="download-buttons">
-              <a href="https://play.google.com/store/apps/details?id=com.homerbr.Octi&pcampaignid=web_share"
-                 target="_blank" rel="noopener" class="store-btn" data-ga-event="download_play_store">
-                <i class="lni lni-play-store store-icon"></i>
-                <div class="store-text">
-                  <small>Disponível no</small>
-                  <strong>Google Play</strong>
-                </div>
-              </a>
-              <a href="https://apps.apple.com/br/app/octi/id6794063750"
-                 target="_blank" rel="noopener" class="store-btn" data-ga-event="download_app_store">
-                <i class="lni lni-apple store-icon"></i>
-                <div class="store-text">
-                  <small>Baixar para</small>
-                  <strong>Apple</strong>
-                </div>
-              </a>
-            </div>
-            <p class="download-note">
-              <i class="lni lni-lock"></i> Grátis para usar · Sem comissão
-            </p>
-          </div>
+        <div class="turma" aria-hidden="true">
+          <svg viewBox="0 0 80 150"><use href="#marina"/></svg>
+          <svg viewBox="0 0 80 150"><use href="#joao"/></svg>
         </div>
       </div>
     </section>
@@ -985,8 +627,9 @@
           <div class="col-lg-2 col-md-3 col-6 mb-40">
             <h5>Profissionais</h5>
             <ul class="footer-links">
-              <li><a href="cadastro-prestador.html" data-ga-event="footer_cadastro">Cadastrar-se</a></li>
+              <li><a href="cadastro-prestador.html#cadastro" data-ga-event="footer_cadastro">Cadastrar-se</a></li>
               <li><a href="#categorias" class="page-scroll">Ver Categorias</a></li>
+              <li><a href="guia.html">Guia</a></li>
               <li><a href="ajuda-prestador.html">Ajuda</a></li>
             </ul>
           </div>
@@ -1012,10 +655,9 @@
 
     <!-- Scripts -->
     <script src="assets/js/bootstrap.5.0.0.alpha-2-min.js?v=20261223"></script>
-    <script src="assets/js/wow.min.js?v=20261223"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.4/min/tiny-slider.js"></script>
     <script src="assets/js/main.js?v=20261223"></script>
-    <script src="assets/js/blog-slider.js?v=20261223"></script>
+    <script src="assets/js/inicio.js?v=20261231"></script>
+    <script src="assets/js/categorias.js?v=20261229"></script>
 
     <script>
     (function () {
@@ -1029,24 +671,6 @@
           toggler.setAttribute('aria-expanded', String(!open));
         });
       }
-
-      // ── FAQ accordion ───────────────────────────────────────
-      window.toggleFaq = function(btn) {
-        var item   = btn.parentElement;
-        var icon   = btn.querySelector('.faq-icon');
-        var isOpen = item.classList.contains('open');
-        document.querySelectorAll('.faq-item.open').forEach(function(i) {
-          i.classList.remove('open');
-          i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
-          var ic = i.querySelector('.faq-icon');
-          if (ic) { ic.classList.remove('lni-minus'); ic.classList.add('lni-plus'); }
-        });
-        if (!isOpen) {
-          item.classList.add('open');
-          btn.setAttribute('aria-expanded', 'true');
-          if (icon) { icon.classList.remove('lni-plus'); icon.classList.add('lni-minus'); }
-        }
-      };
     })();
     </script>
 

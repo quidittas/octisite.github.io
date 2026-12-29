@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <!-- Google Tag Manager -->
@@ -50,8 +50,8 @@
   <meta name="author" content="Octi — Quidittas Int. Emp." />
   <meta name="application-name" content="Octi" />
 
-  <title>Seja um Prestador Octi — Cadastro Gratuito | Octi</title>
-  <meta name="description" content="Cadastre-se gratuitamente como prestador de serviços no Octi e comece a receber solicitações de clientes da sua cidade. Sem mensalidade, sem comissão." />
+  <title>Para profissionais: cadastro grátis | Octi</title>
+  <meta name="description" content="Agenda, orçamentos e recebimentos em um lugar só. Cadastro grátis de prestador na Octi, sem mensalidade, sem comissão e sem comprar contato." />
   <link rel="canonical" href="https://octi.site/cadastro-prestador.html" />
 
   <meta name="geo.region" content="BR-RS" />
@@ -63,16 +63,16 @@
   <meta property="og:site_name" content="Octi" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:url" content="https://octi.site/cadastro-prestador.html" />
-  <meta property="og:title" content="Seja um Prestador Octi — Cadastro Gratuito" />
-  <meta property="og:description" content="Cadastre-se gratuitamente como prestador de serviços no Octi e comece a receber solicitações de clientes da sua cidade." />
+  <meta property="og:title" content="Para profissionais: cadastro grátis na Octi" />
+  <meta property="og:description" content="Agenda, orçamentos e recebimentos em um lugar só. Cadastro grátis de prestador na Octi, sem mensalidade, sem comissão e sem comprar contato." />
   <meta property="og:image" content="https://octi.site/assets/img/og/og-octi.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Octi: veja profissionais, peça orçamento e converse direto" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Seja um Prestador Octi — Cadastro Gratuito" />
-  <meta name="twitter:description" content="Cadastre-se gratuitamente como prestador de serviços no Octi." />
+  <meta name="twitter:title" content="Para profissionais: cadastro grátis na Octi" />
+  <meta name="twitter:description" content="Agenda, orçamentos e recebimentos em um lugar só. Cadastro grátis de prestador na Octi, sem mensalidade, sem comissão e sem comprar contato." />
   <meta name="twitter:image" content="https://octi.site/assets/img/og/og-octi.jpg" />
   <meta name="twitter:image:alt" content="Octi: serviços para sua casa" />
 
@@ -97,6 +97,9 @@
   <link rel="stylesheet" href="assets/css/bootstrap-5.0.0-alpha-2.min.css?v=20261223">
   <link rel="stylesheet" href="assets/css/LineIcons.2.0.css?v=20261223">
   <link rel="stylesheet" href="assets/css/main.css?v=20261223">
+  <link rel="stylesheet" href="assets/css/redesign.css?v=20261223">
+  <link rel="stylesheet" href="assets/css/pingo.css?v=20261229">
+  <link rel="stylesheet" href="assets/css/profissionais.css?v=20261231">
 
   <script type="application/ld+json">
   {
@@ -104,8 +107,8 @@
     "@type": "WebPage",
     "@id": "https://octi.site/cadastro-prestador.html#webpage",
     "url": "https://octi.site/cadastro-prestador.html",
-    "name": "Seja um Prestador Octi — Cadastro Gratuito",
-    "description": "Cadastre-se gratuitamente como prestador de serviços no Octi e comece a receber solicitações de clientes da sua cidade.",
+    "name": "Para profissionais: cadastro grátis na Octi",
+    "description": "Agenda, orçamentos e recebimentos em um lugar só. Cadastro grátis de prestador na Octi, sem mensalidade, sem comissão e sem comprar contato.",
     "isPartOf": { "@id": "https://octi.site/#website" },
     "inLanguage": "pt-BR",
     "breadcrumb": {
@@ -119,436 +122,86 @@
   </script>
 
   <style>
-    :root {
-      --octi: #1a5c40;
-      --octi-dark: #0f3a28;
-      --octi-light: #e8f5ee;
-      --warm: #f97316;
-      --radius: 16px;
-    }
+    /* Só desta página: o formulário. A base visual está em assets/css/pingo.css. */
+    .cad-palco { padding: var(--ar) 0; background: var(--tijolo); color: #fff; }
+    .cad-grade { display: grid; gap: 34px; }
+    .cp-card { scroll-margin-top: 92px; }
+    .cad-palco .apoio { color: #ffe6d1; }
 
-    body { background: #f6f1e7; }
+    /* Crachá que se escreve enquanto a pessoa preenche */
+    .cad-cracha { position: relative; width: min(100%, 330px); margin-top: 84px; padding: 34px 26px 24px; border-radius: 8px; background: var(--papel); color: var(--tinta); line-height: 1.25; transform-origin: 50% -110px; }
+    .cad-cracha::before { content: ''; position: absolute; left: 50%; top: 13px; width: 46px; height: 8px; margin-left: -23px; border-radius: 4px; background: var(--tijolo); }
+    .cad-cracha::after { content: ''; position: absolute; left: 50%; bottom: calc(100% - 17px); width: 132px; height: 74px; margin-left: -66px; background: linear-gradient(to top right, transparent calc(50% - 2.5px), var(--papel) calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2.5px)) 0 0/50% 100% no-repeat, linear-gradient(to top left, transparent calc(50% - 2.5px), var(--papel) calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2.5px)) 100% 0/50% 100% no-repeat; }
+    .cad-cracha small { display: block; color: var(--tijolo); font-size: 15px; font-weight: 600; }
+    .cad-cracha b { display: block; margin-top: 4px; font-size: 27px; font-weight: 700; line-height: 1.12; letter-spacing: -.02em; overflow-wrap: anywhere; }
+    .cad-cracha span { display: block; margin-top: 8px; color: #4a4436; overflow-wrap: anywhere; }
+    .cad-cracha .vago { color: #6b624c; font-weight: 500; }
+    .cad-cracha.balanca { animation: balanca .9s ease; }
+    @keyframes balanca { 0%, 100% { transform: none; } 25% { transform: rotate(2.4deg); } 60% { transform: rotate(-1.4deg); } 82% { transform: rotate(.6deg); } }
 
-    /* ── Navbar ── */
-    .cp-nav {
-      background: #fff;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 12px 0;
-    }
-    .cp-nav .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .cp-nav .brand img { height: 36px; }
-    .cp-nav .back-link {
-      font-size: .875rem; color: #64748b; text-decoration: none;
-      display: flex; align-items: center; gap: 6px;
-    }
-    .cp-nav .back-link:hover { color: var(--octi); }
+    .cp-card { border-radius: 8px; background: #fff; color: var(--tinta); overflow: hidden; }
+    /* Régua do aplicativo: o pingo marca em que passo você está */
+    .cp-progress { padding: 24px 30px 0; }
+    .cp-steps { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; }
+    .cp-step { position: relative; padding-top: 28px; color: var(--cinza); font-size: 15.5px !important; line-height: 1.3 !important; }
+    .cp-step::before { content: ''; position: absolute; left: 0; right: 0; top: 8px; height: 3px; background: var(--linha); }
+    .cp-step.done::before { background: var(--tijolo); }
+    .cp-step .step-num { position: absolute; left: 0; top: 0; width: 19px; height: 19px; border: 3px solid #fff; border-radius: 50%; background: #a1a1aa; font-size: 0; }
+    .cp-step.done .step-num { background: var(--tijolo); }
+    .cp-step.active .step-num { background: var(--vez); }
+    .cp-step.active { color: var(--tinta); font-weight: 700; }
 
-    /* ── Page layout ── */
-    .cp-wrapper {
-      min-height: calc(100vh - 64px);
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 40px 16px 60px;
-    }
-    .cp-card {
-      background: #fff;
-      border-radius: var(--radius);
-      box-shadow: 0 4px 32px rgba(26,92,64,.1);
-      width: 100%;
-      max-width: 620px;
-      overflow: hidden;
-    }
-
-    /* ── Header strip ── */
-    .cp-header {
-      background: linear-gradient(135deg, var(--octi) 0%, var(--octi-dark) 100%);
-      padding: 28px 32px 24px;
-      color: #fff;
-    }
-    .cp-header .badge-pill {
-      display: inline-block;
-      background: rgba(255,255,255,.2);
-      color: #fff;
-      font-size: .75rem;
-      font-weight: 600;
-      letter-spacing: .04em;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 10px;
-    }
-    .cp-header h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; color: #fff; }
-    .cp-header p { font-size: .9rem; opacity: .85; margin: 0; }
-
-    /* ── Progress bar ── */
-    .cp-progress {
-      padding: 0 32px;
-      background: var(--octi-light);
-      border-bottom: 1px solid #c6e8d4;
-    }
-    .cp-steps {
-      display: flex;
-      gap: 0;
-      padding: 0;
-      margin: 0;
-      list-style: none;
-    }
-    .cp-step {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 0;
-      font-size: .8rem;
-      font-weight: 500;
-      color: #94a3b8;
-      position: relative;
-    }
-    .cp-step + .cp-step::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 1px;
-      height: 20px;
-      background: #c6e8d4;
-    }
-    .cp-step .step-num {
-      width: 26px; height: 26px;
-      border-radius: 50%;
-      border: 2px solid #c6e8d4;
-      display: flex; align-items: center; justify-content: center;
-      font-size: .75rem; font-weight: 700;
-      transition: all .3s;
-      flex-shrink: 0;
-    }
-    .cp-step.active { color: var(--octi); }
-    .cp-step.active .step-num {
-      background: var(--octi);
-      border-color: var(--octi);
-      color: #fff;
-    }
-    .cp-step.done { color: #22c55e; }
-    .cp-step.done .step-num {
-      background: #22c55e;
-      border-color: #22c55e;
-      color: #fff;
-    }
-
-    /* ── Form body ── */
-    .cp-body { padding: 32px; }
-
+    .cp-body { padding: 26px 30px 30px; }
     .step-panel { display: none; }
     .step-panel.active { display: block; }
-
-    .field-group { margin-bottom: 20px; }
-    .field-group label {
-      display: block;
-      font-size: .875rem;
-      font-weight: 600;
-      color: #1e293b;
-      margin-bottom: 6px;
-    }
-    .field-group label .required { color: var(--octi); margin-left: 2px; }
-    .field-group .hint {
-      font-size: .75rem;
-      color: #94a3b8;
-      margin-top: 4px;
-    }
-
-    .cp-input, .cp-select, .cp-textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 10px;
-      font-size: .9375rem;
-      color: #1e293b;
-      background: #fff;
-      transition: border-color .2s, box-shadow .2s;
-      outline: none;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    .cp-input:focus, .cp-select:focus, .cp-textarea:focus {
-      border-color: var(--octi);
-      box-shadow: 0 0 0 3px rgba(26,92,64,.12);
-    }
-    .cp-input.has-error, .cp-select.has-error, .cp-textarea.has-error {
-      border-color: #ef4444;
-    }
-    .cp-select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2394a3b8' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 14px center;
-      padding-right: 36px;
-    }
-    .cp-textarea { resize: vertical; min-height: 100px; }
-
-    .field-error {
-      display: none;
-      font-size: .75rem;
-      color: #ef4444;
-      margin-top: 4px;
-    }
+    .field-group { margin-bottom: 18px; }
+    .field-group label { display: block; margin-bottom: 6px; font-size: 16px; font-weight: 600; }
+    .field-group label .required { color: var(--tijolo); }
+    .field-group label .opcional { color: var(--cinza); font-weight: 400; }
+    .field-group .hint { margin-top: 5px; color: var(--cinza); font-size: 15px; }
+    .cp-input, .cp-select, .cp-textarea { width: 100%; min-height: 52px; padding: 11px 14px; border: 1.5px solid #71717a; border-radius: 8px; background: #fff; color: var(--tinta); font-size: 17px; -webkit-appearance: none; appearance: none; }
+    .cp-input::placeholder, .cp-textarea::placeholder { color: #71717a; opacity: 1; }
+    .cp-input:focus, .cp-select:focus, .cp-textarea:focus { border-color: var(--verde); outline: 3px solid var(--verde); outline-offset: 1px; }
+    .cp-select { padding-right: 38px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath fill='none' stroke='%2318181b' stroke-width='2' d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; }
+    .cp-textarea { min-height: 112px; resize: vertical; }
+    .field-error { display: none; margin-top: 5px !important; color: #b91c1c; font-size: 15px !important; font-weight: 500; }
     .field-group.invalid .field-error { display: block; }
-    .field-group.invalid .cp-input,
-    .field-group.invalid .cp-select,
-    .field-group.invalid .cp-textarea { border-color: #ef4444; }
+    .field-group.invalid .cp-input, .field-group.invalid .cp-select, .field-group.invalid .cp-textarea { border-color: #b91c1c; }
 
-    /* ── Buttons ── */
-    .cp-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 28px;
-      border-radius: 10px;
-      font-size: .9375rem; font-weight: 600;
-      cursor: pointer; border: none;
-      transition: all .2s;
-    }
-    .cp-btn-primary {
-      background: var(--octi);
-      color: #fff;
-    }
-    .cp-btn-primary:hover { background: var(--octi-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26,92,64,.3); }
-    .cp-btn-primary:active { transform: translateY(0); }
-    .cp-btn-primary:disabled { opacity: .6; cursor: not-allowed; transform: none; box-shadow: none; }
-    .cp-btn-outline {
-      background: transparent;
-      color: var(--octi);
-      border: 1.5px solid var(--octi);
-    }
-    .cp-btn-outline:hover { background: var(--octi-light); }
-
-    /* ── Nav actions ── */
-    .cp-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 28px;
-      padding-top: 20px;
-      border-top: 1px solid #f1f5f9;
-    }
-
-    /* ── Success state ── */
-    .cp-success {
-      display: none;
-      padding: 48px 32px;
-      text-align: center;
-    }
+    .pg .cp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 12px 26px; border: 0; border-radius: 8px; font-size: 17px; font-weight: 600; cursor: pointer; }
+    .pg .cp-btn-primary { background: var(--verde); color: #fff; }
+    .pg .cp-btn-primary:hover { background: var(--verde-fundo); color: #fff; }
+    .pg .cp-btn-primary:disabled { opacity: .65; cursor: default; }
+    .pg .cp-btn-outline { padding: 12px 18px; background: transparent; color: var(--verde); box-shadow: inset 0 0 0 1.5px var(--verde); }
+    .pg .cp-btn-outline:hover { background: var(--verde-claro); }
+    .pg .cp-btn-outline:focus-visible { box-shadow: inset 0 0 0 1.5px var(--verde), 0 0 0 3px #fff; }
+    .cp-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 26px; }
+    .resumo { margin: 18px 0; padding: 18px 20px; border-radius: 8px; background: var(--papel); }
+    .resumo-tit { margin-bottom: 8px !important; font-size: 20px !important; font-weight: 700; }
+    #resumo-content { line-height: 1.75; overflow-wrap: anywhere; }
+    #submit-error { margin-bottom: 16px; padding: 12px 16px; border: 1.5px solid #b91c1c; border-radius: 8px; color: #b91c1c; }
+    .cp-success { display: none; padding: 48px 30px; }
     .cp-success.active { display: block; }
-    .success-icon {
-      width: 72px; height: 72px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 20px;
-      font-size: 2rem;
-      animation: popIn .4s cubic-bezier(.34,1.56,.64,1);
-    }
-    @keyframes popIn {
-      from { transform: scale(0); opacity: 0; }
-      to   { transform: scale(1); opacity: 1; }
-    }
-    .cp-success h2 { font-size: 1.4rem; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
-    .cp-success p { color: #64748b; font-size: .9375rem; margin-bottom: 24px; }
-
-    /* ── Spinner ── */
-    .spinner {
-      width: 18px; height: 18px;
-      border: 2px solid rgba(255,255,255,.4);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin .7s linear infinite;
-    }
+    .success-icon { width: 64px; height: 64px; margin-bottom: 18px; border-radius: 50%; background: var(--vez); color: #fff; font-size: 32px; font-weight: 700; line-height: 64px; text-align: center; animation: popIn .4s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes popIn { from { transform: scale(0); } }
+    .cp-success p { margin: 12px 0 24px; }
+    .spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ── Trust bar ── */
-    .cp-trust {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
+    .cad-duvidas { padding: var(--ar) 0; background: #fff; }
+    @media (min-width: 992px) {
+      .cad-grade { grid-template-columns: 1fr minmax(0, 560px); gap: 72px; align-items: start; }
+      .cad-lado { position: sticky; top: 110px; }
     }
-    .trust-item {
-      display: flex; align-items: center; gap: 6px;
-      font-size: .8rem; color: #475569;
-      background: var(--octi-light);
-      padding: 5px 12px;
-      border-radius: 20px;
+    @media (max-width: 991px) {
+      /* No celular o formulário vem logo depois do título, e o crachá fica embaixo dele. */
+      .cad-lado { display: contents; }
+      .cad-cracha { order: 3; margin: 66px auto 0; }
+      .cp-card { order: 2; }
+      .cp-progress { padding: 20px 20px 0; }
+      .cp-body { padding: 22px 20px 24px; }
+      .cp-step { font-size: 14.5px !important; }
     }
-    .trust-item i { color: var(--octi); }
-
-    @media (max-width: 576px) {
-      .cp-header, .cp-body { padding: 24px 20px; }
-      .cp-progress { padding: 0 20px; }
-      .cp-step .step-label { display: none; }
-    }
-
-    /* ── Pitch / objection cloud ── */
-    .cp-pitch {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 48px 16px 4px;
-      text-align: center;
-    }
-    .cp-pitch h2 {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: #1e293b;
-      margin-bottom: 6px;
-    }
-    .cp-pitch .cp-pitch-sub {
-      color: #64748b;
-      font-size: .95rem;
-      margin-bottom: 22px;
-    }
-
-    .objection-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 16px 14px;
-    }
-    .objection-row-bottom { margin-top: 8px; }
-
-    .objection-card {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      box-shadow: 0 4px 14px rgba(26,92,64,.08);
-      padding: 14px 16px;
-      width: 230px;
-      text-align: left;
-      transition: transform .25s, box-shadow .25s;
-    }
-    .objection-card:hover {
-      transform: rotate(0deg) translateY(-3px) scale(1.03) !important;
-      box-shadow: 0 10px 26px rgba(26,92,64,.16);
-      z-index: 3 !important;
-    }
-    .objection-card .q {
-      font-size: .8rem;
-      color: #94a3b8;
-      font-style: italic;
-      margin-bottom: 8px;
-      line-height: 1.4;
-    }
-    .objection-card .q::before { content: '“'; }
-    .objection-card .q::after { content: '”'; }
-    .objection-card .a {
-      font-size: .85rem;
-      color: #1e293b;
-      font-weight: 600;
-      line-height: 1.45;
-      display: flex;
-      gap: 6px;
-    }
-    .objection-card .a i { color: var(--octi); flex-shrink: 0; margin-top: 2px; }
-
-    .objection-card.tilt-1 { transform: rotate(-2.5deg); }
-    .objection-card.tilt-2 { transform: rotate(2deg); }
-    .objection-card.tilt-3 { transform: rotate(-3deg); }
-    .objection-card.tilt-4 { transform: rotate(3deg); }
-    .objection-card.tilt-5 { transform: rotate(2.5deg); }
-    .objection-card.tilt-6 { transform: rotate(-2deg); }
-    .objection-card.tilt-7 { transform: rotate(-1.5deg); }
-    .objection-card.tilt-8 { transform: rotate(1.5deg); }
-
-    /* ── Stage: form in the center, objection cards on the sides ── */
-    .cp-stage {
-      display: grid;
-      grid-template-columns: minmax(0,1fr) minmax(320px,640px) minmax(0,1fr);
-      align-items: center;
-      max-width: 1320px;
-      margin: 0 auto;
-    }
-    .cp-stage .cp-wrapper {
-      grid-column: 2;
-      position: relative;
-      z-index: 2;
-    }
-    .cp-side {
-      grid-row: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 70px;
-      position: relative;
-      z-index: 1;
-    }
-    .cp-side-left  { grid-column: 1; align-items: flex-end; }
-    .cp-side-right { grid-column: 3; align-items: flex-start; }
-    .cp-side .objection-card { width: 210px; }
-    .cp-side-left  .objection-card { margin-right: 14px; }
-    .cp-side-right .objection-card { margin-left: 14px; }
-
-    .cp-perks {
-      max-width: 760px;
-      margin: 28px auto 0;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-    .cp-perk {
-      display: flex; align-items: center; gap: 8px;
-      background: var(--octi-light);
-      color: var(--octi-dark);
-      font-size: .8125rem;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 100px;
-    }
-    .cp-perk i { font-size: .95rem; }
-
-    @media (max-width: 1199px) {
-      /* em telas menores o formulário vem primeiro */
-      #conteudo-principal { display: flex; flex-direction: column; }
-      #conteudo-principal > * { order: 2; width: 100%; }
-      #conteudo-principal > .cp-stage { order: 1; }
-      .cp-stage { grid-template-columns: 1fr; }
-      .cp-stage .cp-wrapper { grid-column: 1; order: 2; }
-      .cp-side {
-        grid-column: 1;
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin: 0 auto 18px;
-        max-width: 620px;
-      }
-      .cp-side { grid-row: auto; }
-      .cp-side-left  { order: 3; justify-content: center; margin: 18px auto 12px; }
-      .cp-side-right { order: 4; justify-content: center; margin: 0 auto; }
-      .cp-side .objection-card,
-      .cp-side-left .objection-card,
-      .cp-side-right .objection-card { width: 100%; max-width: 280px; margin: 0; }
-    }
-
-    @media (max-width: 767px) {
-      .objection-card { width: 100%; max-width: 320px; }
-      .objection-card.tilt-1, .objection-card.tilt-2, .objection-card.tilt-3,
-      .objection-card.tilt-4, .objection-card.tilt-5, .objection-card.tilt-6,
-      .objection-card.tilt-7, .objection-card.tilt-8 { transform: none; }
-      .cp-pitch { padding: 32px 16px 4px; }
-      .cp-pitch h2 { font-size: 1.3rem; }
-    }
-
-    /* ── Accessibility: skip-to-content link ── */
-    .skip-link {
-      position: absolute;
-      top: -48px;
-      left: 8px;
-      z-index: 10000;
-      background: var(--octi);
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 8px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: top .2s ease;
-    }
-    .skip-link:focus { top: 8px; color: #fff; }
   </style>
 </head>
 <body>
@@ -559,59 +212,185 @@
 
   <a href="#conteudo-principal" class="skip-link">Ir para o conteúdo principal</a>
 
-  <!-- Navbar minimal -->
-  <nav class="cp-nav" aria-label="Navegação principal">
-    <div class="container d-flex align-items-center justify-content-between">
-      <a href="index.html" class="brand">
-        <img src="assets/img/brand/octi-wordmark.svg?v=20261223" alt="Octi" width="70" height="32" class="octi-wordmark">
-      </a>
-      <a href="index.html" class="back-link">
-        <i class="lni lni-arrow-left"></i> Voltar ao site
-      </a>
-    </div>
-  </nav>
-
-  <main id="conteudo-principal">
-  <!-- Pitch: intro + a couple of objections above -->
-  <div class="cp-pitch">
-    <h2>Ainda com pé atrás?</h2>
-    <p class="cp-pitch-sub">A gente já ouviu de tudo. Aqui vão algumas respostas:</p>
-    <div class="objection-row objection-row-top">
-      <div class="objection-card tilt-1">
-        <p class="q">Mas eu já tenho muito grupo de WhatsApp...</p>
-        <p class="a"><i class="lni lni-checkmark-circle"></i> Mas são todos de qualidade? No Octi você vê o pedido e o bairro antes de aceitar.</p>
+    <!-- ========================= Header ========================= -->
+    <header class="header">
+      <div class="navbar-area">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-12">
+              <nav class="navbar navbar-expand-lg" aria-label="Navegação principal">
+                <a class="navbar-brand" href="index.html">
+                  <img src="assets/img/brand/octi-wordmark.svg?v=20261223" alt="Octi" width="70" height="32" class="octi-wordmark">
+                </a>
+                <button class="navbar-toggler" type="button" aria-label="Abrir menu" aria-expanded="false">
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse sub-menu-bar" id="navbarSupportedContent">
+                  <ul id="nav" class="navbar-nav ml-auto">
+                    <li class="nav-item"><a href="index.html#home">Início</a></li>
+                    <li class="nav-item"><a href="index.html#categorias">Categorias</a></li>
+                    <li class="nav-item"><a href="index.html#como-funciona">Como Funciona</a></li>
+                    <li class="nav-item"><a href="cadastro-prestador.html" class="active" aria-current="page">Para profissionais</a></li>
+                    <li class="nav-item"><a href="guia.html">Guia</a></li>
+                    <li class="nav-item"><a href="blog.html">Blog</a></li>
+                    <li class="nav-item nav-cta"><a href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=menu" data-ga-event="menu_app_web">Buscar profissional</a></li>
+                  </ul>
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="objection-card tilt-2">
-        <p class="q">Preciso pagar alguma mensalidade?</p>
-        <p class="a"><i class="lni lni-checkmark-circle"></i> Não. O cadastro e o uso do app são gratuitos.</p>
-      </div>
-    </div>
-  </div>
+    </header>
 
-  <!-- Stage: form in the center, objections peeking from the sides -->
-  <div class="cp-stage">
-    <div class="cp-side cp-side-left">
-      <div class="objection-card tilt-3">
-        <p class="q">Vou receber mensagem de gente que nem fecha?</p>
-        <p class="a"><i class="lni lni-checkmark-circle"></i> Você escolhe projetos públicos do seu perfil ou recebe pedidos feitos só para você.</p>
-      </div>
-      <div class="objection-card tilt-5">
-        <p class="q">Não tenho tempo pra organizar agenda</p>
-        <p class="a"><i class="lni lni-checkmark-circle"></i> Você controla sua agenda, marca férias e dias de folga, e vê os serviços do dia em um só lugar.</p>
-      </div>
-    </div>
+  <main id="conteudo-principal" class="pg prof">
 
-  <div class="cp-wrapper">
-    <div class="cp-card">
+    <!-- Personagens: cada pessoa é um "i" da marca, corpo reto e cabeça redonda. Laranja vivo é só do pingo. -->
+    <svg width="0" height="0" class="moldes" aria-hidden="true" focusable="false">
+      <symbol id="marina" viewBox="0 0 80 150">
+        <circle cx="40" cy="9" r="9" fill="#2b1a12"/>
+        <rect x="21" y="60" width="38" height="90" rx="3" style="fill:var(--corpo,#1a5c40)"/>
+        <path d="M30 60a10 9 0 0 0 20 0z" fill="#b97a55"/>
+        <circle cx="40" cy="35" r="23" fill="#c98d68"/>
+        <path d="M16 38C14 20 26 10 40 10s26 10 24 28c-4-9-10-14-17-16-8 7-20 9-31 16z" fill="#2b1a12"/>
+        <circle cx="32" cy="38" r="2.7" fill="#18181b"/><circle cx="49" cy="38" r="2.7" fill="#18181b"/>
+        <path d="M34 46q6.5 6 13 0" fill="none" stroke="#18181b" stroke-width="2.6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="joao" viewBox="0 0 80 150">
+        <rect x="21" y="60" width="38" height="90" rx="3" fill="#9a3f12"/>
+        <path d="M30 60a10 9 0 0 0 20 0z" fill="#6d4128"/>
+        <circle cx="40" cy="35" r="23" fill="#7d4c30"/>
+        <path d="M18 42a22 22 0 0 0 44 0c-6 5-10 3-13 1-5-3-13-3-18 0-3 2-7 4-13-1z" fill="#1d120c"/>
+        <path d="M35 49q5 4 10 0" fill="none" stroke="#f6f1e7" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="32" cy="35" r="2.7" fill="#18181b"/><circle cx="49" cy="35" r="2.7" fill="#18181b"/>
+        <path d="M16 29a24 21 0 0 1 48 0z" fill="#6b2a0b"/><path d="M42 23h31a4 4 0 0 1 0 8H42z" fill="#4d1d06"/>
+        <rect x="19" y="112" width="42" height="9" fill="#18181b"/><path d="M46 112h13v17a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3z" fill="#e3dac6"/>
+      </symbol>
+      <symbol id="folha-verde" viewBox="0 0 24 24"><path d="M3 21C3 9 10 3 21 3c0 12-6 18-18 18z" fill="#2f7d58"/></symbol>
+    </svg>
 
-      <!-- Header -->
-      <div class="cp-header">
-        <div class="badge-pill">✨ Cadastro gratuito</div>
-        <h1 id="form-headline">Seja um Prestador Octi</h1>
-        <p id="form-subtitle">Receba solicitações de clientes da sua cidade. Rápido e sem complicação.</p>
+    <!-- ========================= Abertura: bilhetes viram agenda ========================= -->
+    <section class="oficina">
+      <div class="container oficina-grade">
+        <div>
+          <h1>Você faz o serviço. O&nbsp;caderninho fica com a Octi.</h1>
+          <p class="apoio">Grátis, sem comissão e sem comprar contato.</p>
+          <p class="botoes">
+            <a class="botao creme" href="#cadastro" data-ga-event="prof_cadastrar">Quero me cadastrar</a>
+            <a class="botao vazado" href="guia.html#prestador" data-ga-event="prof_guia">Ver o guia</a>
+          </p>
+          <div class="bilhetes" hidden>
+            <p class="bilhetes-dica" role="status">Toque nos bilhetes e veja o dia se arrumar.</p>
+            <ul>
+              <li><button type="button" data-vai="b-9">Dona Célia, 9h, tomadas da cozinha</button></li>
+              <li><button type="button" data-vai="b-paulo">Paulo quer preço do disjuntor</button></li>
+              <li><button type="button" data-vai="b-640">Seu Nilo ainda deve R$&nbsp;640</button></li>
+              <li><button type="button" data-vai="b-14">Ventilador do Seu Nilo, 14h</button></li>
+            </ul>
+          </div>
+        </div>
+        <div class="dia">
+          <div class="cracha"><small>Prestador</small><b>João Pereira Elétrica</b></div>
+          <p class="dia-tit">Hoje <small>exemplo</small></p>
+          <ul class="horas">
+            <li id="b-9"><b>9h</b><span>Trocar tomadas da cozinha<small>Dona Célia, Menino Deus</small></span></li>
+            <li id="b-14"><b>14h</b><span>Ventilador de teto<small>Seu Nilo, Azenha</small></span></li>
+          </ul>
+          <p class="vez" id="b-paulo"><span>Sua vez: mandar orçamento para Paulo</span></p>
+          <p class="receber" id="b-640"><span>Falta receber</span><b>R$ 640,00</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= Estrada sem pedágio ========================= -->
+    <section class="estrada">
+      <div class="container">
+        <h2>Nenhum pedágio até o cliente</h2>
+        <p class="apoio">A Octi não vende contatos.</p>
+      </div>
+      <div class="container">
+        <div class="pista">
+          <svg class="mundo" viewBox="0 0 1480 330" role="img" aria-label="João dirige até a casa da Marina e passa por três cancelas: ver o pedido, mandar orçamento e fechar o serviço. Cada uma custa zero reais.">
+            <path d="M0 262q160-70 330-20t340-14 360 10 450-24v64H0z" fill="#dfe3c2"/>
+            <rect y="279" width="1480" height="51" fill="#52525b"/><path d="M0 305h1480" stroke="#f6f1e7" stroke-width="5" stroke-dasharray="46 34"/>
+            <g transform="translate(80 0)"><path d="M1196 128l96-72 96 72z" fill="#86350d"/><path d="M1208 128h168v151h-168z" fill="#fff"/><path d="M1310 180h44v99h-44z" fill="#1a5c40"/><circle cx="1346" cy="232" r="3.500" fill="#f6f1e7"/><path d="M1232 160h52v46h-52z" fill="#dfeef2" stroke="#5f4a33" stroke-width="5"/>
+            <svg x="1118" y="126" width="84" height="157" viewBox="0 0 80 150"><use href="#marina"/></svg></g>
+            <g class="carro">
+              <path d="M30 128h122" stroke="#7a6d52" stroke-width="7"/><path d="M42 118h98M54 118v18M78 118v18M102 118v18M126 118v18" stroke="#7a6d52" stroke-width="5"/>
+              <svg x="112" y="128" width="66" height="72" viewBox="8 0 64 70"><rect width="80" height="80" fill="#dfeef2"/><use href="#joao" width="80" height="150"/></svg>
+              <path d="M10 152q0-16 16-16h140q14 0 20 13l16 45q4 8 4 18v38H10zM118 148v48h62l-14-40q-3-8-11-8z" fill="#c2530d" fill-rule="evenodd"/>
+              <path d="M10 214h196v14H10z" fill="#f6f1e7"/><path d="M110 148v100" stroke="#9a3f12" stroke-width="3"/><rect x="196" y="204" width="10" height="9" fill="#ffe9b8"/>
+              <text x="58" y="190">João</text>
+              <g class="roda" style="transform-origin:52px 254px"><circle cx="52" cy="254" r="25" fill="#18181b"/><circle cx="52" cy="254" r="11" fill="#d4d4d8"/><path d="M52 245v18M43 254h18" stroke="#52525b" stroke-width="3"/></g>
+              <g class="roda" style="transform-origin:160px 254px"><circle cx="160" cy="254" r="25" fill="#18181b"/><circle cx="160" cy="254" r="11" fill="#d4d4d8"/><path d="M160 245v18M151 254h18" stroke="#52525b" stroke-width="3"/></g>
+            </g>
+            <g class="cancela" transform="translate(320 0)">
+              <rect x="-11" y="120" width="22" height="162" fill="#5f4a33"/>
+              <g class="braco"><rect x="-104" y="194" width="110" height="16" rx="3" fill="#9a3f12"/><path d="M-90 194h20v16h-20zM-50 194h20v16h-20z" fill="#ffe9b8"/></g>
+              <circle cy="202" r="13" fill="#3b2c1c"/>
+              <rect class="placa" x="-98" y="26" width="196" height="94" rx="8"/><text y="61">Ver o pedido</text><text class="valor" y="102">R$ 0,00</text>
+            </g>
+            <g class="cancela" transform="translate(640 0)">
+              <rect x="-11" y="120" width="22" height="162" fill="#5f4a33"/>
+              <g class="braco"><rect x="-104" y="194" width="110" height="16" rx="3" fill="#9a3f12"/><path d="M-90 194h20v16h-20zM-50 194h20v16h-20z" fill="#ffe9b8"/></g>
+              <circle cy="202" r="13" fill="#3b2c1c"/>
+              <rect class="placa" x="-98" y="26" width="196" height="94" rx="8"/><text y="61">Orçamento</text><text class="valor" y="102">R$ 0,00</text>
+            </g>
+            <g class="cancela" transform="translate(960 0)">
+              <rect x="-11" y="120" width="22" height="162" fill="#5f4a33"/>
+              <g class="braco"><rect x="-104" y="194" width="110" height="16" rx="3" fill="#9a3f12"/><path d="M-90 194h20v16h-20zM-50 194h20v16h-20z" fill="#ffe9b8"/></g>
+              <circle cy="202" r="13" fill="#3b2c1c"/>
+              <rect class="placa" x="-98" y="26" width="196" height="94" rx="8"/><text y="61">Fechar</text><text class="valor" y="102">R$ 0,00</text>
+            </g>
+          </svg>
+        </div>
+        <div class="pista-pe">
+          <p class="pista-fala" role="status">João não paga em nenhuma das três cancelas.</p>
+          <button type="button" class="botao" hidden></button>
+        </div>
+      </div>
+    </section>
+    <!-- ========================= Caixa de ferramentas ========================= -->
+    <section class="ferramentas">
+      <div class="container ferramentas-grade">
+        <div>
+          <h2>Mais quatro para a sua caixa</h2>
+          <div class="caixa" role="group" aria-label="Ferramentas" hidden>
+            <button type="button" id="f-trena" aria-pressed="false" data-uso="u-trena"><svg viewBox="0 0 100 190" aria-hidden="true"><path d="M40 14h20v110H40z" fill="#ffe9b8"/><path d="M34 8h32v8H34z" fill="#71717a"/><path d="M40 30h9M40 44h14M40 58h9M40 72h14M40 86h9" stroke="#3b1707" stroke-width="3"/><rect x="12" y="100" width="76" height="90" rx="14" fill="#e0a526"/><circle cx="50" cy="146" r="22" fill="#3b2c1c"/></svg><span>Orçamento</span></button>
+            <button type="button" id="f-nivel" aria-pressed="false" data-uso="u-nivel"><svg viewBox="0 0 100 190" aria-hidden="true"><rect x="30" y="8" width="40" height="182" rx="4" fill="#2f7d58"/><rect x="37" y="40" width="26" height="62" rx="10" fill="#dff0b0"/><path d="M37 60h26M37 82h26" stroke="#1a5c40" stroke-width="3"/><ellipse class="bolha" cx="50" cy="71" rx="9" ry="8" fill="#fff" stroke="#7fa05a" stroke-width="2"/></svg><span>Combinado</span></button>
+            <button type="button" id="f-lanterna" aria-pressed="false" data-uso="u-lanterna"><svg viewBox="0 0 100 190" aria-hidden="true"><path class="luz" d="M20 34L-4-16h108L80 34z" fill="#ffd977" opacity=".75"/><path d="M18 30h64v20L66 78H34L18 50z" fill="#71717a"/><path d="M18 26h64v12H18z" fill="#3f3f46"/><rect x="34" y="78" width="32" height="112" fill="#52525b"/><circle cx="50" cy="100" r="7" fill="#f6f1e7"/></svg><span>Fotos</span></button>
+            <button type="button" id="f-alicate" aria-pressed="false" data-uso="u-alicate"><svg viewBox="0 0 100 190" aria-hidden="true"><path d="M47 82C22 70 20 34 40 6l8 6v60zM53 82c25-12 27-48 7-76l-8 6v60z" fill="#71717a"/><path d="M40 92q-20 30-18 98h18q-2-60 16-88zM60 92q20 30 18 98H60q2-60-16-88z" fill="#1a5c40"/><circle cx="50" cy="86" r="14" fill="#a1a1aa"/><circle cx="50" cy="86" r="5" fill="#3f3f46"/></svg><span>Clientes seus</span></button>
+          </div>
+        </div>
+        <ul class="usos" aria-live="polite">
+          <li id="u-trena"><h3>Orçamento</h3><p>Comece de um modelo pronto. Você põe os seus preços.</p><dl><div><dt>Chuveiro elétrico</dt><dd>modelo</dd></div><div><dt>Troca da resistência</dt><dd>R$ 110</dd></div><div><dt>Disjuntor</dt><dd>R$ 70</dd></div></dl></li>
+          <li id="u-nivel"><h3>Combinado</h3><p>Mudou uma etapa? Só vale com o sim do cliente.</p><dl><div><dt>Incluir mais uma tomada</dt><dd>João pediu</dd></div><div><dt>Marina</dt><dd>concordou</dd></div></dl></li>
+          <li id="u-lanterna"><h3>Fotos</h3><p>O cliente vê como estava e como ficou.</p><dl><div class="par"><dt>Antes</dt><dd><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M0 0h120v70H0z" fill="#e3dac6"/><path d="M14 10l30-4 8 20-22 12-20-8zM70 34l28-6 10 18-26 12z" fill="#a89873"/></svg></dd></div><div class="par"><dt>Depois</dt><dd><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M0 0h120v70H0z" fill="#8fc7a8"/></svg></dd></div></dl></li>
+          <li id="u-alicate"><h3>Clientes seus</h3><p>Vale para quem você já atende, mesmo sem conta na Octi.</p><dl><div><dt>Seu Nilo, Azenha</dt><dd>3 serviços</dd></div><div><dt>Dona Célia, Menino Deus</dt><dd>2 serviços</dd></div></dl></li>
+        </ul>
+      </div>
+    </section>
+  <!-- ========================= Cadastro ========================= -->
+  <section id="cadastro" class="cad-palco">
+    <div class="container cad-grade">
+      <div class="cad-lado">
+        <div>
+          <h2 id="form-headline">Faça o seu crachá</h2>
+          <p id="form-subtitle" class="apoio">São três passos. Depois a gente chama você no WhatsApp.</p>
+        </div>
+        <!-- O crachá só mostra o que a pessoa digita; nada sai daqui. -->
+        <div class="cad-cracha" id="cracha" aria-hidden="true">
+          <small>Prestador</small>
+          <b class="vago" data-vazio="Nome do seu negócio">Nome do seu negócio</b>
+          <span class="vago" data-vazio="Seu nome e sua cidade">Seu nome e sua cidade</span>
+        </div>
       </div>
 
-      <!-- Step progress -->
+      <div class="cp-card">
+
+      <!-- Passos -->
       <div class="cp-progress">
         <ul class="cp-steps">
           <li class="cp-step active" id="step-indicator-1">
@@ -624,21 +403,16 @@
           </li>
           <li class="cp-step" id="step-indicator-3">
             <span class="step-num">3</span>
-            <span class="step-label">Finalizar</span>
+            <span class="step-label">Conferir</span>
           </li>
         </ul>
       </div>
 
-      <!-- Form body -->
+      <!-- Formulário -->
       <div class="cp-body" id="form-body">
 
         <!-- ── STEP 1: Dados de contato ── -->
         <div class="step-panel active" id="panel-1">
-          <div class="cp-trust">
-            <span class="trust-item"><i class="lni lni-checkmark-circle"></i> Grátis para usar</span>
-            <span class="trust-item"><i class="lni lni-whatsapp"></i> Suporte via WhatsApp</span>
-          </div>
-
           <div class="field-group" id="fg-contato">
             <label for="contato">Seu nome completo <span class="required">*</span></label>
             <input type="text" class="cp-input" id="contato" placeholder="Ex: João da Silva" autocomplete="name">
@@ -648,7 +422,7 @@
           <div class="field-group" id="fg-whatsapp">
             <label for="whatsapp">WhatsApp <span class="required">*</span></label>
             <input type="tel" class="cp-input" id="whatsapp" placeholder="(51) 99999-9999" autocomplete="tel" maxlength="15">
-            <p class="hint">Usaremos para falar com você sobre o cadastro.</p>
+            <p class="hint">É por aqui que a gente fala com você sobre o cadastro.</p>
             <p class="field-error">Informe um número de WhatsApp válido.</p>
           </div>
 
@@ -659,9 +433,9 @@
           </div>
 
           <div class="cp-actions">
-            <span class="text-muted" style="font-size:.8rem;">Passo 1 de 3</span>
+            <span>Passo 1 de 3</span>
             <button type="button" class="cp-btn cp-btn-primary" id="btn-next-1">
-              Continuar <i class="lni lni-arrow-right"></i>
+              Continuar
             </button>
           </div>
         </div>
@@ -697,49 +471,49 @@
           </div>
 
           <div class="field-group" id="fg-cep">
-            <label for="cep">CEP <span style="color:#94a3b8;font-weight:400;">(opcional)</span></label>
+            <label for="cep">CEP <span class="opcional">(opcional)</span></label>
             <input type="text" class="cp-input" id="cep" placeholder="00000-000" inputmode="numeric" autocomplete="postal-code" maxlength="9">
-            <p class="hint">Não precisa por o traço (-), a gente formata pra você.</p>
+            <p class="hint">Só os números. O traço entra sozinho.</p>
           </div>
 
           <div class="field-group" id="fg-sobreEmpresa">
             <label for="sobreEmpresa">Conte sobre seus serviços <span class="required">*</span></label>
             <textarea class="cp-textarea" id="sobreEmpresa" rows="3" placeholder="Ex: Faço instalações elétricas residenciais e comerciais com 10 anos de experiência..."></textarea>
-            <p class="hint">Seja específico — isso ajuda clientes a te escolherem.</p>
+            <p class="hint">Diga o que você mais faz e há quanto tempo. Escreva pelo menos 20 letras.</p>
             <p class="field-error">Descreva seus serviços.</p>
           </div>
 
           <div class="cp-actions">
             <button type="button" class="cp-btn cp-btn-outline" id="btn-back-2">
-              <i class="lni lni-arrow-left"></i> Voltar
+              Voltar
             </button>
             <button type="button" class="cp-btn cp-btn-primary" id="btn-next-2">
-              Continuar <i class="lni lni-arrow-right"></i>
+              Continuar
             </button>
           </div>
         </div>
 
         <!-- ── STEP 3: Conferência e envio ── -->
         <div class="step-panel" id="panel-3">
-          <p class="mb-4" style="color:#64748b;font-size:.9rem;">
+          <p>
             Confira seus dados antes de enviar. Logo e fotos dos seus trabalhos você coloca depois, no seu perfil.
           </p>
 
           <!-- Resumo -->
-          <div id="resumo-box" style="background:#f8fafc;border-radius:12px;padding:18px;margin:20px 0;border:1px solid #e2e8f0;font-size:.875rem;">
-            <p style="font-weight:600;color:#1e293b;margin-bottom:10px;">Resumo do cadastro</p>
-            <div id="resumo-content" style="color:#475569;line-height:1.8;"></div>
+          <div id="resumo-box" class="resumo">
+            <p class="resumo-tit">Seu cadastro</p>
+            <div id="resumo-content"></div>
           </div>
 
-          <div id="submit-error" style="display:none;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:12px 16px;color:#dc2626;font-size:.875rem;margin-bottom:16px;"></div>
+          <div id="submit-error" role="alert" style="display:none;"></div>
 
-          <p class="hint" style="font-size:.8rem;color:#64748b;">
+          <p>
             Veja como usamos seus dados na <a href="privacity.html" target="_blank" rel="noopener">Política de Privacidade</a>.
           </p>
 
           <div class="cp-actions">
             <button type="button" class="cp-btn cp-btn-outline" id="btn-back-3">
-              <i class="lni lni-arrow-left"></i> Voltar
+              Voltar
             </button>
             <button type="button" class="cp-btn cp-btn-primary" id="btn-submit" style="min-width:160px;">
               Finalizar Cadastro
@@ -751,7 +525,7 @@
 
       <!-- Success state -->
       <div class="cp-success" id="success-panel">
-        <div class="success-icon">✓</div>
+        <div class="success-icon" aria-hidden="true">✓</div>
         <div id="success-body-coberto">
           <h2>Cadastro enviado!</h2>
           <p>
@@ -762,53 +536,81 @@
         <div id="success-body-fora-regiao" style="display:none;">
           <h2>Recebemos seu cadastro!</h2>
           <p>
-            Infelizmente ainda não chegamos na sua região, mas recebemos suas informações e
-            iremos entrar em contato em algum momento estratégico para ajudarmos os prestadores
-            da sua região a alcançar mais negócios.
+            Ainda não chegamos à sua região. Seus dados ficam guardados, e a gente chama você
+            quando a Octi começar por aí.
           </p>
         </div>
         <a href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=cadastro" class="cp-btn cp-btn-primary" data-ga-event="cadastro_app_web">
-          Conhecer o app no navegador
+          Abrir a Octi no navegador
         </a>
         <p style="margin:16px 0 0;"><a href="index.html">Voltar ao início</a></p>
       </div>
 
     </div><!-- /cp-card -->
-  </div><!-- /cp-wrapper -->
+    </div>
+  </section>
 
-    <div class="cp-side cp-side-right">
-      <div class="objection-card tilt-4">
-        <p class="q">Como assim "projetos"?</p>
-        <p class="a"><i class="lni lni-checkmark-circle"></i> O cliente cria um projeto no app — público para todos ou direcionado a um prestador específico.</p>
-      </div>
-      <div class="objection-card tilt-6">
-        <p class="q">E se minha agenda já tiver cheia num dia?</p>
-        <p class="a"><i class="lni lni-checkmark-circle"></i> Você bloqueia o dia no app e ninguém te manda pedido nesse período.</p>
+  <section class="cad-duvidas">
+    <div class="container duas">
+      <h2>Ainda com pé atrás?</h2>
+      <div>
+        <details><summary>Tenho que pagar alguma coisa?</summary><p>Não. O cliente paga direto a você, e a Octi não fica com nenhuma parte. No futuro pode haver funções extras pagas, à parte.</p></details>
+        <details><summary>Vou receber clientes logo?</summary><p>Não dá para prometer. Estamos começando por Porto Alegre e região. Enquanto isso, você já organiza os clientes que tem.</p></details>
+        <details><summary>Fico sabendo onde é antes de aceitar?</summary><p>Você vê o bairro, a cidade e a distância. Rua e número aparecem com a visita confirmada ou o orçamento aceito.</p></details>
       </div>
     </div>
-  </div><!-- /cp-stage -->
-
-  <!-- Pitch: a couple more objections below + perks -->
-  <div class="cp-pitch">
-    <div class="objection-row objection-row-bottom">
-      <div class="objection-card tilt-7">
-        <p class="q">Dá pra saber onde é o serviço antes de aceitar?</p>
-        <p class="a"><i class="lni lni-checkmark-circle"></i> Sim. O bairro aparece antes de você decidir.</p>
-      </div>
-      <div class="objection-card tilt-8">
-        <p class="q">E o financeiro, dá pra ter controle?</p>
-        <p class="a"><i class="lni lni-checkmark-circle"></i> Você acompanha o operacional e o financeiro dos seus serviços direto no app.</p>
-      </div>
-    </div>
-
-    <div class="cp-perks">
-      <span class="cp-perk"><i class="lni lni-map-marker"></i> Bairro do serviço</span>
-      <span class="cp-perk"><i class="lni lni-calendar"></i> Agenda com férias e folgas</span>
-      <span class="cp-perk"><i class="lni lni-briefcase"></i> Projetos públicos ou direcionados</span>
-      <span class="cp-perk"><i class="lni lni-stats-up"></i> Controle financeiro e operacional</span>
-    </div>
-  </div>
+  </section>
   </main>
+
+    <!-- ========================= Footer ========================= -->
+    <footer class="footer-v2">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 mb-40">
+            <div class="footer-brand">
+              <img src="assets/img/brand/octi-wordmark-creme.svg?v=20261223" alt="Octi" width="88" height="40" class="octi-wordmark" loading="lazy" decoding="async" />
+              <p class="footer-tagline">Veja profissionais, peça orçamento e combine direto com quem faz o serviço.</p>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-3 col-6 mb-40">
+            <h5>Navegar</h5>
+            <ul class="footer-links">
+              <li><a href="index.html#home">Início</a></li>
+              <li><a href="index.html#categorias">Categorias</a></li>
+              <li><a href="index.html#como-funciona">Como Funciona</a></li>
+              <li><a href="https://app.octi.site/?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=rodape" data-ga-event="footer_app_web">Abrir no navegador</a></li>
+              <li><a href="index.html#download">Baixar App</a></li>
+              <li><a href="blog.html">Blog</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-3 col-6 mb-40">
+            <h5>Profissionais</h5>
+            <ul class="footer-links">
+              <li><a href="cadastro-prestador.html#cadastro">Cadastrar-se</a></li>
+              <li><a href="index.html#categorias">Ver Categorias</a></li>
+              <li><a href="guia.html">Guia</a></li>
+              <li><a href="ajuda-prestador.html">Ajuda</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-40">
+            <h5>Suporte</h5>
+            <ul class="footer-links">
+              <li><a href="about.html">Sobre Nós</a></li>
+              <li><a href="privacity.html">Política de Privacidade</a></li>
+              <li><a href="terms.html">Termos de Serviço</a></li>
+              <li><a href="accessibility.html">Acessibilidade</a></li>
+              <li><a href="https://wa.me/5551995391428" target="_blank" rel="noopener">WhatsApp</a></li>
+              <li><a href="mailto:suporte@octi.site">suporte@octi.site</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container">
+          <p>© 2026 Octi. Todos os direitos reservados. Quidittas Int. Emp.</p>
+        </div>
+      </div>
+    </footer>
 
   <script>
   (function() {
@@ -958,52 +760,36 @@
       e.target.value = v.length > 5 ? v.slice(0, 5) + '-' + v.slice(5) : v;
     });
 
-    // ── Categorias (fallback local) ────────────────────────────────────────
-    var CATEGORIAS_FALLBACK = [
-      { id: 'eletrica',      name: '⚡ Elétrica'        },
-      { id: 'hidraulica',    name: '🔧 Hidráulica'      },
-      { id: 'pintura',       name: '🎨 Pintura'         },
-      { id: 'reformas',      name: '🏗️ Reformas'        },
-      { id: 'limpeza',       name: '🧹 Limpeza'         },
-      { id: 'ar-condicionado', name: '❄️ Ar-Condicionado' },
-      { id: 'jardinagem',    name: '🌿 Jardinagem'      },
-      { id: 'seguranca',     name: '🔐 Segurança'       },
-      { id: 'marcenaria',    name: '🪵 Marcenaria'      },
-      { id: 'energia-solar', name: '☀️ Energia Solar'   },
-      { id: 'telhado',       name: '🏠 Telhado'         },
-      { id: 'mudancas',      name: '📦 Mudanças'        },
-      { id: 'dedetizacao',   name: '🐜 Dedetização'     },
-      { id: 'instalacoes',   name: '🔩 Instalações'     },
-      { id: 'academia',      name: '💪 Personal Trainer' },
-      { id: 'beleza',        name: '💇 Beleza'          },
-      { id: 'informatica',   name: '💻 Informática'     },
-      { id: 'fotografo',     name: '📷 Fotografia'      },
-      { id: 'design',        name: '🖌️ Design'          },
-      { id: 'traducao',      name: '🌐 Tradução'        },
-      { id: 'motorista',     name: '🚗 Motorista'       },
-      { id: 'culinaria',     name: '👨‍🍳 Culinária'       },
-      { id: 'aulas',         name: '📚 Aulas Particulares' },
-      { id: 'pet',           name: '🐾 Pet Care'        },
+    // ── Categorias ────────────────────────────────────────────────────────
+    // A lista é a do app (/api/categorias). Esta cópia de 24/12/2026 só aparece se ela não
+    // responder, e tem de ser refeita quando a lista do app mudar (cat_001 no octi-app).
+    var CATEGORIAS_RESERVA = [
+      'Elétrica', 'Hidráulica', 'Pintura', 'Reformas e Construção',
+      'Marcenaria', 'Limpeza', 'Ar-Condicionado', 'Jardinagem e Paisagismo',
+      'Serralheria e Vidraçaria', 'Segurança e Automação', 'Impermeabilização', 'Telhado e Cobertura',
+      'Gesso e Drywall', 'Pisos e Revestimentos', 'Mudanças e Carreto', 'Assistência Técnica',
+      'Dedetização', 'Chaveiro', 'Energia Solar', 'Arquitetura e Design',
+      'Engenharia', 'Estofaria', 'Tecnologia e Redes', 'Outros',
     ];
 
-    function preencherCategorias(lista) {
+    // Vai o nome, como o CRM mostra. A lista reserva antiga mandava um código, tipo "eletrica".
+    function preencherCategorias(nomes) {
       var sel = document.getElementById('categoria');
-      lista.forEach(function(cat) {
+      nomes.forEach(function(nome) {
         var opt = document.createElement('option');
-        opt.value = cat.id || cat.name;
-        opt.textContent = cat.name;
+        opt.value = nome;
+        opt.textContent = nome;
         sel.appendChild(opt);
       });
     }
 
-    // Tenta API, cai no fallback
-    fetch('https://octisite-github-io.vercel.app/api/categorias')
-      .then(function(r) { return r.json(); })
+    fetch(API_BASE + '/api/categorias')
+      .then(function(r) { return r.ok ? r.json() : []; })
+      .catch(function() { return []; })
       .then(function(data) {
-        if (Array.isArray(data) && data.length) preencherCategorias(data);
-        else preencherCategorias(CATEGORIAS_FALLBACK);
-      })
-      .catch(function() { preencherCategorias(CATEGORIAS_FALLBACK); });
+        var nomes = Array.isArray(data) ? data.map(function(c) { return c.name; }).filter(Boolean) : [];
+        preencherCategorias(nomes.length ? nomes : CATEGORIAS_RESERVA);
+      });
 
     // ── WhatsApp mask ─────────────────────────────────────────────────────
     // Decapa o "55" (DDI Brasil) quando alguém digita o número completo com
@@ -1065,7 +851,7 @@
       }
       currentStep = n;
       if (n === 3) buildResumo();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.querySelector('.cp-card').scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
 
     document.getElementById('btn-next-1').addEventListener('click', function() {
@@ -1192,5 +978,32 @@
 
   })();
   </script>
+  <script>
+  /* Menu no celular e crachá. Fica fora do script do formulário de propósito. */
+  (function () {
+    var botao = document.querySelector('.navbar-toggler'), menu = document.querySelector('.navbar-collapse');
+    botao.addEventListener('click', function () {
+      var aberto = menu.classList.toggle('show');
+      botao.classList.toggle('active', aberto);
+      botao.setAttribute('aria-expanded', String(aberto));
+    });
+    var cracha = document.getElementById('cracha'), negocio = cracha.querySelector('b'), pessoa = cracha.querySelector('span');
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    function poe(el, texto) { el.textContent = texto || el.dataset.vazio; el.classList.toggle('vago', !texto); }
+    function escreve() {
+      poe(negocio, v('nomeEmpresa'));
+      poe(pessoa, [v('contato'), v('endereco')].filter(Boolean).join(', '));
+    }
+    ['contato', 'nomeEmpresa', 'endereco'].forEach(function (id) {
+      var campo = document.getElementById(id);
+      campo.addEventListener('input', escreve);
+      campo.addEventListener('change', function () {
+        cracha.classList.remove('balanca'); void cracha.offsetWidth; cracha.classList.add('balanca');
+      });
+    });
+    escreve();
+  })();
+  </script>
+  <script src="assets/js/profissionais.js?v=20261231"></script>
 </body>
 </html>
