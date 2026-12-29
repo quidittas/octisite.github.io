@@ -107,11 +107,31 @@
   /* ── Busca nas funções ── */
   var simples = function (t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
   todos('.funcao').forEach(function (f) { f._texto = simples(f.textContent + ' ' + f.dataset.busca); });
+
+  /* Um assunto por vez, escolhido no índice: a seção fica curta e a página segue logo abaixo. */
+  var ativo = {};
+  todos('.func-grade').forEach(function (g) {
+    var caps = todos('.capitulo', g);
+    if (caps.length) ativo[g.dataset.para] = caps[0].id;
+    caps.forEach(function (c, i) {
+      var prox = caps[i + 1];
+      if (!prox) return;
+      var p = document.createElement('p'), a = document.createElement('a');
+      p.className = 'cap-prox';
+      a.className = 'ir';
+      a.href = '#' + prox.id;
+      a.textContent = 'Próximo: ' + um('h3', prox).textContent;
+      p.appendChild(a);
+      c.appendChild(p);
+    });
+  });
   function procura() {
     /* "receber" também acha "recebimento": compara pelo começo da palavra, sem a terminação. */
     var termos = simples(busca.value).split(/\s+/).filter(function (t) { return t.length > 1; })
       .map(function (t) { return t.length > 5 ? t.replace(/(ando|endo|indo|ar|er|ir|os|as|s)$/, '') : t; });
-    var grade = um('.func-grade[data-para="' + guia.dataset.lado + '"]'), achou = 0;
+    var qual = guia.dataset.lado || 'prestador', buscando = termos.length > 0;
+    var grade = um('.func-grade[data-para="' + qual + '"]'), achou = 0;
+    grade.classList.toggle('buscando', buscando);
     todos('.capitulo', grade).forEach(function (c) {
       var aqui = 0;
       todos('.funcao', c).forEach(function (f) {
@@ -119,10 +139,14 @@
         f.hidden = !ok;
         if (ok) aqui++;
       });
-      c.hidden = !aqui;
+      c.hidden = buscando ? !aqui : c.id !== ativo[qual];
       achou += aqui;
     });
-    um('.indice', grade).hidden = termos.length > 0;
+    todos('.indice a', grade).forEach(function (a) {
+      if (a.getAttribute('href') === '#' + ativo[qual]) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    um('.indice', grade).hidden = buscando;
     um('.nada').hidden = achou > 0;
     um('.busca-conta').textContent = !termos.length ? '' : achou === 1 ? '1 resultado' : achou + ' resultados';
   }
@@ -132,10 +156,13 @@
   function vaiPara(id, foca) {
     var alvo = id && document.getElementById(id);
     if (!alvo || !alvo.closest('.func-grade')) return false;
+    var grade = alvo.closest('.func-grade'), cap = alvo.closest('.capitulo');
     busca.value = '';
-    lado(alvo.closest('.func-grade').dataset.para);
+    if (cap) ativo[grade.dataset.para] = cap.id;
+    lado(grade.dataset.para);
     if (alvo.tagName === 'DETAILS') alvo.open = true;
-    alvo.scrollIntoView({ behavior: calmo.matches ? 'auto' : 'smooth', block: 'start' });
+    var topo = alvo.getBoundingClientRect().top;
+    if (alvo !== cap || topo < 0 || topo > window.innerHeight * .6) alvo.scrollIntoView({ behavior: calmo.matches ? 'auto' : 'smooth', block: 'start' });
     var ponto = um('summary', alvo);
     if (foca && ponto) ponto.focus({ preventScroll: true });
     return true;
@@ -155,6 +182,7 @@
     } else vaiPara(id, false);
   }
   window.addEventListener('hashchange', peloEndereco);
+  procura();
   peloEndereco();
 
   /* ── Quanto custa a sua hora ── */

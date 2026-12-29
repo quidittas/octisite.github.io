@@ -59,7 +59,7 @@
     <link rel="stylesheet" href="assets/css/LineIcons.2.0.css?v=20261223" />
     <link rel="stylesheet" href="assets/css/main.css?v=20261223" />
     <link rel="stylesheet" href="assets/css/redesign.css?v=20261223" />
-    <link rel="stylesheet" href="assets/css/guia.css?v=20261228" />
+    <link rel="stylesheet" href="assets/css/guia.css?v=20261229" />
 
     <script type="application/ld+json">
     {
@@ -268,6 +268,139 @@
           <div class="andar"><button type="button" class="volta">Voltar</button><button type="button" class="avanca">Avançar</button><span class="conta"></span></div>
           <p class="aviso-exemplo">Nomes, datas e valores são inventados. As telas foram simplificadas.</p>
         </div>
+      </div>
+    </section>
+
+
+    <!-- ========================= Dicas para o prestador ========================= -->
+    <div data-para="prestador">
+      <section class="hora" id="sec-hora" aria-labelledby="t-hora">
+        <div class="container hora-grade">
+          <div>
+            <h2 id="t-hora">Quanto custa a sua hora?</h2>
+            <p class="chamada">Preço copiado do concorrente não paga as suas despesas. Faça a sua conta antes de comparar.</p>
+            <form class="hora-form" onsubmit="return false">
+              <label for="h-tirar">Quanto você quer tirar por mês <span class="moeda"><i>R$</i><input id="h-tirar" type="number" inputmode="numeric" min="0" step="100" value="4000" /></span></label>
+              <label for="h-fixo">Gastos do trabalho por mês <small>Combustível, ferramenta, telefone, imposto</small><span class="moeda"><i>R$</i><input id="h-fixo" type="number" inputmode="numeric" min="0" step="50" value="1200" /></span></label>
+              <label for="h-horas">Horas por semana fazendo serviço <small>Sem contar deslocamento e orçamento</small><span class="faixa"><input id="h-horas" type="range" min="5" max="50" step="1" value="26" /><output for="h-horas" id="h-horas-v">26 h</output></span></label>
+              <label for="h-sobra">Quanto quer guardar de cada serviço <small>Para imprevisto e para crescer</small><span class="faixa"><input id="h-sobra" type="range" min="0" max="40" step="5" value="10" /><output for="h-sobra" id="h-sobra-v">10%</output></span></label>
+            </form>
+          </div>
+          <div class="hora-conta" aria-live="polite">
+            <p>Cobre pelo menos</p>
+            <p class="hora-valor"><b id="h-valor">R$ 55,56</b> por hora</p>
+            <div class="hora-barra" aria-hidden="true"><i id="b-tirar"></i><i id="b-fixo"></i><i id="b-sobra"></i></div>
+            <ul class="hora-partes"><li><span>Seu trabalho</span><b id="p-tirar"></b></li><li><span>Gastos</span><b id="p-fixo"></b></li><li><span>Para guardar</span><b id="p-sobra"></b></li></ul>
+            <p class="hora-nota">Números de exemplo: troque pelos seus. A conta usa quatro semanas por mês e não inclui o material. Nada do que você escreve aqui sai do seu aparelho.</p>
+            <a class="ir" href="#completar">Na Octi, ponha seu preço por hora no perfil</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="orc" id="sec-orc" aria-labelledby="t-orc">
+        <div class="container orc-grade">
+          <div>
+            <h2 id="t-orc">Um orçamento que não deixa pergunta</h2>
+            <p class="chamada">Quem recebe só um número compara só o número. Toque no que falta e veja as dúvidas sumirem.</p>
+            <div class="orc-botoes" role="group" aria-label="Partes do orçamento">
+              <button type="button" aria-pressed="true" data-parte="0">O que vai ser feito</button>
+              <button type="button" aria-pressed="false" data-parte="1">Material</button>
+              <button type="button" aria-pressed="false" data-parte="2">Prazo</button>
+              <button type="button" aria-pressed="false" data-parte="3">Pagamento</button>
+              <button type="button" aria-pressed="false" data-parte="4">Validade</button>
+            </div>
+            <p class="orc-placar" role="status"></p>
+            <p class="lei">O Código de Defesa do Consumidor, no artigo 40, pede que o orçamento traga mão de obra, material, condições de pagamento e as datas de início e fim. Sem outro combinado, ele vale dez dias.</p>
+            <a class="ir" href="#mandar-orcamento">Na Octi, cada parte já tem o seu campo</a>
+          </div>
+          <div class="folha">
+            <p class="folha-topo"><b>Pinturas do João</b><span>Orçamento para Marina</span></p>
+            <dl>
+              <div data-linha="0"><dt>O que vai ser feito</dt><dd class="tem">Preparar as paredes, pintar com duas demãos e retocar</dd><dd class="falta">O que está incluído?</dd></div>
+              <div data-linha="1"><dt>Material</dt><dd class="tem">Tinta e massa por minha conta, já no valor</dd><dd class="falta">A tinta está no preço?</dd></div>
+              <div data-linha="2"><dt>Prazo</dt><dd class="tem">7 dias, a contar do início</dd><dd class="falta">Fica pronto quando?</dd></div>
+              <div data-linha="3"><dt>Pagamento</dt><dd class="tem">Metade para começar, metade no fim</dd><dd class="falta">Como eu pago?</dd></div>
+              <div data-linha="4"><dt>Validade</dt><dd class="tem">Este orçamento vale por 7 dias</dd><dd class="falta">Até quando vale?</dd></div>
+            </dl>
+            <p class="folha-total"><span>Total</span><b>R$ 2.400,00</b></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="dicas" id="sec-dicas" aria-labelledby="t-dicas">
+        <div class="container">
+          <h2 id="t-dicas">Seis hábitos que fazem o negócio render</h2>
+          <ul class="dicas-lista">
+              <li><h3>Fotografe todo serviço, antes e depois</h3><p>Quem procura um profissional quer ver trabalho parecido com o que precisa. Escolha as melhores, com boa luz, e troque de tempos em tempos.</p><a class="ir" href="#completar">Ponha até 10 em Trabalhos feitos</a></li>
+              <li><h3>Separe o dinheiro do negócio do seu</h3><p>Use uma conta só para o trabalho e tire dali um valor fixo por mês para você. Fica claro se o negócio dá lucro ou se é você quem está pagando a conta.</p><a class="ir" href="#numeros">Veja os números do negócio</a></li>
+              <li><h3>Anote no dia, não no fim do mês</h3><p>Entrada, parcela e o que ficou para depois. Quem anota a prazo sabe quando vai faltar dinheiro antes de faltar.</p><a class="ir" href="#receber">Anote um recebimento</a></li>
+              <li><h3>Peça a avaliação logo que terminar</h3><p>É quando o cliente ainda está olhando para o resultado. Peça a todos, não só a quem elogiou.</p><a class="ir" href="#avaliacao">Peça uma avaliação</a></li>
+              <li><h3>Volte a falar com quem já contratou</h3><p>Uma mensagem algum tempo depois, perguntando se ficou tudo certo, resolve problema pequeno e lembra o cliente de você.</p><a class="ir" href="#meus-clientes">Abra Meus clientes</a></li>
+              <li><h3>Avise antes de o cliente perguntar</h3><p>Contar em que etapa está, ou que vai atrasar, evita ligação e desconfiança. Uma foto por etapa já faz isso.</p><a class="ir" href="#fotos">Mande fotos do serviço</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="semana" id="sec-semana" aria-labelledby="t-semana">
+        <div class="container semana-grade">
+          <div>
+            <h2 id="t-semana">Sua primeira semana na Octi</h2>
+            <p class="chamada">Seis passos pequenos. Marque o que já fez: a lista fica guardada neste aparelho.</p>
+            <p class="semana-conta" role="status">0 de 6 feitos</p>
+          </div>
+          <ul class="semana-lista">
+            <li><input type="checkbox" id="s-0" data-passo="completar" /><label for="s-0">Complete o perfil do seu negócio</label><a class="ir" href="#completar" aria-label="Como fazer: Complete o perfil do seu negócio">Como fazer</a></li>
+            <li><input type="checkbox" id="s-1" data-passo="novo-servico" /><label for="s-1">Registre um serviço que você já tem em andamento</label><a class="ir" href="#novo-servico" aria-label="Como fazer: Registre um serviço que você já tem em andamento">Como fazer</a></li>
+            <li><input type="checkbox" id="s-2" data-passo="bloquear" /><label for="s-2">Bloqueie na agenda o que é compromisso pessoal</label><a class="ir" href="#bloquear" aria-label="Como fazer: Bloqueie na agenda o que é compromisso pessoal">Como fazer</a></li>
+            <li><input type="checkbox" id="s-3" data-passo="modelos" /><label for="s-3">Guarde um modelo do orçamento que você mais faz</label><a class="ir" href="#modelos" aria-label="Como fazer: Guarde um modelo do orçamento que você mais faz">Como fazer</a></li>
+            <li><input type="checkbox" id="s-4" data-passo="falta-receber" /><label for="s-4">Anote o que falta receber e marque uma data</label><a class="ir" href="#falta-receber" aria-label="Como fazer: Anote o que falta receber e marque uma data">Como fazer</a></li>
+            <li><input type="checkbox" id="s-5" data-passo="enviar-perfil" /><label for="s-5">Mande seu perfil para quem já contratou você</label><a class="ir" href="#enviar-perfil" aria-label="Como fazer: Mande seu perfil para quem já contratou você">Como fazer</a></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================= Dicas para o cliente ========================= -->
+    <div data-para="cliente">
+      <section class="dicas" id="sec-dicas-c" aria-labelledby="t-dicas-c">
+        <div class="container">
+          <h2 id="t-dicas-c">Para o serviço sair como você quer</h2>
+          <ul class="dicas-lista">
+              <li><h3>Conte o problema, não a solução</h3><p>"O chuveiro desarma o disjuntor" ajuda mais do que "trocar o chuveiro". O profissional pode ver uma causa que você não viu.</p><a class="ir" href="#c-pedir">Faça um pedido</a></li>
+              <li><h3>Mostre com fotos</h3><p>Uma de perto e uma do ambiente inteiro. O orçamento vem mais certo e, às vezes, sem precisar de visita.</p><a class="ir" href="#c-pedir">Ponha fotos no pedido</a></li>
+              <li><h3>Compare mais do que o preço</h3><p>Veja se o material está incluído, quanto tempo leva e como é o pagamento. O mais barato pode ter deixado algo de fora.</p><a class="ir" href="#c-orcamentos">Compare os orçamentos</a></li>
+              <li><h3>Deixe tudo escrito</h3><p>Mudou de ideia no meio do serviço? Combine pela conversa do pedido, para os dois terem o mesmo registro.</p><a class="ir" href="#c-mudanca">Veja como funciona uma mudança</a></li>
+              <li><h3>Confira antes de confirmar</h3><p>Teste, abra, ligue, olhe de perto. Se faltou algo, peça revisão antes de dar o serviço por pronto.</p><a class="ir" href="#c-pronto">Confirme que ficou pronto</a></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================= De quem é a vez ========================= -->
+    <section class="vez" id="sec-vez" aria-labelledby="t-vez">
+      <div class="container vez-grade">
+        <div>
+          <h2 id="t-vez">De quem é a vez?</h2>
+          <p class="chamada">Cinco situações de todo serviço. Quem precisa agir, o prestador ou o cliente?</p>
+          <p class="placar" role="status"></p>
+        </div>
+        <ol class="perguntas">
+            <li class="pergunta" data-certa="p"><p class="q" id="q1">O dinheiro caiu na conta. Quem anota que recebeu?</p>
+              <div class="respostas" role="group" aria-labelledby="q1"><button type="button" data-r="p">Prestador</button><button type="button" data-r="c">Cliente</button></div>
+              <p class="porque"><b>Prestador.</b> Só quem recebeu pode dizer. O cliente com conta vê a anotação e não precisa confirmar nada.</p></li>
+            <li class="pergunta" data-certa="c"><p class="q" id="q2">Uma etapa ficou pronta. Quem aprova?</p>
+              <div class="respostas" role="group" aria-labelledby="q2"><button type="button" data-r="p">Prestador</button><button type="button" data-r="c">Cliente</button></div>
+              <p class="porque"><b>Cliente.</b> O prestador avisa e o cliente confere. Se o cliente não tem conta, vale a marcação do prestador.</p></li>
+            <li class="pergunta" data-certa="p"><p class="q" id="q3">O cliente propôs outro dia para a visita. Quem responde?</p>
+              <div class="respostas" role="group" aria-labelledby="q3"><button type="button" data-r="p">Prestador</button><button type="button" data-r="c">Cliente</button></div>
+              <p class="porque"><b>Prestador.</b> Responde sempre quem recebeu a proposta. Até lá, vale o horário que já estava marcado.</p></li>
+            <li class="pergunta" data-certa="c"><p class="q" id="q4">O prestador quer mudar uma etapa já combinada. Quem decide?</p>
+              <div class="respostas" role="group" aria-labelledby="q4"><button type="button" data-r="p">Prestador</button><button type="button" data-r="c">Cliente</button></div>
+              <p class="porque"><b>Cliente.</b> A mudança só vale com um novo sim. Enquanto o cliente não responde, fica como estava.</p></li>
+            <li class="pergunta" data-certa="c"><p class="q" id="q5">Tudo terminado. Quem dá o serviço por pronto?</p>
+              <div class="respostas" role="group" aria-labelledby="q5"><button type="button" data-r="p">Prestador</button><button type="button" data-r="c">Cliente</button></div>
+              <p class="porque"><b>Cliente.</b> O prestador avisa que terminou, e o cliente confirma ou pede revisão.</p></li>
+        </ol>
       </div>
     </section>
 
@@ -632,138 +765,6 @@
       </div>
     </section>
 
-    <!-- ========================= Dicas para o prestador ========================= -->
-    <div data-para="prestador">
-      <section class="hora" aria-labelledby="t-hora">
-        <div class="container hora-grade">
-          <div>
-            <h2 id="t-hora">Quanto custa a sua hora?</h2>
-            <p class="chamada">Preço copiado do concorrente não paga as suas despesas. Faça a sua conta antes de comparar.</p>
-            <form class="hora-form" onsubmit="return false">
-              <label for="h-tirar">Quanto você quer tirar por mês <span class="moeda"><i>R$</i><input id="h-tirar" type="number" inputmode="numeric" min="0" step="100" value="4000" /></span></label>
-              <label for="h-fixo">Gastos do trabalho por mês <small>Combustível, ferramenta, telefone, imposto</small><span class="moeda"><i>R$</i><input id="h-fixo" type="number" inputmode="numeric" min="0" step="50" value="1200" /></span></label>
-              <label for="h-horas">Horas por semana fazendo serviço <small>Sem contar deslocamento e orçamento</small><span class="faixa"><input id="h-horas" type="range" min="5" max="50" step="1" value="26" /><output for="h-horas" id="h-horas-v">26 h</output></span></label>
-              <label for="h-sobra">Quanto quer guardar de cada serviço <small>Para imprevisto e para crescer</small><span class="faixa"><input id="h-sobra" type="range" min="0" max="40" step="5" value="10" /><output for="h-sobra" id="h-sobra-v">10%</output></span></label>
-            </form>
-          </div>
-          <div class="hora-conta" aria-live="polite">
-            <p>Cobre pelo menos</p>
-            <p class="hora-valor"><b id="h-valor">R$ 55,56</b> por hora</p>
-            <div class="hora-barra" aria-hidden="true"><i id="b-tirar"></i><i id="b-fixo"></i><i id="b-sobra"></i></div>
-            <ul class="hora-partes"><li><span>Seu trabalho</span><b id="p-tirar"></b></li><li><span>Gastos</span><b id="p-fixo"></b></li><li><span>Para guardar</span><b id="p-sobra"></b></li></ul>
-            <p class="hora-nota">Números de exemplo: troque pelos seus. A conta usa quatro semanas por mês e não inclui o material. Nada do que você escreve aqui sai do seu aparelho.</p>
-            <a class="ir" href="#completar">Na Octi, ponha seu preço por hora no perfil</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="orc" aria-labelledby="t-orc">
-        <div class="container orc-grade">
-          <div>
-            <h2 id="t-orc">Um orçamento que não deixa pergunta</h2>
-            <p class="chamada">Quem recebe só um número compara só o número. Toque no que falta e veja as dúvidas sumirem.</p>
-            <div class="orc-botoes" role="group" aria-label="Partes do orçamento">
-              <button type="button" aria-pressed="true" data-parte="0">O que vai ser feito</button>
-              <button type="button" aria-pressed="false" data-parte="1">Material</button>
-              <button type="button" aria-pressed="false" data-parte="2">Prazo</button>
-              <button type="button" aria-pressed="false" data-parte="3">Pagamento</button>
-              <button type="button" aria-pressed="false" data-parte="4">Validade</button>
-            </div>
-            <p class="orc-placar" role="status"></p>
-            <p class="lei">O Código de Defesa do Consumidor, no artigo 40, pede que o orçamento traga mão de obra, material, condições de pagamento e as datas de início e fim. Sem outro combinado, ele vale dez dias.</p>
-            <a class="ir" href="#mandar-orcamento">Na Octi, cada parte já tem o seu campo</a>
-          </div>
-          <div class="folha">
-            <p class="folha-topo"><b>Pinturas do João</b><span>Orçamento para Marina</span></p>
-            <dl>
-              <div data-linha="0"><dt>O que vai ser feito</dt><dd class="tem">Preparar as paredes, pintar com duas demãos e retocar</dd><dd class="falta">O que está incluído?</dd></div>
-              <div data-linha="1"><dt>Material</dt><dd class="tem">Tinta e massa por minha conta, já no valor</dd><dd class="falta">A tinta está no preço?</dd></div>
-              <div data-linha="2"><dt>Prazo</dt><dd class="tem">7 dias, a contar do início</dd><dd class="falta">Fica pronto quando?</dd></div>
-              <div data-linha="3"><dt>Pagamento</dt><dd class="tem">Metade para começar, metade no fim</dd><dd class="falta">Como eu pago?</dd></div>
-              <div data-linha="4"><dt>Validade</dt><dd class="tem">Este orçamento vale por 7 dias</dd><dd class="falta">Até quando vale?</dd></div>
-            </dl>
-            <p class="folha-total"><span>Total</span><b>R$ 2.400,00</b></p>
-          </div>
-        </div>
-      </section>
-
-      <section class="dicas" aria-labelledby="t-dicas">
-        <div class="container">
-          <h2 id="t-dicas">Seis hábitos que fazem o negócio render</h2>
-          <ul class="dicas-lista">
-              <li><h3>Fotografe todo serviço, antes e depois</h3><p>Quem procura um profissional quer ver trabalho parecido com o que precisa. Escolha as melhores, com boa luz, e troque de tempos em tempos.</p><a class="ir" href="#completar">Ponha até 10 em Trabalhos feitos</a></li>
-              <li><h3>Separe o dinheiro do negócio do seu</h3><p>Use uma conta só para o trabalho e tire dali um valor fixo por mês para você. Fica claro se o negócio dá lucro ou se é você quem está pagando a conta.</p><a class="ir" href="#numeros">Veja os números do negócio</a></li>
-              <li><h3>Anote no dia, não no fim do mês</h3><p>Entrada, parcela e o que ficou para depois. Quem anota a prazo sabe quando vai faltar dinheiro antes de faltar.</p><a class="ir" href="#receber">Anote um recebimento</a></li>
-              <li><h3>Peça a avaliação logo que terminar</h3><p>É quando o cliente ainda está olhando para o resultado. Peça a todos, não só a quem elogiou.</p><a class="ir" href="#avaliacao">Peça uma avaliação</a></li>
-              <li><h3>Volte a falar com quem já contratou</h3><p>Uma mensagem algum tempo depois, perguntando se ficou tudo certo, resolve problema pequeno e lembra o cliente de você.</p><a class="ir" href="#meus-clientes">Abra Meus clientes</a></li>
-              <li><h3>Avise antes de o cliente perguntar</h3><p>Contar em que etapa está, ou que vai atrasar, evita ligação e desconfiança. Uma foto por etapa já faz isso.</p><a class="ir" href="#fotos">Mande fotos do serviço</a></li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="semana" aria-labelledby="t-semana">
-        <div class="container semana-grade">
-          <div>
-            <h2 id="t-semana">Sua primeira semana na Octi</h2>
-            <p class="chamada">Seis passos pequenos. Marque o que já fez: a lista fica guardada neste aparelho.</p>
-            <p class="semana-conta" role="status">0 de 6 feitos</p>
-          </div>
-          <ul class="semana-lista">
-            <li><input type="checkbox" id="s-0" data-passo="completar" /><label for="s-0">Complete o perfil do seu negócio</label><a class="ir" href="#completar" aria-label="Como fazer: Complete o perfil do seu negócio">Como fazer</a></li>
-            <li><input type="checkbox" id="s-1" data-passo="novo-servico" /><label for="s-1">Registre um serviço que você já tem em andamento</label><a class="ir" href="#novo-servico" aria-label="Como fazer: Registre um serviço que você já tem em andamento">Como fazer</a></li>
-            <li><input type="checkbox" id="s-2" data-passo="bloquear" /><label for="s-2">Bloqueie na agenda o que é compromisso pessoal</label><a class="ir" href="#bloquear" aria-label="Como fazer: Bloqueie na agenda o que é compromisso pessoal">Como fazer</a></li>
-            <li><input type="checkbox" id="s-3" data-passo="modelos" /><label for="s-3">Guarde um modelo do orçamento que você mais faz</label><a class="ir" href="#modelos" aria-label="Como fazer: Guarde um modelo do orçamento que você mais faz">Como fazer</a></li>
-            <li><input type="checkbox" id="s-4" data-passo="falta-receber" /><label for="s-4">Anote o que falta receber e marque uma data</label><a class="ir" href="#falta-receber" aria-label="Como fazer: Anote o que falta receber e marque uma data">Como fazer</a></li>
-            <li><input type="checkbox" id="s-5" data-passo="enviar-perfil" /><label for="s-5">Mande seu perfil para quem já contratou você</label><a class="ir" href="#enviar-perfil" aria-label="Como fazer: Mande seu perfil para quem já contratou você">Como fazer</a></li>
-          </ul>
-        </div>
-      </section>
-    </div>
-
-    <!-- ========================= Dicas para o cliente ========================= -->
-    <div data-para="cliente">
-      <section class="dicas" aria-labelledby="t-dicas-c">
-        <div class="container">
-          <h2 id="t-dicas-c">Para o serviço sair como você quer</h2>
-          <ul class="dicas-lista">
-              <li><h3>Conte o problema, não a solução</h3><p>"O chuveiro desarma o disjuntor" ajuda mais do que "trocar o chuveiro". O profissional pode ver uma causa que você não viu.</p><a class="ir" href="#c-pedir">Faça um pedido</a></li>
-              <li><h3>Mostre com fotos</h3><p>Uma de perto e uma do ambiente inteiro. O orçamento vem mais certo e, às vezes, sem precisar de visita.</p><a class="ir" href="#c-pedir">Ponha fotos no pedido</a></li>
-              <li><h3>Compare mais do que o preço</h3><p>Veja se o material está incluído, quanto tempo leva e como é o pagamento. O mais barato pode ter deixado algo de fora.</p><a class="ir" href="#c-orcamentos">Compare os orçamentos</a></li>
-              <li><h3>Deixe tudo escrito</h3><p>Mudou de ideia no meio do serviço? Combine pela conversa do pedido, para os dois terem o mesmo registro.</p><a class="ir" href="#c-mudanca">Veja como funciona uma mudança</a></li>
-              <li><h3>Confira antes de confirmar</h3><p>Teste, abra, ligue, olhe de perto. Se faltou algo, peça revisão antes de dar o serviço por pronto.</p><a class="ir" href="#c-pronto">Confirme que ficou pronto</a></li>
-          </ul>
-        </div>
-      </section>
-    </div>
-
-    <!-- ========================= De quem é a vez ========================= -->
-    <section class="vez" aria-labelledby="t-vez">
-      <div class="container vez-grade">
-        <div>
-          <h2 id="t-vez">De quem é a vez?</h2>
-          <p class="chamada">Cinco situações de todo serviço. Quem precisa agir, o prestador ou o cliente?</p>
-          <p class="placar" role="status"></p>
-        </div>
-        <ol class="perguntas">
-            <li class="pergunta" data-certa="p"><p class="q" id="q1">O dinheiro caiu na conta. Quem anota que recebeu?</p>
-              <div class="respostas" role="group" aria-labelledby="q1"><button type="button" data-r="p">Prestador</button><button type="button" data-r="c">Cliente</button></div>
-              <p class="porque"><b>Prestador.</b> Só quem recebeu pode dizer. O cliente com conta vê a anotação e não precisa confirmar nada.</p></li>
-            <li class="pergunta" data-certa="c"><p class="q" id="q2">Uma etapa ficou pronta. Quem aprova?</p>
-              <div class="respostas" role="group" aria-labelledby="q2"><button type="button" data-r="p">Prestador</button><button type="button" data-r="c">Cliente</button></div>
-              <p class="porque"><b>Cliente.</b> O prestador avisa e o cliente confere. Se o cliente não tem conta, vale a marcação do prestador.</p></li>
-            <li class="pergunta" data-certa="p"><p class="q" id="q3">O cliente propôs outro dia para a visita. Quem responde?</p>
-              <div class="respostas" role="group" aria-labelledby="q3"><button type="button" data-r="p">Prestador</button><button type="button" data-r="c">Cliente</button></div>
-              <p class="porque"><b>Prestador.</b> Responde sempre quem recebeu a proposta. Até lá, vale o horário que já estava marcado.</p></li>
-            <li class="pergunta" data-certa="c"><p class="q" id="q4">O prestador quer mudar uma etapa já combinada. Quem decide?</p>
-              <div class="respostas" role="group" aria-labelledby="q4"><button type="button" data-r="p">Prestador</button><button type="button" data-r="c">Cliente</button></div>
-              <p class="porque"><b>Cliente.</b> A mudança só vale com um novo sim. Enquanto o cliente não responde, fica como estava.</p></li>
-            <li class="pergunta" data-certa="c"><p class="q" id="q5">Tudo terminado. Quem dá o serviço por pronto?</p>
-              <div class="respostas" role="group" aria-labelledby="q5"><button type="button" data-r="p">Prestador</button><button type="button" data-r="c">Cliente</button></div>
-              <p class="porque"><b>Cliente.</b> O prestador avisa que terminou, e o cliente confirma ou pede revisão.</p></li>
-        </ol>
-      </div>
-    </section>
-
     <!-- ========================= Começar ========================= -->
     <section class="comecar" aria-label="Comece na Octi">
       <div class="container">
@@ -834,7 +835,7 @@
 
     <script src="assets/js/bootstrap.5.0.0.alpha-2-min.js?v=20261223"></script>
     <script src="assets/js/main.js?v=20261223"></script>
-    <script src="assets/js/guia.js?v=20261228"></script>
+    <script src="assets/js/guia.js?v=20261229"></script>
     <script>
     (function () {
       var toggler  = document.querySelector('.navbar-toggler');

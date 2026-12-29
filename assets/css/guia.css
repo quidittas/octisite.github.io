@@ -137,7 +137,7 @@
 .cap-topo h3 { font-size: 26px; }
 .cap-topo p { color: var(--cinza); }
 .funcao { border-top: 1px solid var(--linha); }
-.funcao:last-child { border-bottom: 1px solid var(--linha); }
+.funcao:last-of-type { border-bottom: 1px solid var(--linha); }
 .funcao summary { position: relative; display: grid; gap: 2px; padding: 15px 44px 15px 0; cursor: pointer; list-style: none; }
 .funcao summary::-webkit-details-marker { display: none; }
 .funcao summary::before, .funcao summary::after { content: ''; position: absolute; right: 8px; top: 50%; width: 16px; height: 2.5px; margin-top: -1px; border-radius: 2px; background: var(--verde); transition: transform .2s ease; }
@@ -152,6 +152,14 @@
 .f-corpo li::before { content: counter(p); position: absolute; left: 0; top: 1px; width: 25px; height: 25px; border-radius: 50%; background: var(--verde-claro); color: var(--verde); font-size: 14px; font-weight: 700; line-height: 25px; text-align: center; }
 .f-saber { margin-top: 14px !important; padding: 11px 14px; border-radius: 8px; background: var(--creme); }
 .nada { padding: 28px 0; }
+.indice a[aria-current="true"], .indice a[aria-current="true"]:hover { background: var(--verde); color: #fff; }
+.cap-prox { margin-top: 14px !important; }
+.cap-prox .ir::after { content: ' →'; }
+.buscando .cap-prox { display: none; }
+/* A referência completa, densa como um FAQ, fica perto do fim, antes do convite para começar. */
+.guia { display: flex; flex-direction: column; }
+.guia > .funcoes { order: 1; }
+.guia > .comecar { order: 2; }
 .nada a, .fontes a { display: inline; color: var(--verde); text-decoration: underline; }
 
 /* ── Quanto custa a sua hora ── */
@@ -286,5 +294,6 @@ html:not(.js-guia) .respostas, html:not(.js-guia) .historias, html:not(.js-guia)
   html { scroll-behavior: auto; }
 }
 @media print {
-  .palco, .hora, .vez, .semana, .busca, .lados, .indice { display: none; }
+  .palco, .hora, .vez, .semana, .busca, .lados, .indice, .continua, .cap-prox { display: none; }
+  .guia .func-grade:not(.buscando) .capitulo[hidden] { display: block !important; }
 }
